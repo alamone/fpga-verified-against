@@ -50,8 +50,9 @@ installs by default:
 Plus the arcade cores in **independent databases**: ones developers publish themselves, outside
 update_all's built-in list (users add them in `downloader.ini`). Every such database with arcade
 cores that we could find is included: **MeatCores** (meathax), **Slop Cores** (TheJesusFish),
-**kuzecores** (kuzearcade), **jlrh**, **arcfpga** (bmo00) and **blahm1d**, found through
-[MisterZine](https://misterzine.fyi/releases/)'s source list and a GitHub search. The one exception
+**kuzecores** (kuzearcade), **jlrh**, **arcfpga** (bmo00), **blahm1d** and **BAZSET**, found through
+[MisterZine](https://misterzine.fyi/releases/)'s source list and a GitHub search (BAZSET, which
+started in October 2026, was added on 2026-12-14). The one exception
 is rmCores, which rebuilds official cores that are already covered. A database we missed can be
 added by opening an issue or pull request.
 

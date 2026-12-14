@@ -38,7 +38,7 @@ POINTS = {"hw_specific": "+0.5", "hw_ref_in_mame": "0", "hw_verified": "+2", "hw
           "mame_verified": "−2", "mame_transcribed": "−3", "mame_surrogate": "−1", "copied_text": "−1"}
 DEFAULT_DBS = {"dist": "MiSTer official", "jt": "JTCORES", "coinop": "Coin-Op Collection"}
 DEV_DBS = {"meat": "MeatCores", "slop": "Slop Cores", "kuze": "kuzecores", "jlrh": "jlrh", "arcfpga": "arcfpga",
-           "blahm1d": "blahm1d",   # independent databases outside update_all's list; see fva/sources.py DEV_DATABASES
+           "blahm1d": "blahm1d", "bazset": "BAZSET",   # independent databases outside update_all's list; see fva/sources.py DEV_DATABASES
            "repo": "Repository only"}   # no database at all; found by fva/discover.py
 DBNAME = {**DEFAULT_DBS, **DEV_DBS}
 READING = {"mostly hardware": "Mostly hardware", "both": "Both", "mostly MAME": "Mostly MAME",

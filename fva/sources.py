@@ -26,7 +26,9 @@ published". Their few older public repos are not what users run, so they are not
 Independent databases (DEV_DATABASES): published by individual developers outside update_all's
 built-in list (users add a section to downloader.ini), so a stock install never sees them. Found through MisterZine's
 source list and a GitHub search, 2026-09-29; the list is fixed here like the defaults, so a reader
-knows exactly what was covered. rmCores is left out on purpose: it rebuilds official cores with
+knows exactly what was covered. BAZSET was added 2026-12-14: it started in October 2026, after the
+list was fixed, and states that it publishes no MiSTer source, so its builds are all "source not
+published" (its Analogue Pocket repos are a different board's source and are not matched). rmCores is left out on purpose: it rebuilds official cores with
 display options, and those cores are already analyzed from their official repos. Where the database
 serves a build straight from its source repo (kuzecores), that URL gives repo and commit exactly;
 otherwise the developer's own repos are searched for a commit that added a file of the same name.
@@ -61,6 +63,7 @@ DEV_DATABASES = {  # key: (title, db_url, GitHub accounts whose repos may hold t
     "jlrh": ("jlrh", "https://raw.githubusercontent.com/jlrh/jlrh-misterfpga-db/db/db.json.zip", ["jlrh"]),
     "arcfpga": ("arcfpga", "https://raw.githubusercontent.com/bmo00/arcfpga-mister-db/db/db.json.zip", ["bmo00"]),
     "blahm1d": ("blahm1d", "https://mister.blahm1d.com/db.json.zip", ["blahm1d"]),
+    "bazset": ("BAZSET", "https://raw.githubusercontent.com/bazset/MiSTer_BAZSET/db/db.json.zip", ["bazset"]),
 }
 ALL_DATABASES = {**DATABASES, **{k: v[1] for k, v in DEV_DATABASES.items()}}
 WIKI_CORES = "https://raw.githubusercontent.com/wiki/MiSTer-devel/Wiki_MiSTer/Cores.md"
