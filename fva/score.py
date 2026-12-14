@@ -17,8 +17,8 @@ pts x log2(1 + times fired) — diminishing returns. Hardware points and MAME po
                    states a number                                       approximation kept
   +3  mame_diverge departs from MAME for a stated  -1   copied_text     6-word run shared
                    reason ("MAME is wrong here")                         with the driver, in a
-                                                                         module that does not
-                                                                         declare it
+                   (v0.15: the reason must name a                        module that does not
+                   source; otherwise 0, diverge_unsourced)               declare it
 
 Module fidelity = (hw + 1) / (hw + mame + 2)
 Core score      = 100 x line-weighted mean of fidelity over modules that HAVE evidence (the readme
@@ -93,7 +93,10 @@ RULES = [
         r"\bmame\b[^\n]{0,30}\b(?:does\s*n[o']t|doesn't|cannot|can't|never)\s+(?:model|emulate|implement|reproduce|"
         r"compute|execute|arbitrate|handle|support|do)\w*\b|\bmame\s+(?:stubs|ignores|models none)\b|"
         r"(?:schematics?|pcb|hardware|silicon)\s+(?:and|vs\.?)\s+mame\s+disagree|disagree\w*\s+with\s+mame|"
-        r"\bmame\s+non\s+\w+|\bsbaglia\b|diversamente\s+da\s+mame|"
+        # v0.15: "sbaglia" (errs) only with MAME as its subject. Bare, it fired on "se il canale
+        # seriale sbaglia" (TaitoAsuka's serial link) and "SILICIO CHE SBAGLIA" (Raiden: the FPGA
+        # failing static timing), neither of which mentions MAME.
+        r"\bmame\s+non\s+\w+|\bmame\b[^\n]{0,40}\bsbaglia\b|diversamente\s+da\s+mame|"
         # v0.9: "the SP-320 schematics document something MAME's model does not" (Toobin, Vindicators)
         r"\b(?:schematics?|pcb|hardware|datasheet|documentation)\b[^\n]{0,40}\bmame(?:'s)?(?:\s+model)?\s+does\s*n[o']t\s*(?:[,.;:—-]|$)|"
         # v0.10: "MAME is NOT the oracle for anything bit-timing here" (Irem M72's 8051); "MAME
@@ -166,7 +169,31 @@ VETO = {
     # v0.10: "this value agrees with MAME, and MAME is not the authority here" (jtharier) hedges, it
     # does not depart
     "mame_diverge": re.compile(r"\bso (?:should|do|does|did) (?:we|i|it|ours?)\b|\bmame\b[^\n]{0,30}\btoo\b|"
-                               r"\bagrees?\s+with\s+mame\b", re.I),
+                               r"\bagrees?\s+with\s+mame\b|"
+                               # v0.15: more ways of agreeing. "The mask pattern is ignored, as MAME
+                               # ignores it" (System 32); "MAME ignores the ZW1/ZW2 write-protect bits
+                               # ... and so does this module" (Race Drivin'); "MAME does not model it
+                               # either" (Namco NA2); "Not attempted — it would mean diverging from
+                               # MAME's own known-broken timing" (NMK16) declines to differ; mb88's
+                               # "NOT MODELLED — NONE are gaps (MAME doesn't model them ...)" lists
+                               # what the core leaves out because MAME does; "tied 0/1 dato che MAME
+                               # non li espone" ties signals off because MAME has none.
+                               r"\bas\s+mame\s+(?:ignores|does|models|leaves)\b|"
+                               r"\bso\s+does\s+(?:this|the|our)\b|\beither\s*(?:[.,;:)!]|—|-|$)|"
+                               r"\bwould\s+(?:mean|require)\s+diverg|\bnone\s+are\s+gaps\b|"
+                               r"\bdato\s+che\s+mame\s+non\b|"
+                               # "MAME does not model the chip but it does honour the RAM, so a read
+                               # returns what was written" (Kaneko 16): the core does what MAME does
+                               r"\bbut\s+(?:it|mame)\s+does\s+honou?r\b|"
+                               # v0.15: "0 of 1,049,344 pixels differ from MAME's decode" (Silkroad)
+                               # is a MAME match; v0.4 meant to exclude it and only caught "0 of
+                               # 92160 pixels differ", with no "from MAME" after it.
+                               r"\b0\s+of\s+[\d,]+\s+(?:\w+\s+)?differ|"
+                               # v0.15: what was wrong is the core's own old comment quoting MAME
+                               # ("the comment that used to stand here - \"MAME's generic_fifo blocks
+                               # the same way\" - was wrong", Model 1/2)
+                               r"\bcomment\b[^\n]{0,60}\"[^\"\n]*\bmame\b[^\"\n]*\"[^\n]{0,15}\bwas\s+wrong\b",
+                               re.I),
     # v0.6: "every equation below is read off SP-316 sheet 3 rather than taken from MAME's main_map"
     # (Blasteroids) is a statement AGAINST copying MAME.
     "mame_transcribed": re.compile(
@@ -175,6 +202,45 @@ VETO = {
         # v0.8: "This replaced a port of MAME's OLD core" (Seibu SPI's YMF271) is the port going away
         r"\breplac(?:ed|es|ing)\s+(?:\w+\s+){0,2}?port\s+of\b", re.I),
 }
+# v0.15: a difference from MAME is hardware evidence only when the sentence says where the core's
+# version came from, or that MAME is wrong. v0.4's premise, "a stated difference implies another
+# reference", held for "where a schematic and MAME disagree, the schematic wins" and not for the
+# operator's counter-example from Konami Hornet: "the PPC403GA has a 2 KB instruction cache; MAME does
+# not model it, so neither its size nor its timing is the chip's". That is the developer's own stand-in
+# for something MAME leaves out: not MAME, not the hardware either. Of the 213 differences in the
+# 2026-12-07 run, about 124 named no source: MAME gaps ("MAME ignores it", "MAME does not model the
+# blanking, so the totals are a choice"), output that differs in simulation ("diverged from MAME
+# 21,817 instructions in"), design choices ("one accumulator a sprite instead of MAME's per-tile
+# restart"). Those are now shown and not counted (diverge_unsourced), as hw_ref_in_mame is.
+# "bug" only beside MAME: within a wide window it caught the core's own bugs ("rallentamenti (che
+# MAME non ha) ... i bug avvengono", Raiden). "A MAME limitation rather than board behaviour" (NMK16)
+# and "MAME is incomplete" say MAME falls short as plainly as "wrong".
+_DIVERGE_WRONG = re.compile(
+    r"\bmame(?:'s)?\b[^\n]{0,100}\b(?:wrong|incorrect|inaccurate|incomplete|limitation|sbaglia)\b|"
+    r"\b(?:wrong|incorrect|inaccurate)\s+in\s+mame\b|\bbugs?\s+in\s+mame\b|\bmame(?:'s)?\s+bugs?\b", re.I)
+# Another reference, named. The developer's own notes (docs/DESIGN.md, MAME_DIVERGENCE.md) are not
+# one; "the chip's" is not either (Hornet's sentence says its cache is NOT the chip's).
+_DIVERGE_SOURCE = re.compile(
+    rf"(?:{PCBW})|schemat|datasheet|data\s+sheet|\bdocumentation\b|\bmanuals?\b|\brecordings?\b|"
+    r"\bmeasur|logic\s+analy|oscillo|\bfuses?\b|fuse\s+map|decap|die\s+shot|\bgenuine\b|real\s+chip|"
+    r"\b(?:the|real)\s+(?:board|hardware)(?:'s)?\b|hardware\s+notes|\bgame'?s\s+own\s+(?:behaviou?r|data|program|code)\b",
+    re.I)
+# "garbage on silicon" next to the M10K is the FPGA's silicon (System 32's dual-port RAM note)
+_SILICON = re.compile(r"\bsilicon\b", re.I)
+# ... unless the sentence says that source is missing or was guessed at: "the PCB's own wait states
+# are not known (its PALs are undumped; MAME models none)" (PowerIns), "il latch sul PCB e'
+# presumibilmente resettato" (rmGalivan), "MAME's msm6242_device, not a datasheet superset" (Namco NA).
+_DIVERGE_UNKNOWN = re.compile(
+    r"\bnot\s+known\b|\bunknown\b|\bundumped\b|\bpresum|\bprobably\b|\bassum|\bguess|"
+    r"\bnot\s+(?:a\s+|the\s+)?(?:datasheet|schematic)", re.I)
+
+
+def _diverge_sourced(text):
+    src = _SILICON.sub(" ", text) if _FPGA_RE.search(text) else text
+    return bool(_DIVERGE_WRONG.search(text)
+                or (_DIVERGE_SOURCE.search(src) and not _DIVERGE_UNKNOWN.search(text)))
+
+
 # v0.8: a bare "something.cpp" is not necessarily MAME's. LaserdiscGames cites Daphne's lair.cpp and
 # ldp1000.cpp, Raiden II its own sim/tb_r2crypt.cpp testbench, Seibu SPI the MiSTer Main's
 # user_io.cpp, and Astrocade's ROM tables say "Auto-generated by gen_votrax_roms.cpp" (spot check,
@@ -342,6 +408,7 @@ def mame_shingle_line(comment, rel, body):
 
 PTS = {name: pts for name, pts, _ in RULES}
 PTS["hw_ref_in_mame"] = 0
+PTS["diverge_unsourced"] = 0
 PTS["copied_text"] = -1
 PTS["hw_files"] = +2
 
@@ -366,6 +433,8 @@ def classify(text, mame_text=None, own_names=frozenset()):
             if name == "hw_specific" and _FPGA_RE.search(text) and not pat.search(_NETLIST.sub(" ", text)):
                 continue  # the only hardware word was a Quartus or simulation netlist
             fired.append((name, pts))
+    if any(f[0] == "mame_diverge" for f in fired) and not _diverge_sourced(text):
+        fired = [("diverge_unsourced", 0) if f[0] == "mame_diverge" else f for f in fired]
     if mame_text and any(f[0] == "hw_specific" for f in fired) and refs_all_in_mame(text, mame_text):
         fired = [("hw_ref_in_mame", 0) if f[0] == "hw_specific" else f for f in fired]
     if mame_text and any(f[0] == "hw_measured" for f in fired) and measurements_all_in_mame(text, mame_text):

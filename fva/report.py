@@ -26,7 +26,10 @@ LABEL = {  # rule -> (side, title, what it includes)
     "hw_verified_unclear": ("hardware", "Says it was checked on “real hardware”",
                             "may mean the MiSTer board itself rather than the original PCB, so it counts less"),
     "hw_files": ("hardware", "Ships hardware documentation files", "schematic sheets, schematic PDFs, PAL equations in the core's own folder"),
-    "mame_diverge": ("hardware", "Notes where it differs from MAME", "a stated difference implies another reference"),
+    "mame_diverge": ("hardware", "Notes where it differs from MAME, naming the source",
+                     "says where the core's version came from (schematic, PCB, recording, datasheet), or that MAME is wrong"),
+    "diverge_unsourced": ("neutral", "Notes a difference from MAME without saying where its own version came from",
+                          "not counted: a gap in MAME, a difference in output, or the developer's own choice is not the hardware either"),
     "mame_cited": ("mame", "Cites MAME source", "a MAME file, function or line"),
     "mame_verified": ("mame", "Says it matches, follows or was checked against MAME", "includes “ground truth: MAME”"),
     "mame_transcribed": ("mame", "Says it was translated, ported or taken from MAME", ""),
@@ -34,7 +37,7 @@ LABEL = {  # rule -> (side, title, what it includes)
     "copied_text": ("mame", "Shares text with the MAME driver without saying so", "a 6-word run in a comment"),
 }
 POINTS = {"hw_specific": "+0.5", "hw_ref_in_mame": "0", "hw_verified": "+2", "hw_verified_unclear": "+1",
-          "hw_files": "+2", "hw_measured": "+3", "mame_diverge": "+3", "mame_cited": "−0.5",
+          "hw_files": "+2", "hw_measured": "+3", "mame_diverge": "+3", "diverge_unsourced": "0", "mame_cited": "−0.5",
           "mame_verified": "−2", "mame_transcribed": "−3", "mame_surrogate": "−1", "copied_text": "−1"}
 DEFAULT_DBS = {"dist": "MiSTer official", "jt": "JTCORES", "coinop": "Coin-Op Collection"}
 DEV_DBS = {"meat": "MeatCores", "slop": "Slop Cores", "kuze": "kuzecores", "jlrh": "jlrh", "arcfpga": "arcfpga",

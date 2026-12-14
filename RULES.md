@@ -1,4 +1,4 @@
-# Rules (v0.14)
+# Rules (v0.15)
 
 Every statement in a core's own code comments, readme and shipped files is classified by the rules
 below. The rules describe what a statement *says*; they never judge whether it is true (see "Taken
@@ -14,7 +14,8 @@ stays on its own. Each rule counts at most once per sentence.
 | Rule | Points | Fires on | Reasoning |
 |---|---|---|---|
 | Reports a measurement taken on the original PCB | +3 | a measurement word (measured, logic analyzer, oscilloscope) together with the original PCB/board and a stated value | The most direct evidence a comment can carry. Measurements of the MiSTer itself (SignalTap, M10K, build numbers, SDRAM, PLL, clock-domain crossings) are excluded, and so are negated ones ("never been measured", "unmeasured"). |
-| Notes where it differs from MAME | +3 | "unlike MAME", "differs from MAME", "MAME doesn't model / emulate / implement ...", "schematic and MAME disagree", "bug in MAME" | A stated difference means the developer had another reference and checked. Loose words near "MAME" (differ, bug, never) are not enough: "0 of 92160 pixels differ" is a MAME *match*. |
+| Notes where it differs from MAME, naming the source | +3 | "unlike MAME", "differs from MAME", "MAME doesn't model / emulate / implement ...", "schematic and MAME disagree", "bug in MAME", when the same sentence names where the core's version came from (schematic, PCB or board, silicon, recording, datasheet or documentation, fuse map, measurement, the game's own behaviour) or says MAME is wrong | A difference with its source named means the developer had another reference and checked. Not when the sentence says that source is missing or guessed at ("its PALs are undumped", "presumably"), and not when it agrees with MAME ("as MAME ignores it", "MAME does not model it either"). Loose words near "MAME" (differ, bug, never) are not enough: "0 of 92160 pixels differ" is a MAME *match*. |
+| Notes a difference from MAME without saying where its own version came from | 0 | the forms above with no source named: "MAME ignores it", "diverged from MAME 21,817 instructions in", "one accumulator a sprite instead of MAME's per-tile restart" | A gap in MAME, a difference in output or the developer's own choice is not MAME, but it is not the hardware either: "the PPC403GA has a 2 KB instruction cache; MAME does not model it, so neither its size nor its timing is the chip's". Shown, not counted. |
 | Says it was checked against the original PCB | +2 | verified / tested / checked / confirmed against or on the PCB, original board, arcade hardware | Only an explicit original board counts. Negated statements ("not yet confirmed", "haven't checked it on the PCB", "unverified", "until that is confirmed") do not fire. |
 | Ships hardware documentation files | +2 | schematic sheets, schematic PDFs, PAL/GAL equations in the core's own folder | Having the documents is stronger than citing them. Files in bundled libraries, bench/lab folders and MiSTer accessory boards (`hardware/`) are excluded. |
 | Says it was checked on "real hardware" | +1 | verified / tested on real hardware, on HW | On MiSTer, "real hardware" often means the MiSTer board itself, so this counts less than an explicit PCB. Excluded when the context is the FPGA (SignalTap, DE10, CRT, M10K, simulation, SDRAM, PLL, clock-domain crossings) and when negated ("UNVALIDATED ON HARDWARE"). |
@@ -100,6 +101,37 @@ source is private.
   or before the build's date (Slop Cores, one MeatCores); each says so beside its commit.
 
 ## History
+
+- **v0.15** — a difference from MAME counts as hardware evidence only when the sentence says where
+  the core's version came from. Since v0.4 any "MAME doesn't model …" or "differs from MAME" scored
+  +3, on the reasoning that a stated difference implies another reference. The operator's question
+  about Konami Hornet showed where that fails: "the PPC403GA has a 2 KB instruction cache; MAME does
+  not model it, so neither its size nor its timing is the chip's" describes the developer's own
+  stand-in for something MAME leaves out. That is not MAME, but it is not the hardware either.
+
+  Of the 211 differences in the 2026-12-07 run, 63 name their source (a schematic, the PCB or board,
+  a recording, a datasheet or documentation, the game's own behaviour) or say MAME is wrong, and keep
+  +3. 111 name none: gaps in MAME ("MAME ignores it"), output that differs in simulation ("diverged
+  from MAME 21,817 instructions in"), design choices ("one source accumulator a sprite instead of
+  MAME's per-tile restart"). They are now shown and not counted, as references MAME's driver also
+  gives already are. A sentence that names a source and says it is missing or guessed at does not
+  count either: "the PCB's own wait states are not known (its PALs are undumped; MAME models none)".
+
+  The other 37 agreed with MAME or were not about it, and no longer count as differences (most now
+  count as a plain MAME citation, as other mentions of MAME do): "as MAME ignores
+  it", "and so does this module", "MAME does not model it either", "it would mean diverging from
+  MAME's own known-broken timing" (declining to differ), the mb88 "NOT MODELLED — NONE are gaps"
+  list (what a core leaves out because MAME does), "0 of 1,049,344 pixels differ from MAME's decode"
+  (a match that v0.4's exclusion missed in this wording), and Italian "sbaglia" (errs) without MAME
+  beside it, which was firing on a serial link and on the FPGA failing timing. "Silicon" next to
+  FPGA words is the FPGA's, not the arcade chip's.
+
+  Re-scored on the same builds as the 2026-12-07 run (the old rules reproduce 586 of its 587 scores),
+  82 scores move, all down, by a median of 4 points and at most 21; 9 readings change. "Both" to
+  "mostly MAME": Hyprduel, Raiden, System 32, TaitoAsuka, Arcade-GingaNin, Arcade-Seta (ppriest),
+  Arcade-TaitoGNET (shmupfan), ohmygod (decoryah). "Mostly hardware" to "both": Off the Wall. The
+  needle reads only what developers write down; a developer who checked against the board and said
+  so without naming it loses the credit, which the known limitations above already state.
 
 - **v0.14** — MAME's side gains what a board's custom logic is emulated in, the core's side gains
   the files three Quartus projects list in another form, and two kinds of false "copied text" go.
