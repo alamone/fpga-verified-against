@@ -2,8 +2,8 @@
 "meta": {
 "tool_version": "0.17.0",
 "rules_version": "v0.16",
-"generated": "2026-12-15T06:14:00+00:00",
-"manifest_built": "2026-12-15T06:04:59+00:00",
+"generated": "2026-12-15T08:14:15+00:00",
+"manifest_built": "2026-12-15T08:06:39+00:00",
 "databases": {
 "dist": "https://raw.githubusercontent.com/MiSTer-devel/Distribution_MiSTer/main/db.json.zip",
 "jt": "https://raw.githubusercontent.com/jotego/jtcores_mister/main/jtbindb.json.zip",
@@ -7363,7 +7363,7 @@
 {
 "repo": "Toryalai1/Arcade-IremM90_MiSTer",
 "via": "search",
-"reason": "copy of a covered repository (MiSTer-devel/Arcade-IremM90_MiSTer)"
+"reason": "copy of a covered repository (MiSTer-devel/Arcade-IremM72_MiSTer)"
 },
 {
 "repo": "Usquebagh/Arcade-Millipede_MiSTer",
@@ -7643,7 +7643,7 @@
 {
 "repo": "wickerwaka/Arcade-IremM92_MiSTer",
 "via": "search",
-"reason": "copy of a covered repository (MiSTer-devel/Arcade-IremM90_MiSTer)"
+"reason": "copy of a covered repository (MiSTer-devel/Arcade-IremM72_MiSTer)"
 },
 {
 "repo": "0xECEAD/Arcade-CrystalCastles_MiSTer",
@@ -192334,8 +192334,8 @@ null
 "mame_refs": [
 [
 "shared text",
-"kaneko/kaneko_tmap.cpp",
-136
+"kaneko/sandscrp.cpp",
+418
 ]
 ]
 },
@@ -224006,7 +224006,989 @@ null
 "Blood Warrior [Kaneko Family V3 BETA b01 - MAME ROMs]",
 "Bonk's Adventure: Arcade Version [Kaneko Family V3 BETA b01 - MAME ROMs]"
 ],
-"status": "source not checked out"
+"status": "analyzed",
+"file_scope": "Quartus projects in the folder",
+"mame_drivers": [
+"kaneko/kaneko16.cpp"
+],
+"mame_files": [
+"kaneko/kaneko16.cpp",
+"kaneko/kaneko16.h",
+"kaneko/kaneko16_v.cpp",
+"kaneko/kaneko_calc3.cpp",
+"kaneko/kaneko_calc3.h",
+"kaneko/kaneko_hit.cpp",
+"kaneko/kaneko_hit.h",
+"kaneko/kaneko_spr.cpp",
+"kaneko/kaneko_spr.h",
+"kaneko/kaneko_tmap.cpp",
+"kaneko/kaneko_tmap.h",
+"kaneko/kaneko_toybox.cpp",
+"kaneko/kaneko_toybox.h"
+],
+"own_hdl_files": 43,
+"own_hdl_lines": 7109,
+"excluded_libraries": {
+"apf": 6,
+"sound": 5,
+"vendor": 11
+},
+"reading": "mostly MAME",
+"score": {
+"core": "KanekoFamily",
+"score": 30,
+"confidence": "medium",
+"coverage": 48,
+"evidence_points": 36.7,
+"rule_counts": {
+"mame_cited": 78,
+"mame_verified": 4,
+"mame_transcribed": 2,
+"copied_text": 3
+},
+"modules": [
+{
+"module": "source/core/bloodwar_pocket_game.sv",
+"lines": 199,
+"hw": 0,
+"mame": 1.5,
+"fidelity": 0.2857142857142857
+},
+{
+"module": "source/core/bloodwar_pocket_native_boot.sv",
+"lines": 70,
+"hw": 0,
+"mame": 0,
+"fidelity": 0.5
+},
+{
+"module": "source/core/bloodwar_pocket_rom_stream.sv",
+"lines": 30,
+"hw": 0,
+"mame": 0,
+"fidelity": 0.5
+},
+{
+"module": "source/core/bw_pocket_epoch_reset.sv",
+"lines": 11,
+"hw": 0,
+"mame": 0,
+"fidelity": 0.5
+},
+{
+"module": "source/core/core_bridge_cmd.v",
+"lines": 581,
+"hw": 0,
+"mame": 0,
+"fidelity": 0.5
+},
+{
+"module": "source/core/core_top.sv",
+"lines": 431,
+"hw": 0,
+"mame": 0,
+"fidelity": 0.5
+},
+{
+"module": "source/core/gp2_pocket_pll_p012.sv",
+"lines": 22,
+"hw": 0,
+"mame": 0,
+"fidelity": 0.5
+},
+{
+"module": "source/rtl/cpu/kaneko_bloodwar_bus_sram.sv",
+"lines": 132,
+"hw": 0,
+"mame": 0.5,
+"fidelity": 0.4
+},
+{
+"module": "source/rtl/cpu/kaneko_cpu16_ce.sv",
+"lines": 15,
+"hw": 0,
+"mame": 0,
+"fidelity": 0.5
+},
+{
+"module": "source/rtl/cpu/kaneko_irq.sv",
+"lines": 113,
+"hw": 0,
+"mame": 1.160964047443681,
+"fidelity": 0.3163591818795646
+},
+{
+"module": "source/rtl/gp2_controller_sdram_mobile_p012.sv",
+"lines": 1209,
+"hw": 0,
+"mame": 0,
+"fidelity": 0.5
+},
+{
+"module": "source/rtl/gp2_pocket_apf_loader.sv",
+"lines": 136,
+"hw": 0,
+"mame": 0,
+"fidelity": 0.5
+},
+{
+"module": "source/rtl/gp2_pocket_av_p012.sv",
+"lines": 150,
+"hw": 0,
+"mame": 0,
+"fidelity": 0.5
+},
+{
+"module": "source/rtl/gp2_pocket_sdram_phy_p012.sv",
+"lines": 25,
+"hw": 0,
+"mame": 0,
+"fidelity": 0.5
+},
+{
+"module": "source/rtl/io/kaneko_bloodwar_hit_type1.sv",
+"lines": 150,
+"hw": 0,
+"mame": 3.403677461028802,
+"fidelity": 0.18505915780724833
+},
+{
+"module": "source/rtl/io/kaneko_eeprom93c46.sv",
+"lines": 310,
+"hw": 0,
+"mame": 1.903677461028802,
+"fidelity": 0.25616870501807626
+},
+{
+"module": "source/rtl/io/kaneko_mcuram_packed_round2.sv",
+"lines": 28,
+"hw": 0,
+"mame": 0,
+"fidelity": 0.5
+},
+{
+"module": "source/rtl/io/kaneko_rom_loader.sv",
+"lines": 326,
+"hw": 0,
+"mame": 0,
+"fidelity": 0.5
+},
+{
+"module": "source/rtl/kaneko_bloodwar_machine.sv",
+"lines": 126,
+"hw": 0,
+"mame": 0.5,
+"fidelity": 0.4
+},
+{
+"module": "source/rtl/mem/bw_memory_packed.sv",
+"lines": 152,
+"hw": 0,
+"mame": 0,
+"fidelity": 0.5
+},
+{
+"module": "source/rtl/mem/bw_pocket_cpu_sram.sv",
+"lines": 62,
+"hw": 0,
+"mame": 0,
+"fidelity": 0.5
+},
+{
+"module": "source/rtl/mem/bw_scroll_tail_map.sv",
+"lines": 21,
+"hw": 0,
+"mame": 0,
+"fidelity": 0.5
+},
+{
+"module": "source/rtl/mem/kaneko_bonk_vmem4_packed_round2.sv",
+"lines": 245,
+"hw": 0,
+"mame": 0.792481250360578,
+"fidelity": 0.35810446350208275
+},
+{
+"module": "source/rtl/mem/kaneko_dp16.sv",
+"lines": 9,
+"hw": 0,
+"mame": 0,
+"fidelity": 0.5
+},
+{
+"module": "source/rtl/mem/kaneko_dp8.sv",
+"lines": 34,
+"hw": 0,
+"mame": 0,
+"fidelity": 0.5
+},
+{
+"module": "source/rtl/mem/kaneko_sdram_autotrain.sv",
+"lines": 107,
+"hw": 0,
+"mame": 0,
+"fidelity": 0.5
+},
+{
+"module": "source/rtl/mem/kaneko_sdram_x2.sv",
+"lines": 183,
+"hw": 0,
+"mame": 0,
+"fidelity": 0.5
+},
+{
+"module": "source/rtl/protection/kaneko_toybox_bloodwar.sv",
+"lines": 85,
+"hw": 0,
+"mame": 1.292481250360578,
+"fidelity": 0.30372230666172645
+},
+{
+"module": "source/rtl/protection/kaneko_toybox_bloodwar_frontend.sv",
+"lines": 50,
+"hw": 0,
+"mame": 0.5,
+"fidelity": 0.4
+},
+{
+"module": "source/rtl/protection/kaneko_toybox_com.sv",
+"lines": 37,
+"hw": 0,
+"mame": 0.5,
+"fidelity": 0.4
+},
+{
+"module": "source/rtl/protection/kaneko_toybox_eeprom_dma.sv",
+"lines": 45,
+"hw": 0,
+"mame": 0.5,
+"fidelity": 0.4
+},
+{
+"module": "source/rtl/video/kaneko_bonk_mixer.sv",
+"lines": 24,
+"hw": 0,
+"mame": 0,
+"fidelity": 0.5
+},
+{
+"module": "source/rtl/video/kaneko_bonk_spr_buffer_compact.sv",
+"lines": 59,
+"hw": 0,
+"mame": 0,
+"fidelity": 0.5
+},
+{
+"module": "source/rtl/video/kaneko_kc002_line_draw.sv",
+"lines": 107,
+"hw": 0,
+"mame": 0.792481250360578,
+"fidelity": 0.35810446350208275
+},
+{
+"module": "source/rtl/video/kaneko_kc002_line_sys.sv",
+"lines": 146,
+"hw": 0,
+"mame": 0.792481250360578,
+"fidelity": 0.35810446350208275
+},
+{
+"module": "source/rtl/video/kaneko_kc002_spr.sv",
+"lines": 315,
+"hw": 0,
+"mame": 7.573602462471114,
+"fidelity": 0.10445388806565115
+},
+{
+"module": "source/rtl/video/kaneko_regs16.sv",
+"lines": 77,
+"hw": 0,
+"mame": 4.377443751081734,
+"fidelity": 0.15680263739376474
+},
+{
+"module": "source/rtl/video/kaneko_tilerom.sv",
+"lines": 176,
+"hw": 0,
+"mame": 0.5,
+"fidelity": 0.4
+},
+{
+"module": "source/rtl/video/kaneko_tilerom_sync_tags.sv",
+"lines": 241,
+"hw": 0,
+"mame": 0.5,
+"fidelity": 0.4
+},
+{
+"module": "source/rtl/video/kaneko_tmap.sv",
+"lines": 213,
+"hw": 0,
+"mame": 4.660964047443681,
+"fidelity": 0.15012841878102856
+},
+{
+"module": "source/rtl/video/kaneko_tmap_fetch.sv",
+"lines": 197,
+"hw": 0,
+"mame": 0.5,
+"fidelity": 0.4
+},
+{
+"module": "source/rtl/video/kaneko_tmap_line.sv",
+"lines": 324,
+"hw": 0,
+"mame": 1.0,
+"fidelity": 0.3333333333333333
+},
+{
+"module": "source/rtl/video/kaneko_video_timing.sv",
+"lines": 136,
+"hw": 0,
+"mame": 2.292481250360578,
+"fidelity": 0.2329654905111112
+},
+{
+"module": "README",
+"lines": 1777.25,
+"hw": 0,
+"mame": 1.160964047443681,
+"fidelity": 0.3163591818795646
+}
+],
+"items": [
+{
+"module": "source/core/bloodwar_pocket_game.sv",
+"at": "source/core/bloodwar_pocket_game.sv:102",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "MAME Bonk: both coin inputs are PORT_IMPULSE(2)."
+},
+{
+"module": "source/core/bloodwar_pocket_game.sv",
+"at": "source/core/bloodwar_pocket_game.sv:106",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "MAME P1/P2 bits 8..15: U,D,L,R,B1,B2,B3,B4 active-low."
+},
+{
+"module": "source/core/bloodwar_pocket_game.sv",
+"at": "source/core/bloodwar_pocket_game.sv:112",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "Blood Warrior MAME DSW1 defaults FE00: demo sounds on, service off, flip off, difficulty 1, join enabled, two-credit start off."
+},
+{
+"module": "source/core/bloodwar_pocket_game.sv",
+"at": "source/core/bloodwar_pocket_game.sv:129",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "MAME loads mcu.124 with ROM_LOAD16_WORD_SWAP; MRA stores raw bytes, so swap A0 on fetch."
+},
+{
+"module": "source/core/bloodwar_pocket_game.sv",
+"at": "source/core/bloodwar_pocket_game.sv:130",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "Generic Toybox transfers read its upper 64 KiB (MAME handle_04_subcommand src = mcudata+0x10000)."
+},
+{
+"module": "source/core/bloodwar_pocket_game.sv",
+"at": "source/core/bloodwar_pocket_game.sv:139",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "MAME GTMR/Bonk sets both VIEW2 chips to dx=0x33, dy=0."
+},
+{
+"module": "source/core/bloodwar_pocket_game.sv",
+"at": "source/core/bloodwar_pocket_game.sv:149",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "MAME VIEW2 set_scrolldx: layer 0 uses dx, layer 1 uses dx+2 on each chip."
+},
+{
+"module": "source/rtl/cpu/kaneko_bloodwar_bus_sram.sv",
+"at": "source/rtl/cpu/kaneko_bloodwar_bus_sram.sv:5",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "Address map follows MAME 0.289 bonkadv_map."
+},
+{
+"module": "source/rtl/cpu/kaneko_irq.sv",
+"at": "source/rtl/cpu/kaneko_irq.sv:7",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "kaneko16.cpp, kaneko16_state::interrupt — a scanline timer configured with `configure_scanline(..., \"screen\", 0, 1)`, so it runs once per raw scanline and `param` is vpos:"
+},
+{
+"module": "source/rtl/cpu/kaneko_irq.sv",
+"at": "source/rtl/cpu/kaneko_irq.sv:21",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "The driver sets `set_size(256, 256)` with `set_visarea(0, 255, 16, 239)`, so MAME's vpos counts from the top of the blanked frame with the visible area starting at 16 — exactly what kaneko_video_timing does with V_START = 16."
+},
+{
+"module": "source/rtl/cpu/kaneko_irq.sv",
+"at": "source/rtl/cpu/kaneko_irq.sv:25",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "They are parameters anyway, because the frame is 264 lines here and 256 in MAME and the timing is not PCB-verified (design study §9)."
+},
+{
+"module": "source/rtl/cpu/kaneko_irq.sv",
+"at": "source/rtl/cpu/kaneko_irq.sv:35",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "MAME asserts each level with HOLD_LINE, which keeps the line asserted until the CPU acknowledges it."
+},
+{
+"module": "source/rtl/io/kaneko_bloodwar_hit_type1.sv",
+"at": "source/rtl/io/kaneko_bloodwar_hit_type1.sv:3",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "Blood Warrior HIT type1, based on the supplied pinned MAME 0.289 source: docs/mame/kaneko_hit.cpp:235-356; kaneko16.cpp:387,2003."
+},
+{
+"module": "source/rtl/io/kaneko_bloodwar_hit_type1.sv",
+"at": "source/rtl/io/kaneko_bloodwar_hit_type1.sv:5",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "kaneko_hit.cpp SHA256: 698fc3ddf8fd3d37d23fe7730090bbf59c9f3c199096f3f345d703c935f05a41"
+},
+{
+"module": "source/rtl/io/kaneko_bloodwar_hit_type1.sv",
+"at": "source/rtl/io/kaneko_bloodwar_hit_type1.sv:15",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "MAME type1 masks data before assignment, so disabled bytes become zero, rather than preserving the previous register bytes."
+},
+{
+"module": "source/rtl/io/kaneko_bloodwar_hit_type1.sv",
+"at": "source/rtl/io/kaneko_bloodwar_hit_type1.sv:19",
+"rule": "mame_verified",
+"points": -2,
+"text": "rst is synchronous startup initialization, matching MAME's zeroed device construction."
+},
+{
+"module": "source/rtl/io/kaneko_bloodwar_hit_type1.sv",
+"at": "source/rtl/io/kaneko_bloodwar_hit_type1.sv:20",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "MAME device_reset() is empty: do not drive rst for a MAME-like soft reset that must preserve these registers."
+},
+{
+"module": "source/rtl/io/kaneko_bloodwar_hit_type1.sv",
+"at": "source/rtl/io/kaneko_bloodwar_hit_type1.sv:47",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "Exact algebraic reduction of MAME's widened center/edge arithmetic."
+},
+{
+"module": "source/rtl/io/kaneko_bloodwar_hit_type1.sv",
+"at": "source/rtl/io/kaneko_bloodwar_hit_type1.sv:74",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "The second nibble is a constant 4 and the first can reach 0xf, which is not a typo in either place: both are in kaneko_hit.cpp verbatim."
+},
+{
+"module": "source/rtl/io/kaneko_eeprom93c46.sv",
+"at": "source/rtl/io/kaneko_eeprom93c46.sv:16",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "MODELLED ON eepromser.cpp, NOT ON THE DATASHEET"
+},
+{
+"module": "source/rtl/io/kaneko_eeprom93c46.sv",
+"at": "source/rtl/io/kaneko_eeprom93c46.sv:22",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "It is open-drain with a pull-up, so outside a read it reads 1, not 0 (eepromser.cpp:288, m_do_tristate = ASSERT_LINE)."
+},
+{
+"module": "source/rtl/io/kaneko_eeprom93c46.sv",
+"at": "source/rtl/io/kaneko_eeprom93c46.sv:28",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "* WHILE WAITING FOR A START BIT, DO IS THE READY/BUSY STATUS, not the idle level (eepromser.cpp:658, the 93Cxx override)."
+},
+{
+"module": "source/rtl/io/kaneko_eeprom93c46.sv",
+"at": "source/rtl/io/kaneko_eeprom93c46.sv:32",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "93Cxx enables streaming, so after the sixteenth bit the address auto-increments and the next word follows with no new command (eepromser.cpp:415)."
+},
+{
+"module": "source/rtl/io/kaneko_eeprom93c46.sv",
+"at": "source/rtl/io/kaneko_eeprom93c46.sv:36",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "Timings are MAME's (eeprom.cpp:42-45) and are close to a real part: a write takes 1750 us, an erase 1000 us, and erase-all/write-all 8000 us."
+},
+{
+"module": "source/rtl/io/kaneko_eeprom93c46.sv",
+"at": "source/rtl/io/kaneko_eeprom93c46.sv:40",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "Verified two ways: a directed testbench for the protocol, and a replay of MAME's own captured CLK/DI/CS sequence checking every value the game reads back — 20,910 reads, zero mismatches (`make eetest`)."
+},
+{
+"module": "source/rtl/io/kaneko_eeprom93c46.sv",
+"at": "source/rtl/io/kaneko_eeprom93c46.sv:123",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "Blood Warrior has no Bonk factory EEPROM defaults in MAME."
+},
+{
+"module": "source/rtl/io/kaneko_eeprom93c46.sv",
+"at": "source/rtl/io/kaneko_eeprom93c46.sv:127",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "S_WAIT_DONE is eepromser.cpp's STATE_WAIT_FOR_COMPLETION."
+},
+{
+"module": "source/rtl/io/kaneko_eeprom93c46.sv",
+"at": "source/rtl/io/kaneko_eeprom93c46.sv:128",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "It matters because DO reads HIGH throughout it — not the ready/busy status, which only applies while waiting for a start bit (eepromser.cpp:658)."
+},
+{
+"module": "source/rtl/io/kaneko_eeprom93c46.sv",
+"at": "source/rtl/io/kaneko_eeprom93c46.sv:130",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "Sending the status here instead reported busy where MAME reported 1, on every programming cycle the game performed."
+},
+{
+"module": "source/rtl/io/kaneko_eeprom93c46.sv",
+"at": "source/rtl/io/kaneko_eeprom93c46.sv:155",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "eepromser.cpp:658 — a 93Cxx returns the ready/busy status while it waits for a start bit, and the ordinary DO level otherwise."
+},
+{
+"module": "source/rtl/io/kaneko_eeprom93c46.sv",
+"at": "source/rtl/io/kaneko_eeprom93c46.sv:268",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "The address wraps at 64, so a host that keeps clocking walks the array and comes back round, which is what MAME does."
+},
+{
+"module": "source/rtl/io/kaneko_eeprom93c46.sv",
+"at": "source/rtl/io/kaneko_eeprom93c46.sv:293",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "A write attempted while locked does not wait for a completion it is never going to make; it resets (eepromser.cpp execute_write_command)."
+},
+{
+"module": "source/rtl/kaneko_bloodwar_machine.sv",
+"at": "source/rtl/kaneko_bloodwar_machine.sv:86",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "MAME bloodwar_coin_lockout_w: bits 0/1 are physical coin counters and bit 7 drives both chute lockouts."
+},
+{
+"module": "source/rtl/mem/kaneko_bonk_vmem4_packed_round2.sv",
+"at": "source/rtl/mem/kaneko_bonk_vmem4_packed_round2.sv:18",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "VIEW2 window   0x4000 bytes each: vram_1 at 0x0000, vram_0 at 0x1000, scroll_1 at 0x2000, scroll_0 at 0x3000 (kaneko_tmap.cpp vram_map)."
+},
+{
+"module": "source/rtl/mem/kaneko_bonk_vmem4_packed_round2.sv",
+"at": "source/rtl/mem/kaneko_bonk_vmem4_packed_round2.sv:24",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "A tile entry is two adjacent words, attr then code (kaneko_tmap.cpp:126), and kaneko_tmap_fetch wants both in a single 32-bit read; and each layer needs its own scroll word in the same cycle."
+},
+{
+"module": "source/rtl/protection/kaneko_toybox_bloodwar.sv",
+"at": "source/rtl/protection/kaneko_toybox_bloodwar.sv:3",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "Pinned MAME 0.289 kaneko_toybox.cpp:409-564; no Bonk-specific 04 hardcodes."
+},
+{
+"module": "source/rtl/protection/kaneko_toybox_bloodwar.sv",
+"at": "source/rtl/protection/kaneko_toybox_bloodwar.sv:5",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "External ROM interface reads RAW, MAME word-swapped MCU region upper 64KiB: rom_addr = romstart + idx, then upstream Bonk tilerom applies addr^1 to recover the physical ROM byte lane, as it does for Bonk."
+},
+{
+"module": "source/rtl/protection/kaneko_toybox_bloodwar.sv",
+"at": "source/rtl/protection/kaneko_toybox_bloodwar.sv:10",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "The MAME decryption algorithm table is logic, not game ROM data."
+},
+{
+"module": "source/rtl/protection/kaneko_toybox_bloodwar.sv",
+"at": "source/rtl/protection/kaneko_toybox_bloodwar.sv:11",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "MAME's little_endian_cast<uint8_t> write requires destination byte XOR 1."
+},
+{
+"module": "source/rtl/protection/kaneko_toybox_bloodwar.sv",
+"at": "source/rtl/protection/kaneko_toybox_bloodwar.sv:47",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "0x43 is BONK-specific in MAME, and deliberately not implemented here."
+},
+{
+"module": "source/rtl/protection/kaneko_toybox_bloodwar_frontend.sv",
+"at": "source/rtl/protection/kaneko_toybox_bloodwar_frontend.sv:4",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "MAME reads command/destination/subcommand from shared RAM byte offsets 10/12/14."
+},
+{
+"module": "source/rtl/protection/kaneko_toybox_com.sv",
+"at": "source/rtl/protection/kaneko_toybox_com.sv:1",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "MAME COMBINE_DATA semantics: command fires only when all four 16-bit latches equal FFFF, then all four clear."
+},
+{
+"module": "source/rtl/protection/kaneko_toybox_eeprom_dma.sv",
+"at": "source/rtl/protection/kaneko_toybox_eeprom_dma.sv:3",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "Blood Warrior MAME TOYBOX supports EEPROM 02/42, not Bonk factory 43."
+},
+{
+"module": "source/rtl/video/kaneko_kc002_line_draw.sv",
+"at": "source/rtl/video/kaneko_kc002_line_draw.sv:32",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "MAME KC002 layout_16x16x8 is four 8x8 byte blocks: TL,TR,BL,BR."
+},
+{
+"module": "source/rtl/video/kaneko_kc002_line_draw.sv",
+"at": "source/rtl/video/kaneko_kc002_line_draw.sv:64",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "BONK-099: MAME still parses the 888 unused zero records, but Bonk tile 0 is 256 bytes of transparent pen 0."
+},
+{
+"module": "source/rtl/video/kaneko_kc002_line_sys.sv",
+"at": "source/rtl/video/kaneko_kc002_line_sys.sv:37",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "Scratch prefilter: 1024 resolved sprites remain MAME-ordered in tbl."
+},
+{
+"module": "source/rtl/video/kaneko_kc002_line_sys.sv",
+"at": "source/rtl/video/kaneko_kc002_line_sys.sv:96",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "Append only sprites crossing that line, preserving increasing MAME RAM index/last-first draw order."
+},
+{
+"module": "source/rtl/video/kaneko_kc002_spr.sv",
+"at": "source/rtl/video/kaneko_kc002_spr.sv:6",
+"rule": "mame_transcribed",
+"points": -3,
+"text": "Behaviour transcribed from MAME's kaneko16_sprite_device / kaneko_vu002_sprite_device (src/mame/kaneko/kaneko_spr.cpp, BSD-3-Clause, Luca Elia and David Haywood)."
+},
+{
+"module": "source/rtl/video/kaneko_kc002_spr.sv",
+"at": "source/rtl/video/kaneko_kc002_spr.sv:11",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "Order matters and cannot be parallelised: MAME's own comment is explicit that sprites \"*must* be parsed from the first in RAM to the last, because of the multisprite feature\", and separately that they must be *drawn* last-to-first for prior"
+},
+{
+"module": "source/rtl/video/kaneko_kc002_spr.sv",
+"at": "source/rtl/video/kaneko_kc002_spr.sv:39",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "Addition is congruent mod 2^16, so 16-bit wrapping arithmetic throughout is exact — MAME's use of `int` for the intermediates makes no difference to the result."
+},
+{
+"module": "source/rtl/video/kaneko_kc002_spr.sv",
+"at": "source/rtl/video/kaneko_kc002_spr.sv:134",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "[10] is blank in MAME's format table and unread"
+},
+{
+"module": "source/rtl/video/kaneko_kc002_spr.sv",
+"at": "source/rtl/video/kaneko_kc002_spr.sv:138",
+"rule": "mame_verified",
+"points": -2,
+"text": "Reset at the start of every pass, the same as MAME's locals in draw_sprites()."
+},
+{
+"module": "source/rtl/video/kaneko_kc002_spr.sv",
+"at": "source/rtl/video/kaneko_kc002_spr.sv:175",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "B.Rap Boys is the only game wanting the latter, and MAME flags it as not properly understood."
+},
+{
+"module": "source/rtl/video/kaneko_kc002_spr.sv",
+"at": "source/rtl/video/kaneko_kc002_spr.sv:240",
+"rule": "mame_verified",
+"points": -2,
+"text": "It was missing because the testbench modelled sprite RAM combinationally while claiming to model it synchronously, so the parser matched MAME in simulation and read the wrong word of every record against the real memory."
+},
+{
+"module": "source/rtl/video/kaneko_kc002_spr.sv",
+"at": "source/rtl/video/kaneko_kc002_spr.sv:272",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "Update the latches exactly where MAME does."
+},
+{
+"module": "source/rtl/video/kaneko_kc002_spr.sv",
+"at": "source/rtl/video/kaneko_kc002_spr.sv:305",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "------------------------------------------------------------- KC-002 pixel address MAME layout_16x16x8: 256 bytes/tile, row-major 16x16, one byte per pixel."
+},
+{
+"module": "source/rtl/video/kaneko_regs16.sv",
+"at": "source/rtl/video/kaneko_regs16.sv:9",
+"rule": "mame_verified",
+"points": -2,
+"text": "That cost nothing while the video path was not driven from them — every register access explbrkr makes in its first 300,000 bus cycles is a write, so the traces still matched MAME exactly — and it costs everything the moment the pixel path "
+},
+{
+"module": "source/rtl/video/kaneko_regs16.sv",
+"at": "source/rtl/video/kaneko_regs16.sv:14",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "WHAT THE VIEW2 REGISTERS MEAN (kaneko_tmap.cpp:214-227)"
+},
+{
+"module": "source/rtl/video/kaneko_regs16.sv",
+"at": "source/rtl/video/kaneko_regs16.sv:26",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "Layer control bits (reg 4), from kaneko_tmap.cpp prepare_common():"
+},
+{
+"module": "source/rtl/video/kaneko_regs16.sv",
+"at": "source/rtl/video/kaneko_regs16.sv:28",
+"rule": "copied_text",
+"points": -1,
+"text": "12  layer 0 DISABLE       enable(BIT(~layers_flip_0, 12))",
+"mame_refs": [
+[
+"shared text",
+"kaneko/kaneko_tmap.cpp",
+194
+]
+]
+},
+{
+"module": "source/rtl/video/kaneko_regs16.sv",
+"at": "source/rtl/video/kaneko_regs16.sv:29",
+"rule": "copied_text",
+"points": -1,
+"text": "4  layer 1 DISABLE       enable(BIT(~layers_flip_0,  4))",
+"mame_refs": [
+[
+"shared text",
+"kaneko/kaneko_tmap.cpp",
+195
+]
+]
+},
+{
+"module": "source/rtl/video/kaneko_tilerom.sv",
+"at": "source/rtl/video/kaneko_tilerom.sv:64",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "Measured against MAME frame900, four simultaneous production layers with 64 direct-mapped 8-byte blocks per layer reduce SDRAM bursts dramatically, retain exact pixels and meet 3072-clock line deadlines in the tested model."
+},
+{
+"module": "source/rtl/video/kaneko_tilerom_sync_tags.sv",
+"at": "source/rtl/video/kaneko_tilerom_sync_tags.sv:64",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "Measured against MAME frame900, four simultaneous production layers with 64 direct-mapped 8-byte blocks per layer reduce SDRAM bursts dramatically, retain exact pixels and meet 3072-clock line deadlines in the tested model."
+},
+{
+"module": "source/rtl/video/kaneko_tmap.sv",
+"at": "source/rtl/video/kaneko_tmap.sv:6",
+"rule": "mame_transcribed",
+"points": -3,
+"text": "Behaviour transcribed from MAME's kaneko_view2_tilemap_device (src/mame/kaneko/kaneko_tmap.cpp, BSD-3-Clause, Luca Elia and David Haywood) together with the tilemap scroll semantics in src/emu/tilemap.cpp and the tile layout gfx_8x8x4_row_2"
+},
+{
+"module": "source/rtl/video/kaneko_tmap.sv",
+"at": "source/rtl/video/kaneko_tmap.sv:12",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "MAME names them FG and BG in its register documentation but wires them the other way round in the device, which is a trap worth stating once:"
+},
+{
+"module": "source/rtl/video/kaneko_tmap.sv",
+"at": "source/rtl/video/kaneko_tmap.sv:19",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "See vram_map() in kaneko_tmap.cpp."
+},
+{
+"module": "source/rtl/video/kaneko_tmap.sv",
+"at": "source/rtl/video/kaneko_tmap.sv:29",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "**linescroll is indexed by map_y, not screen_y.** MAME's rowscroll index is a *tilemap* row: draw_instance() places tilemap row r at screen line r + ypos, and the scroll for row r is rowscroll[r]."
+},
+{
+"module": "source/rtl/video/kaneko_tmap.sv",
+"at": "source/rtl/video/kaneko_tmap.sv:36",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "**dx differs by 2 between the layers.** MAME sets scrolldx to -dx for tmap[0] and -(dx+2) for tmap[1]; the caller passes the already-adjusted value here."
+},
+{
+"module": "source/rtl/video/kaneko_tmap.sv",
+"at": "source/rtl/video/kaneko_tmap.sv:55",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "14 bits so the three-term sum cannot itself overflow; only the final truncation to 9 bits is meant to lose information, and that truncation IS the mod 512 (two's complement wrap gives the same answer as MAME's clamp-into-range in effective_"
+},
+{
+"module": "source/rtl/video/kaneko_tmap.sv",
+"at": "source/rtl/video/kaneko_tmap.sv:76",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "Wraps at 16 bits exactly as MAME's u16 addition does."
+},
+{
+"module": "source/rtl/video/kaneko_tmap.sv",
+"at": "source/rtl/video/kaneko_tmap.sv:106",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "Tile attribute word, from kaneko_tmap.cpp:"
+},
+{
+"module": "source/rtl/video/kaneko_tmap.sv",
+"at": "source/rtl/video/kaneko_tmap.sv:116",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "Note the flip assignment: MAME writes TILE_FLIPXY(attr & 3), and TILE_FLIPXY SWAPS the two bits (tilemap.h: ((xy & 2) >> 1) | ((xy & 1) << 1))."
+},
+{
+"module": "source/rtl/video/kaneko_tmap.sv",
+"at": "source/rtl/video/kaneko_tmap.sv:122",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "[15:11] documented \"unused?\" in MAME and"
+},
+{
+"module": "source/rtl/video/kaneko_tmap_fetch.sv",
+"at": "source/rtl/video/kaneko_tmap_fetch.sv:6",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "Wraps the (MAME-verified) combinational address engine in kaneko_tmap.sv with the memory accesses it implies, at one pixel per clock."
+},
+{
+"module": "source/rtl/video/kaneko_tmap_line.sv",
+"at": "source/rtl/video/kaneko_tmap_line.sv:47",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "MAME VIEW2 set_offset display dimensions"
+},
+{
+"module": "source/rtl/video/kaneko_tmap_line.sv",
+"at": "source/rtl/video/kaneko_tmap_line.sv:160",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "MAME tilemap global flip is not a final-picture mirror."
+},
+{
+"module": "source/rtl/video/kaneko_tmap_line.sv",
+"at": "source/rtl/video/kaneko_tmap_line.sv:228",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "rd_x is also raw screen X. Convert it back to the compact line-buffer column; B.Rap is 40..295 on the PCB/MAME screen but stores 256 pixels."
+},
+{
+"module": "source/rtl/video/kaneko_video_timing.sv",
+"at": "source/rtl/video/kaneko_video_timing.sv:9",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "MAME never calls set_raw() for any Kaneko16 game, so the pixel clock and blanking are unrecorded — the design study lists this as an open gap and docs/findings.md carries it."
+},
+{
+"module": "source/rtl/video/kaneko_video_timing.sv",
+"at": "source/rtl/video/kaneko_video_timing.sv:11",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "What MAME does give is one precise refresh rate, for Wing Force: set_refresh_hz(59.1854)."
+},
+{
+"module": "source/rtl/video/kaneko_video_timing.sv",
+"at": "source/rtl/video/kaneko_video_timing.sv:19",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "against MAME's 59.1854 — four decimal places."
+},
+{
+"module": "source/rtl/video/kaneko_video_timing.sv",
+"at": "source/rtl/video/kaneko_video_timing.sv:74",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "The tilemap and sprite maths expect the coordinate MAME uses, so screen_x has to start there too -- exactly the reason screen_y carries v_start rather than counting from the top of the window."
+},
+{
+"module": "source/rtl/video/kaneko_video_timing.sv",
+"at": "source/rtl/video/kaneko_video_timing.sv:131",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "The tilemap maths adds the per-game dy and expects the same coordinate MAME uses, where visarea starts at 16 rather than 0."
+},
+{
+"module": "source/rtl/video/kaneko_video_timing.sv",
+"at": "source/rtl/video/kaneko_video_timing.sv:21",
+"rule": "copied_text",
+"points": -1,
+"text": "XTAL(12'000'000) \"verified on pcb\", and 12/2 = 6.",
+"mame_refs": [
+[
+"shared text",
+"kaneko/kaneko16.cpp",
+1761
+]
+]
+},
+{
+"module": "README.md",
+"at": "README.md:77",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "Image sources: IGDB cover reference, Blogger arcade screenshot and [MAME data / Spludlow](https://data.spludlow.co.uk/mame/machine/bloodwar) arcade screenshot."
+},
+{
+"module": "README.md",
+"at": "README.md:155",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "Approve the two official MAME reference downloads or select matching local files."
+},
+{
+"module": "README.md",
+"at": "README.md:159",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "MAME reference C++ files are fetched only with the user's consent; the pinned compatible versions are verified locally and not redistributed."
+},
+{
+"module": "README.md",
+"at": "README.md:184",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "New ROMs are produced by the included Windows builder from your own MAME archives."
+}
+]
+}
 },
 {
 "db": "bazset",
@@ -224032,7 +225014,989 @@ null
 "Blood Warrior [Kaneko Family V3 BETA b01 - MAME ROMs]",
 "Bonk's Adventure: Arcade Version [Kaneko Family V3 BETA b01 - MAME ROMs]"
 ],
-"status": "source not checked out"
+"status": "analyzed",
+"file_scope": "Quartus projects in the folder",
+"mame_drivers": [
+"kaneko/kaneko16.cpp"
+],
+"mame_files": [
+"kaneko/kaneko16.cpp",
+"kaneko/kaneko16.h",
+"kaneko/kaneko16_v.cpp",
+"kaneko/kaneko_calc3.cpp",
+"kaneko/kaneko_calc3.h",
+"kaneko/kaneko_hit.cpp",
+"kaneko/kaneko_hit.h",
+"kaneko/kaneko_spr.cpp",
+"kaneko/kaneko_spr.h",
+"kaneko/kaneko_tmap.cpp",
+"kaneko/kaneko_tmap.h",
+"kaneko/kaneko_toybox.cpp",
+"kaneko/kaneko_toybox.h"
+],
+"own_hdl_files": 43,
+"own_hdl_lines": 7109,
+"excluded_libraries": {
+"apf": 6,
+"sound": 5,
+"vendor": 11
+},
+"reading": "mostly MAME",
+"score": {
+"core": "KanekoFamily",
+"score": 30,
+"confidence": "medium",
+"coverage": 48,
+"evidence_points": 36.7,
+"rule_counts": {
+"mame_cited": 78,
+"mame_verified": 4,
+"mame_transcribed": 2,
+"copied_text": 3
+},
+"modules": [
+{
+"module": "source/core/bloodwar_pocket_game.sv",
+"lines": 199,
+"hw": 0,
+"mame": 1.5,
+"fidelity": 0.2857142857142857
+},
+{
+"module": "source/core/bloodwar_pocket_native_boot.sv",
+"lines": 70,
+"hw": 0,
+"mame": 0,
+"fidelity": 0.5
+},
+{
+"module": "source/core/bloodwar_pocket_rom_stream.sv",
+"lines": 30,
+"hw": 0,
+"mame": 0,
+"fidelity": 0.5
+},
+{
+"module": "source/core/bw_pocket_epoch_reset.sv",
+"lines": 11,
+"hw": 0,
+"mame": 0,
+"fidelity": 0.5
+},
+{
+"module": "source/core/core_bridge_cmd.v",
+"lines": 581,
+"hw": 0,
+"mame": 0,
+"fidelity": 0.5
+},
+{
+"module": "source/core/core_top.sv",
+"lines": 431,
+"hw": 0,
+"mame": 0,
+"fidelity": 0.5
+},
+{
+"module": "source/core/gp2_pocket_pll_p012.sv",
+"lines": 22,
+"hw": 0,
+"mame": 0,
+"fidelity": 0.5
+},
+{
+"module": "source/rtl/cpu/kaneko_bloodwar_bus_sram.sv",
+"lines": 132,
+"hw": 0,
+"mame": 0.5,
+"fidelity": 0.4
+},
+{
+"module": "source/rtl/cpu/kaneko_cpu16_ce.sv",
+"lines": 15,
+"hw": 0,
+"mame": 0,
+"fidelity": 0.5
+},
+{
+"module": "source/rtl/cpu/kaneko_irq.sv",
+"lines": 113,
+"hw": 0,
+"mame": 1.160964047443681,
+"fidelity": 0.3163591818795646
+},
+{
+"module": "source/rtl/gp2_controller_sdram_mobile_p012.sv",
+"lines": 1209,
+"hw": 0,
+"mame": 0,
+"fidelity": 0.5
+},
+{
+"module": "source/rtl/gp2_pocket_apf_loader.sv",
+"lines": 136,
+"hw": 0,
+"mame": 0,
+"fidelity": 0.5
+},
+{
+"module": "source/rtl/gp2_pocket_av_p012.sv",
+"lines": 150,
+"hw": 0,
+"mame": 0,
+"fidelity": 0.5
+},
+{
+"module": "source/rtl/gp2_pocket_sdram_phy_p012.sv",
+"lines": 25,
+"hw": 0,
+"mame": 0,
+"fidelity": 0.5
+},
+{
+"module": "source/rtl/io/kaneko_bloodwar_hit_type1.sv",
+"lines": 150,
+"hw": 0,
+"mame": 3.403677461028802,
+"fidelity": 0.18505915780724833
+},
+{
+"module": "source/rtl/io/kaneko_eeprom93c46.sv",
+"lines": 310,
+"hw": 0,
+"mame": 1.903677461028802,
+"fidelity": 0.25616870501807626
+},
+{
+"module": "source/rtl/io/kaneko_mcuram_packed_round2.sv",
+"lines": 28,
+"hw": 0,
+"mame": 0,
+"fidelity": 0.5
+},
+{
+"module": "source/rtl/io/kaneko_rom_loader.sv",
+"lines": 326,
+"hw": 0,
+"mame": 0,
+"fidelity": 0.5
+},
+{
+"module": "source/rtl/kaneko_bloodwar_machine.sv",
+"lines": 126,
+"hw": 0,
+"mame": 0.5,
+"fidelity": 0.4
+},
+{
+"module": "source/rtl/mem/bw_memory_packed.sv",
+"lines": 152,
+"hw": 0,
+"mame": 0,
+"fidelity": 0.5
+},
+{
+"module": "source/rtl/mem/bw_pocket_cpu_sram.sv",
+"lines": 62,
+"hw": 0,
+"mame": 0,
+"fidelity": 0.5
+},
+{
+"module": "source/rtl/mem/bw_scroll_tail_map.sv",
+"lines": 21,
+"hw": 0,
+"mame": 0,
+"fidelity": 0.5
+},
+{
+"module": "source/rtl/mem/kaneko_bonk_vmem4_packed_round2.sv",
+"lines": 245,
+"hw": 0,
+"mame": 0.792481250360578,
+"fidelity": 0.35810446350208275
+},
+{
+"module": "source/rtl/mem/kaneko_dp16.sv",
+"lines": 9,
+"hw": 0,
+"mame": 0,
+"fidelity": 0.5
+},
+{
+"module": "source/rtl/mem/kaneko_dp8.sv",
+"lines": 34,
+"hw": 0,
+"mame": 0,
+"fidelity": 0.5
+},
+{
+"module": "source/rtl/mem/kaneko_sdram_autotrain.sv",
+"lines": 107,
+"hw": 0,
+"mame": 0,
+"fidelity": 0.5
+},
+{
+"module": "source/rtl/mem/kaneko_sdram_x2.sv",
+"lines": 183,
+"hw": 0,
+"mame": 0,
+"fidelity": 0.5
+},
+{
+"module": "source/rtl/protection/kaneko_toybox_bloodwar.sv",
+"lines": 85,
+"hw": 0,
+"mame": 1.292481250360578,
+"fidelity": 0.30372230666172645
+},
+{
+"module": "source/rtl/protection/kaneko_toybox_bloodwar_frontend.sv",
+"lines": 50,
+"hw": 0,
+"mame": 0.5,
+"fidelity": 0.4
+},
+{
+"module": "source/rtl/protection/kaneko_toybox_com.sv",
+"lines": 37,
+"hw": 0,
+"mame": 0.5,
+"fidelity": 0.4
+},
+{
+"module": "source/rtl/protection/kaneko_toybox_eeprom_dma.sv",
+"lines": 45,
+"hw": 0,
+"mame": 0.5,
+"fidelity": 0.4
+},
+{
+"module": "source/rtl/video/kaneko_bonk_mixer.sv",
+"lines": 24,
+"hw": 0,
+"mame": 0,
+"fidelity": 0.5
+},
+{
+"module": "source/rtl/video/kaneko_bonk_spr_buffer_compact.sv",
+"lines": 59,
+"hw": 0,
+"mame": 0,
+"fidelity": 0.5
+},
+{
+"module": "source/rtl/video/kaneko_kc002_line_draw.sv",
+"lines": 107,
+"hw": 0,
+"mame": 0.792481250360578,
+"fidelity": 0.35810446350208275
+},
+{
+"module": "source/rtl/video/kaneko_kc002_line_sys.sv",
+"lines": 146,
+"hw": 0,
+"mame": 0.792481250360578,
+"fidelity": 0.35810446350208275
+},
+{
+"module": "source/rtl/video/kaneko_kc002_spr.sv",
+"lines": 315,
+"hw": 0,
+"mame": 7.573602462471114,
+"fidelity": 0.10445388806565115
+},
+{
+"module": "source/rtl/video/kaneko_regs16.sv",
+"lines": 77,
+"hw": 0,
+"mame": 4.377443751081734,
+"fidelity": 0.15680263739376474
+},
+{
+"module": "source/rtl/video/kaneko_tilerom.sv",
+"lines": 176,
+"hw": 0,
+"mame": 0.5,
+"fidelity": 0.4
+},
+{
+"module": "source/rtl/video/kaneko_tilerom_sync_tags.sv",
+"lines": 241,
+"hw": 0,
+"mame": 0.5,
+"fidelity": 0.4
+},
+{
+"module": "source/rtl/video/kaneko_tmap.sv",
+"lines": 213,
+"hw": 0,
+"mame": 4.660964047443681,
+"fidelity": 0.15012841878102856
+},
+{
+"module": "source/rtl/video/kaneko_tmap_fetch.sv",
+"lines": 197,
+"hw": 0,
+"mame": 0.5,
+"fidelity": 0.4
+},
+{
+"module": "source/rtl/video/kaneko_tmap_line.sv",
+"lines": 324,
+"hw": 0,
+"mame": 1.0,
+"fidelity": 0.3333333333333333
+},
+{
+"module": "source/rtl/video/kaneko_video_timing.sv",
+"lines": 136,
+"hw": 0,
+"mame": 2.292481250360578,
+"fidelity": 0.2329654905111112
+},
+{
+"module": "README",
+"lines": 1777.25,
+"hw": 0,
+"mame": 1.160964047443681,
+"fidelity": 0.3163591818795646
+}
+],
+"items": [
+{
+"module": "source/core/bloodwar_pocket_game.sv",
+"at": "source/core/bloodwar_pocket_game.sv:102",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "MAME Bonk: both coin inputs are PORT_IMPULSE(2)."
+},
+{
+"module": "source/core/bloodwar_pocket_game.sv",
+"at": "source/core/bloodwar_pocket_game.sv:106",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "MAME P1/P2 bits 8..15: U,D,L,R,B1,B2,B3,B4 active-low."
+},
+{
+"module": "source/core/bloodwar_pocket_game.sv",
+"at": "source/core/bloodwar_pocket_game.sv:112",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "Blood Warrior MAME DSW1 defaults FE00: demo sounds on, service off, flip off, difficulty 1, join enabled, two-credit start off."
+},
+{
+"module": "source/core/bloodwar_pocket_game.sv",
+"at": "source/core/bloodwar_pocket_game.sv:129",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "MAME loads mcu.124 with ROM_LOAD16_WORD_SWAP; MRA stores raw bytes, so swap A0 on fetch."
+},
+{
+"module": "source/core/bloodwar_pocket_game.sv",
+"at": "source/core/bloodwar_pocket_game.sv:130",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "Generic Toybox transfers read its upper 64 KiB (MAME handle_04_subcommand src = mcudata+0x10000)."
+},
+{
+"module": "source/core/bloodwar_pocket_game.sv",
+"at": "source/core/bloodwar_pocket_game.sv:139",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "MAME GTMR/Bonk sets both VIEW2 chips to dx=0x33, dy=0."
+},
+{
+"module": "source/core/bloodwar_pocket_game.sv",
+"at": "source/core/bloodwar_pocket_game.sv:149",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "MAME VIEW2 set_scrolldx: layer 0 uses dx, layer 1 uses dx+2 on each chip."
+},
+{
+"module": "source/rtl/cpu/kaneko_bloodwar_bus_sram.sv",
+"at": "source/rtl/cpu/kaneko_bloodwar_bus_sram.sv:5",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "Address map follows MAME 0.289 bonkadv_map."
+},
+{
+"module": "source/rtl/cpu/kaneko_irq.sv",
+"at": "source/rtl/cpu/kaneko_irq.sv:7",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "kaneko16.cpp, kaneko16_state::interrupt — a scanline timer configured with `configure_scanline(..., \"screen\", 0, 1)`, so it runs once per raw scanline and `param` is vpos:"
+},
+{
+"module": "source/rtl/cpu/kaneko_irq.sv",
+"at": "source/rtl/cpu/kaneko_irq.sv:21",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "The driver sets `set_size(256, 256)` with `set_visarea(0, 255, 16, 239)`, so MAME's vpos counts from the top of the blanked frame with the visible area starting at 16 — exactly what kaneko_video_timing does with V_START = 16."
+},
+{
+"module": "source/rtl/cpu/kaneko_irq.sv",
+"at": "source/rtl/cpu/kaneko_irq.sv:25",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "They are parameters anyway, because the frame is 264 lines here and 256 in MAME and the timing is not PCB-verified (design study §9)."
+},
+{
+"module": "source/rtl/cpu/kaneko_irq.sv",
+"at": "source/rtl/cpu/kaneko_irq.sv:35",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "MAME asserts each level with HOLD_LINE, which keeps the line asserted until the CPU acknowledges it."
+},
+{
+"module": "source/rtl/io/kaneko_bloodwar_hit_type1.sv",
+"at": "source/rtl/io/kaneko_bloodwar_hit_type1.sv:3",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "Blood Warrior HIT type1, based on the supplied pinned MAME 0.289 source: docs/mame/kaneko_hit.cpp:235-356; kaneko16.cpp:387,2003."
+},
+{
+"module": "source/rtl/io/kaneko_bloodwar_hit_type1.sv",
+"at": "source/rtl/io/kaneko_bloodwar_hit_type1.sv:5",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "kaneko_hit.cpp SHA256: 698fc3ddf8fd3d37d23fe7730090bbf59c9f3c199096f3f345d703c935f05a41"
+},
+{
+"module": "source/rtl/io/kaneko_bloodwar_hit_type1.sv",
+"at": "source/rtl/io/kaneko_bloodwar_hit_type1.sv:15",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "MAME type1 masks data before assignment, so disabled bytes become zero, rather than preserving the previous register bytes."
+},
+{
+"module": "source/rtl/io/kaneko_bloodwar_hit_type1.sv",
+"at": "source/rtl/io/kaneko_bloodwar_hit_type1.sv:19",
+"rule": "mame_verified",
+"points": -2,
+"text": "rst is synchronous startup initialization, matching MAME's zeroed device construction."
+},
+{
+"module": "source/rtl/io/kaneko_bloodwar_hit_type1.sv",
+"at": "source/rtl/io/kaneko_bloodwar_hit_type1.sv:20",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "MAME device_reset() is empty: do not drive rst for a MAME-like soft reset that must preserve these registers."
+},
+{
+"module": "source/rtl/io/kaneko_bloodwar_hit_type1.sv",
+"at": "source/rtl/io/kaneko_bloodwar_hit_type1.sv:47",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "Exact algebraic reduction of MAME's widened center/edge arithmetic."
+},
+{
+"module": "source/rtl/io/kaneko_bloodwar_hit_type1.sv",
+"at": "source/rtl/io/kaneko_bloodwar_hit_type1.sv:74",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "The second nibble is a constant 4 and the first can reach 0xf, which is not a typo in either place: both are in kaneko_hit.cpp verbatim."
+},
+{
+"module": "source/rtl/io/kaneko_eeprom93c46.sv",
+"at": "source/rtl/io/kaneko_eeprom93c46.sv:16",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "MODELLED ON eepromser.cpp, NOT ON THE DATASHEET"
+},
+{
+"module": "source/rtl/io/kaneko_eeprom93c46.sv",
+"at": "source/rtl/io/kaneko_eeprom93c46.sv:22",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "It is open-drain with a pull-up, so outside a read it reads 1, not 0 (eepromser.cpp:288, m_do_tristate = ASSERT_LINE)."
+},
+{
+"module": "source/rtl/io/kaneko_eeprom93c46.sv",
+"at": "source/rtl/io/kaneko_eeprom93c46.sv:28",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "* WHILE WAITING FOR A START BIT, DO IS THE READY/BUSY STATUS, not the idle level (eepromser.cpp:658, the 93Cxx override)."
+},
+{
+"module": "source/rtl/io/kaneko_eeprom93c46.sv",
+"at": "source/rtl/io/kaneko_eeprom93c46.sv:32",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "93Cxx enables streaming, so after the sixteenth bit the address auto-increments and the next word follows with no new command (eepromser.cpp:415)."
+},
+{
+"module": "source/rtl/io/kaneko_eeprom93c46.sv",
+"at": "source/rtl/io/kaneko_eeprom93c46.sv:36",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "Timings are MAME's (eeprom.cpp:42-45) and are close to a real part: a write takes 1750 us, an erase 1000 us, and erase-all/write-all 8000 us."
+},
+{
+"module": "source/rtl/io/kaneko_eeprom93c46.sv",
+"at": "source/rtl/io/kaneko_eeprom93c46.sv:40",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "Verified two ways: a directed testbench for the protocol, and a replay of MAME's own captured CLK/DI/CS sequence checking every value the game reads back — 20,910 reads, zero mismatches (`make eetest`)."
+},
+{
+"module": "source/rtl/io/kaneko_eeprom93c46.sv",
+"at": "source/rtl/io/kaneko_eeprom93c46.sv:123",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "Blood Warrior has no Bonk factory EEPROM defaults in MAME."
+},
+{
+"module": "source/rtl/io/kaneko_eeprom93c46.sv",
+"at": "source/rtl/io/kaneko_eeprom93c46.sv:127",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "S_WAIT_DONE is eepromser.cpp's STATE_WAIT_FOR_COMPLETION."
+},
+{
+"module": "source/rtl/io/kaneko_eeprom93c46.sv",
+"at": "source/rtl/io/kaneko_eeprom93c46.sv:128",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "It matters because DO reads HIGH throughout it — not the ready/busy status, which only applies while waiting for a start bit (eepromser.cpp:658)."
+},
+{
+"module": "source/rtl/io/kaneko_eeprom93c46.sv",
+"at": "source/rtl/io/kaneko_eeprom93c46.sv:130",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "Sending the status here instead reported busy where MAME reported 1, on every programming cycle the game performed."
+},
+{
+"module": "source/rtl/io/kaneko_eeprom93c46.sv",
+"at": "source/rtl/io/kaneko_eeprom93c46.sv:155",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "eepromser.cpp:658 — a 93Cxx returns the ready/busy status while it waits for a start bit, and the ordinary DO level otherwise."
+},
+{
+"module": "source/rtl/io/kaneko_eeprom93c46.sv",
+"at": "source/rtl/io/kaneko_eeprom93c46.sv:268",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "The address wraps at 64, so a host that keeps clocking walks the array and comes back round, which is what MAME does."
+},
+{
+"module": "source/rtl/io/kaneko_eeprom93c46.sv",
+"at": "source/rtl/io/kaneko_eeprom93c46.sv:293",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "A write attempted while locked does not wait for a completion it is never going to make; it resets (eepromser.cpp execute_write_command)."
+},
+{
+"module": "source/rtl/kaneko_bloodwar_machine.sv",
+"at": "source/rtl/kaneko_bloodwar_machine.sv:86",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "MAME bloodwar_coin_lockout_w: bits 0/1 are physical coin counters and bit 7 drives both chute lockouts."
+},
+{
+"module": "source/rtl/mem/kaneko_bonk_vmem4_packed_round2.sv",
+"at": "source/rtl/mem/kaneko_bonk_vmem4_packed_round2.sv:18",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "VIEW2 window   0x4000 bytes each: vram_1 at 0x0000, vram_0 at 0x1000, scroll_1 at 0x2000, scroll_0 at 0x3000 (kaneko_tmap.cpp vram_map)."
+},
+{
+"module": "source/rtl/mem/kaneko_bonk_vmem4_packed_round2.sv",
+"at": "source/rtl/mem/kaneko_bonk_vmem4_packed_round2.sv:24",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "A tile entry is two adjacent words, attr then code (kaneko_tmap.cpp:126), and kaneko_tmap_fetch wants both in a single 32-bit read; and each layer needs its own scroll word in the same cycle."
+},
+{
+"module": "source/rtl/protection/kaneko_toybox_bloodwar.sv",
+"at": "source/rtl/protection/kaneko_toybox_bloodwar.sv:3",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "Pinned MAME 0.289 kaneko_toybox.cpp:409-564; no Bonk-specific 04 hardcodes."
+},
+{
+"module": "source/rtl/protection/kaneko_toybox_bloodwar.sv",
+"at": "source/rtl/protection/kaneko_toybox_bloodwar.sv:5",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "External ROM interface reads RAW, MAME word-swapped MCU region upper 64KiB: rom_addr = romstart + idx, then upstream Bonk tilerom applies addr^1 to recover the physical ROM byte lane, as it does for Bonk."
+},
+{
+"module": "source/rtl/protection/kaneko_toybox_bloodwar.sv",
+"at": "source/rtl/protection/kaneko_toybox_bloodwar.sv:10",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "The MAME decryption algorithm table is logic, not game ROM data."
+},
+{
+"module": "source/rtl/protection/kaneko_toybox_bloodwar.sv",
+"at": "source/rtl/protection/kaneko_toybox_bloodwar.sv:11",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "MAME's little_endian_cast<uint8_t> write requires destination byte XOR 1."
+},
+{
+"module": "source/rtl/protection/kaneko_toybox_bloodwar.sv",
+"at": "source/rtl/protection/kaneko_toybox_bloodwar.sv:47",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "0x43 is BONK-specific in MAME, and deliberately not implemented here."
+},
+{
+"module": "source/rtl/protection/kaneko_toybox_bloodwar_frontend.sv",
+"at": "source/rtl/protection/kaneko_toybox_bloodwar_frontend.sv:4",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "MAME reads command/destination/subcommand from shared RAM byte offsets 10/12/14."
+},
+{
+"module": "source/rtl/protection/kaneko_toybox_com.sv",
+"at": "source/rtl/protection/kaneko_toybox_com.sv:1",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "MAME COMBINE_DATA semantics: command fires only when all four 16-bit latches equal FFFF, then all four clear."
+},
+{
+"module": "source/rtl/protection/kaneko_toybox_eeprom_dma.sv",
+"at": "source/rtl/protection/kaneko_toybox_eeprom_dma.sv:3",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "Blood Warrior MAME TOYBOX supports EEPROM 02/42, not Bonk factory 43."
+},
+{
+"module": "source/rtl/video/kaneko_kc002_line_draw.sv",
+"at": "source/rtl/video/kaneko_kc002_line_draw.sv:32",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "MAME KC002 layout_16x16x8 is four 8x8 byte blocks: TL,TR,BL,BR."
+},
+{
+"module": "source/rtl/video/kaneko_kc002_line_draw.sv",
+"at": "source/rtl/video/kaneko_kc002_line_draw.sv:64",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "BONK-099: MAME still parses the 888 unused zero records, but Bonk tile 0 is 256 bytes of transparent pen 0."
+},
+{
+"module": "source/rtl/video/kaneko_kc002_line_sys.sv",
+"at": "source/rtl/video/kaneko_kc002_line_sys.sv:37",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "Scratch prefilter: 1024 resolved sprites remain MAME-ordered in tbl."
+},
+{
+"module": "source/rtl/video/kaneko_kc002_line_sys.sv",
+"at": "source/rtl/video/kaneko_kc002_line_sys.sv:96",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "Append only sprites crossing that line, preserving increasing MAME RAM index/last-first draw order."
+},
+{
+"module": "source/rtl/video/kaneko_kc002_spr.sv",
+"at": "source/rtl/video/kaneko_kc002_spr.sv:6",
+"rule": "mame_transcribed",
+"points": -3,
+"text": "Behaviour transcribed from MAME's kaneko16_sprite_device / kaneko_vu002_sprite_device (src/mame/kaneko/kaneko_spr.cpp, BSD-3-Clause, Luca Elia and David Haywood)."
+},
+{
+"module": "source/rtl/video/kaneko_kc002_spr.sv",
+"at": "source/rtl/video/kaneko_kc002_spr.sv:11",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "Order matters and cannot be parallelised: MAME's own comment is explicit that sprites \"*must* be parsed from the first in RAM to the last, because of the multisprite feature\", and separately that they must be *drawn* last-to-first for prior"
+},
+{
+"module": "source/rtl/video/kaneko_kc002_spr.sv",
+"at": "source/rtl/video/kaneko_kc002_spr.sv:39",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "Addition is congruent mod 2^16, so 16-bit wrapping arithmetic throughout is exact — MAME's use of `int` for the intermediates makes no difference to the result."
+},
+{
+"module": "source/rtl/video/kaneko_kc002_spr.sv",
+"at": "source/rtl/video/kaneko_kc002_spr.sv:134",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "[10] is blank in MAME's format table and unread"
+},
+{
+"module": "source/rtl/video/kaneko_kc002_spr.sv",
+"at": "source/rtl/video/kaneko_kc002_spr.sv:138",
+"rule": "mame_verified",
+"points": -2,
+"text": "Reset at the start of every pass, the same as MAME's locals in draw_sprites()."
+},
+{
+"module": "source/rtl/video/kaneko_kc002_spr.sv",
+"at": "source/rtl/video/kaneko_kc002_spr.sv:175",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "B.Rap Boys is the only game wanting the latter, and MAME flags it as not properly understood."
+},
+{
+"module": "source/rtl/video/kaneko_kc002_spr.sv",
+"at": "source/rtl/video/kaneko_kc002_spr.sv:240",
+"rule": "mame_verified",
+"points": -2,
+"text": "It was missing because the testbench modelled sprite RAM combinationally while claiming to model it synchronously, so the parser matched MAME in simulation and read the wrong word of every record against the real memory."
+},
+{
+"module": "source/rtl/video/kaneko_kc002_spr.sv",
+"at": "source/rtl/video/kaneko_kc002_spr.sv:272",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "Update the latches exactly where MAME does."
+},
+{
+"module": "source/rtl/video/kaneko_kc002_spr.sv",
+"at": "source/rtl/video/kaneko_kc002_spr.sv:305",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "------------------------------------------------------------- KC-002 pixel address MAME layout_16x16x8: 256 bytes/tile, row-major 16x16, one byte per pixel."
+},
+{
+"module": "source/rtl/video/kaneko_regs16.sv",
+"at": "source/rtl/video/kaneko_regs16.sv:9",
+"rule": "mame_verified",
+"points": -2,
+"text": "That cost nothing while the video path was not driven from them — every register access explbrkr makes in its first 300,000 bus cycles is a write, so the traces still matched MAME exactly — and it costs everything the moment the pixel path "
+},
+{
+"module": "source/rtl/video/kaneko_regs16.sv",
+"at": "source/rtl/video/kaneko_regs16.sv:14",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "WHAT THE VIEW2 REGISTERS MEAN (kaneko_tmap.cpp:214-227)"
+},
+{
+"module": "source/rtl/video/kaneko_regs16.sv",
+"at": "source/rtl/video/kaneko_regs16.sv:26",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "Layer control bits (reg 4), from kaneko_tmap.cpp prepare_common():"
+},
+{
+"module": "source/rtl/video/kaneko_regs16.sv",
+"at": "source/rtl/video/kaneko_regs16.sv:28",
+"rule": "copied_text",
+"points": -1,
+"text": "12  layer 0 DISABLE       enable(BIT(~layers_flip_0, 12))",
+"mame_refs": [
+[
+"shared text",
+"kaneko/kaneko_tmap.cpp",
+194
+]
+]
+},
+{
+"module": "source/rtl/video/kaneko_regs16.sv",
+"at": "source/rtl/video/kaneko_regs16.sv:29",
+"rule": "copied_text",
+"points": -1,
+"text": "4  layer 1 DISABLE       enable(BIT(~layers_flip_0,  4))",
+"mame_refs": [
+[
+"shared text",
+"kaneko/kaneko_tmap.cpp",
+195
+]
+]
+},
+{
+"module": "source/rtl/video/kaneko_tilerom.sv",
+"at": "source/rtl/video/kaneko_tilerom.sv:64",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "Measured against MAME frame900, four simultaneous production layers with 64 direct-mapped 8-byte blocks per layer reduce SDRAM bursts dramatically, retain exact pixels and meet 3072-clock line deadlines in the tested model."
+},
+{
+"module": "source/rtl/video/kaneko_tilerom_sync_tags.sv",
+"at": "source/rtl/video/kaneko_tilerom_sync_tags.sv:64",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "Measured against MAME frame900, four simultaneous production layers with 64 direct-mapped 8-byte blocks per layer reduce SDRAM bursts dramatically, retain exact pixels and meet 3072-clock line deadlines in the tested model."
+},
+{
+"module": "source/rtl/video/kaneko_tmap.sv",
+"at": "source/rtl/video/kaneko_tmap.sv:6",
+"rule": "mame_transcribed",
+"points": -3,
+"text": "Behaviour transcribed from MAME's kaneko_view2_tilemap_device (src/mame/kaneko/kaneko_tmap.cpp, BSD-3-Clause, Luca Elia and David Haywood) together with the tilemap scroll semantics in src/emu/tilemap.cpp and the tile layout gfx_8x8x4_row_2"
+},
+{
+"module": "source/rtl/video/kaneko_tmap.sv",
+"at": "source/rtl/video/kaneko_tmap.sv:12",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "MAME names them FG and BG in its register documentation but wires them the other way round in the device, which is a trap worth stating once:"
+},
+{
+"module": "source/rtl/video/kaneko_tmap.sv",
+"at": "source/rtl/video/kaneko_tmap.sv:19",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "See vram_map() in kaneko_tmap.cpp."
+},
+{
+"module": "source/rtl/video/kaneko_tmap.sv",
+"at": "source/rtl/video/kaneko_tmap.sv:29",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "**linescroll is indexed by map_y, not screen_y.** MAME's rowscroll index is a *tilemap* row: draw_instance() places tilemap row r at screen line r + ypos, and the scroll for row r is rowscroll[r]."
+},
+{
+"module": "source/rtl/video/kaneko_tmap.sv",
+"at": "source/rtl/video/kaneko_tmap.sv:36",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "**dx differs by 2 between the layers.** MAME sets scrolldx to -dx for tmap[0] and -(dx+2) for tmap[1]; the caller passes the already-adjusted value here."
+},
+{
+"module": "source/rtl/video/kaneko_tmap.sv",
+"at": "source/rtl/video/kaneko_tmap.sv:55",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "14 bits so the three-term sum cannot itself overflow; only the final truncation to 9 bits is meant to lose information, and that truncation IS the mod 512 (two's complement wrap gives the same answer as MAME's clamp-into-range in effective_"
+},
+{
+"module": "source/rtl/video/kaneko_tmap.sv",
+"at": "source/rtl/video/kaneko_tmap.sv:76",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "Wraps at 16 bits exactly as MAME's u16 addition does."
+},
+{
+"module": "source/rtl/video/kaneko_tmap.sv",
+"at": "source/rtl/video/kaneko_tmap.sv:106",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "Tile attribute word, from kaneko_tmap.cpp:"
+},
+{
+"module": "source/rtl/video/kaneko_tmap.sv",
+"at": "source/rtl/video/kaneko_tmap.sv:116",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "Note the flip assignment: MAME writes TILE_FLIPXY(attr & 3), and TILE_FLIPXY SWAPS the two bits (tilemap.h: ((xy & 2) >> 1) | ((xy & 1) << 1))."
+},
+{
+"module": "source/rtl/video/kaneko_tmap.sv",
+"at": "source/rtl/video/kaneko_tmap.sv:122",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "[15:11] documented \"unused?\" in MAME and"
+},
+{
+"module": "source/rtl/video/kaneko_tmap_fetch.sv",
+"at": "source/rtl/video/kaneko_tmap_fetch.sv:6",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "Wraps the (MAME-verified) combinational address engine in kaneko_tmap.sv with the memory accesses it implies, at one pixel per clock."
+},
+{
+"module": "source/rtl/video/kaneko_tmap_line.sv",
+"at": "source/rtl/video/kaneko_tmap_line.sv:47",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "MAME VIEW2 set_offset display dimensions"
+},
+{
+"module": "source/rtl/video/kaneko_tmap_line.sv",
+"at": "source/rtl/video/kaneko_tmap_line.sv:160",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "MAME tilemap global flip is not a final-picture mirror."
+},
+{
+"module": "source/rtl/video/kaneko_tmap_line.sv",
+"at": "source/rtl/video/kaneko_tmap_line.sv:228",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "rd_x is also raw screen X. Convert it back to the compact line-buffer column; B.Rap is 40..295 on the PCB/MAME screen but stores 256 pixels."
+},
+{
+"module": "source/rtl/video/kaneko_video_timing.sv",
+"at": "source/rtl/video/kaneko_video_timing.sv:9",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "MAME never calls set_raw() for any Kaneko16 game, so the pixel clock and blanking are unrecorded — the design study lists this as an open gap and docs/findings.md carries it."
+},
+{
+"module": "source/rtl/video/kaneko_video_timing.sv",
+"at": "source/rtl/video/kaneko_video_timing.sv:11",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "What MAME does give is one precise refresh rate, for Wing Force: set_refresh_hz(59.1854)."
+},
+{
+"module": "source/rtl/video/kaneko_video_timing.sv",
+"at": "source/rtl/video/kaneko_video_timing.sv:19",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "against MAME's 59.1854 — four decimal places."
+},
+{
+"module": "source/rtl/video/kaneko_video_timing.sv",
+"at": "source/rtl/video/kaneko_video_timing.sv:74",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "The tilemap and sprite maths expect the coordinate MAME uses, so screen_x has to start there too -- exactly the reason screen_y carries v_start rather than counting from the top of the window."
+},
+{
+"module": "source/rtl/video/kaneko_video_timing.sv",
+"at": "source/rtl/video/kaneko_video_timing.sv:131",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "The tilemap maths adds the per-game dy and expects the same coordinate MAME uses, where visarea starts at 16 rather than 0."
+},
+{
+"module": "source/rtl/video/kaneko_video_timing.sv",
+"at": "source/rtl/video/kaneko_video_timing.sv:21",
+"rule": "copied_text",
+"points": -1,
+"text": "XTAL(12'000'000) \"verified on pcb\", and 12/2 = 6.",
+"mame_refs": [
+[
+"shared text",
+"kaneko/kaneko16.cpp",
+1761
+]
+]
+},
+{
+"module": "README.md",
+"at": "README.md:77",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "Image sources: IGDB cover reference, Blogger arcade screenshot and [MAME data / Spludlow](https://data.spludlow.co.uk/mame/machine/bloodwar) arcade screenshot."
+},
+{
+"module": "README.md",
+"at": "README.md:155",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "Approve the two official MAME reference downloads or select matching local files."
+},
+{
+"module": "README.md",
+"at": "README.md:159",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "MAME reference C++ files are fetched only with the user's consent; the pinned compatible versions are verified locally and not redistributed."
+},
+{
+"module": "README.md",
+"at": "README.md:184",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "New ROMs are produced by the included Windows builder from your own MAME archives."
+}
+]
+}
 },
 {
 "db": "bazset",
@@ -323544,8 +325508,8 @@ null
 "mame_refs": [
 [
 "shared text",
-"konami/konamigx.cpp",
-1847
+"konami/mystwarr.cpp",
+1039
 ]
 ]
 },
@@ -332913,8 +334877,8 @@ null
 "mame_refs": [
 [
 "shared text",
-"konami/konamigx.cpp",
-1847
+"konami/mystwarr.cpp",
+1039
 ]
 ]
 },
@@ -338478,8 +340442,8 @@ null
 "mame_refs": [
 [
 "shared text",
-"konami/konamigx.cpp",
-1775
+"konami/mystwarr.cpp",
+990
 ]
 ]
 },
@@ -349564,8 +351528,8 @@ null
 "mame_refs": [
 [
 "shared text",
-"konami/konamigx.cpp",
-1847
+"konami/mystwarr.cpp",
+1039
 ]
 ]
 },
@@ -362009,8 +363973,8 @@ null
 "mame_refs": [
 [
 "shared text",
-"konami/konamigx.cpp",
-1847
+"konami/mystwarr.cpp",
+1039
 ]
 ]
 },
@@ -428145,8 +430109,8 @@ null
 "mame_refs": [
 [
 "shared text",
-"konami/konamigx.cpp",
-1775
+"konami/mystwarr.cpp",
+990
 ]
 ]
 },
