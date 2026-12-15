@@ -47,6 +47,8 @@ def pin_repo(c):
             open(mark, "w").write(c["build_commit"] + "\n")
         return c["core"], "cached"
     env = dict(os.environ, GIT_INDEX_FILE=os.path.abspath(out + ".index"))
+    if os.path.exists(out + ".index.lock"):   # left by a git that died; pin_all runs one per folder
+        os.remove(out + ".index.lock")
     err = ""
     for i in range(0, len(files), 200):
         p = git(f"--git-dir={gd}", f"--work-tree={out}", "checkout", c["build_commit"], "--", *files[i:i + 200],
@@ -108,11 +110,28 @@ def mame():
     return git("-C", MAME_REPO, "rev-parse", "HEAD").stdout.strip()
 
 
+def pin_all(pinned):
+    """pin_repo for every record, in parallel across folders but one at a time within a folder.
+
+    The folder is named after the core, and a core can have two builds in the manifest. That never
+    met until v0.16, because the only databases listing a core's older builds were closed ones with
+    nothing to check out. BAZSET's adjacent-source pairs changed it: both builds of a core are read
+    from the same folder at the same commit, two threads checked it out into one folder at once,
+    and on the first published run (2026-12-15) they fought over the index lock for Chack'n Pop
+    and Sega System 1, while for Kaneko Family one emptied the folder under the other and both
+    builds came out "source not checked out". Run in turn, the second finds the first's files and
+    answers "cached"."""
+    groups = {}
+    for c in pinned:
+        groups.setdefault((c["db"], c["core"]), []).append(c)
+    with cf.ThreadPoolExecutor(8) as ex:
+        return [r for rs in ex.map(lambda cs: [pin_repo(c) for c in cs], groups.values()) for r in rs]
+
+
 def run():
     m = json.load(open(MANIFEST, encoding="utf-8"))
     pinned = [c for c in m["cores"] if c["db"] != "jt" and c.get("repo") and c.get("build_commit")]
-    with cf.ThreadPoolExecutor(8) as ex:
-        res = list(ex.map(pin_repo, pinned))
+    res = pin_all(pinned)
     bad = [r for r in res if not (r[1] == "cached" or r[1].endswith("files"))]
     for commit in sorted({c["build_commit"] for c in m["cores"] if c["db"] == "jt" and c.get("build_commit")}):
         pin_jtcores(commit)
