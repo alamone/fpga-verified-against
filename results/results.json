@@ -1,9 +1,9 @@
 {
 "meta": {
-"tool_version": "0.15.1",
-"rules_version": "v0.14",
-"generated": "2026-12-14T19:47:46+00:00",
-"manifest_built": "2026-12-14T19:39:56+00:00",
+"tool_version": "0.16.0",
+"rules_version": "v0.15",
+"generated": "2026-12-15T01:16:23+00:00",
+"manifest_built": "2026-12-15T01:11:29+00:00",
 "databases": {
 "dist": "https://raw.githubusercontent.com/MiSTer-devel/Distribution_MiSTer/main/db.json.zip",
 "jt": "https://raw.githubusercontent.com/jotego/jtcores_mister/main/jtbindb.json.zip",
@@ -33,6 +33,10 @@
 "blahm1d": {
 "title": "blahm1d",
 "url": "https://mister.blahm1d.com/db.json.zip"
+},
+"bazset": {
+"title": "BAZSET",
+"url": "https://raw.githubusercontent.com/bazset/MiSTer_BAZSET/db/db.json.zip"
 }
 },
 "discovery": {
@@ -865,11 +869,6 @@
 "repo": "JimmyStones/Pause_MiSTer",
 "via": "search",
 "reason": "not an arcade core (no MRA files)"
-},
-{
-"repo": "JoanSimonutti/ARCADE",
-"via": "search",
-"reason": "not an arcade core (no HDL)"
 },
 {
 "repo": "JonasElofsson/ArcadeFPGABoard",
@@ -1988,11 +1987,6 @@
 },
 {
 "repo": "WithEnglishWeCan/generated-english-words-full-list",
-"via": "search",
-"reason": "not an arcade core (no HDL)"
-},
-{
-"repo": "Xalcker/NESBand",
 "via": "search",
 "reason": "not an arcade core (no HDL)"
 },
@@ -4040,6 +4034,11 @@
 "repo": "jboone/robotron-fpga-verilog",
 "via": "search",
 "reason": "not an arcade core (no MRA files)"
+},
+{
+"repo": "jdecool/stars-feed",
+"via": "search",
+"reason": "not an arcade core (no HDL)"
 },
 {
 "repo": "jeisonorjuela12-lab/App",
@@ -7369,7 +7368,7 @@
 {
 "repo": "Toryalai1/Arcade-IremM90_MiSTer",
 "via": "search",
-"reason": "copy of a covered repository (MiSTer-devel/Arcade-IremM92_MiSTer)"
+"reason": "copy of a covered repository (MiSTer-devel/Arcade-IremM107_MiSTer)"
 },
 {
 "repo": "Usquebagh/Arcade-Millipede_MiSTer",
@@ -7649,7 +7648,7 @@
 {
 "repo": "wickerwaka/Arcade-IremM92_MiSTer",
 "via": "search",
-"reason": "copy of a covered repository (MiSTer-devel/Arcade-IremM92_MiSTer)"
+"reason": "copy of a covered repository (MiSTer-devel/Arcade-IremM107_MiSTer)"
 },
 {
 "repo": "0xECEAD/Arcade-CrystalCastles_MiSTer",
@@ -11381,20 +11380,21 @@ null
 "jtframe": 7,
 "t80": 7
 },
-"reading": "both",
+"reading": "mostly MAME",
 "score": {
 "core": "TaitoAsuka",
-"score": 41,
+"score": 39,
 "confidence": "medium",
 "coverage": 40,
-"evidence_points": 44.4,
+"evidence_points": 38.4,
 "rule_counts": {
 "mame_cited": 145,
 "mame_verified": 3,
 "copied_text": 9,
 "hw_ref_in_mame": 2,
-"mame_diverge": 3,
-"hw_specific": 3
+"diverge_unsourced": 1,
+"hw_specific": 3,
+"mame_diverge": 1
 },
 "modules": [
 {
@@ -11652,9 +11652,9 @@ null
 {
 "module": "rtl/asuka/tc_mame/tc0100scn_mame.sv",
 "lines": 644,
-"hw": 3.0,
+"hw": 0,
 "mame": 3.0,
-"fidelity": 0.5
+"fidelity": 0.2
 },
 {
 "module": "rtl/asuka/tile_rom_arbiter.sv",
@@ -11680,9 +11680,9 @@ null
 {
 "module": "rtl/asuka/z180/cadash_link_rom.sv",
 "lines": 83,
-"hw": 3.0,
+"hw": 0,
 "mame": 0,
-"fidelity": 0.8
+"fidelity": 0.5
 },
 {
 "module": "rtl/asuka/z180/cadash_link_z180.sv",
@@ -12865,8 +12865,8 @@ null
 {
 "module": "rtl/asuka/tc_mame/tc0100scn_mame.sv",
 "at": "rtl/asuka/tc_mame/tc0100scn_mame.sv:217",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "diverge_unsourced",
+"points": 0,
 "text": "Chip MAME non finisce la scansione dentro hblank window (2652 clk a 96/24)."
 },
 {
@@ -12917,13 +12917,6 @@ null
 287
 ]
 ]
-},
-{
-"module": "rtl/asuka/z180/cadash_link_rom.sv",
-"at": "rtl/asuka/z180/cadash_link_rom.sv:15",
-"rule": "mame_diverge",
-"points": 3,
-"text": "Perche' BRAM e non SDRAM, visto che il canale `sub_rom_*` esisterebbe gia': se il canale seriale sbaglia anche un solo byte, il gioco scrive a video COMMUNICATION CHECKSUM ERROR e BLOCCA il 68000 con ori #$700,sr e un loop infinito."
 },
 {
 "module": "rtl/asuka/z180/cadash_link_z180.sv",
@@ -14037,16 +14030,16 @@ null
 "reading": "mostly MAME",
 "score": {
 "core": "atarisys2",
-"score": 37,
+"score": 34,
 "confidence": "high",
 "coverage": 82,
-"evidence_points": 68.2,
+"evidence_points": 65.2,
 "rule_counts": {
 "mame_verified": 14,
 "mame_cited": 93,
 "hw_specific": 28,
 "hw_verified_unclear": 6,
-"mame_diverge": 1,
+"diverge_unsourced": 1,
 "mame_transcribed": 2,
 "copied_text": 4
 },
@@ -14054,9 +14047,9 @@ null
 {
 "module": "atarisys2.sv",
 "lines": 2369,
-"hw": 5.850219859070546,
+"hw": 2.8502198590705463,
 "mame": 6.994076048845271,
-"fidelity": 0.46147152425179166
+"fidelity": 0.32506954309520036
 },
 {
 "module": "rtl/adc/adc0809.sv",
@@ -14518,8 +14511,8 @@ null
 {
 "module": "atarisys2.sv",
 "at": "atarisys2.sv:1814",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "diverge_unsourced",
+"points": 0,
 "text": "Rate conversion (deflection -> turn rate) lives in sys2_analog_spin; see its header for why a springing thumbstick cannot map one-to-one onto a continuous-rotation encoder, and for the deliberate divergence from MAME's angle mapping on 720."
 },
 {
@@ -16863,10 +16856,10 @@ null
 "reading": "both",
 "score": {
 "core": "Badlands",
-"score": 59,
-"confidence": "high",
+"score": 57,
+"confidence": "medium",
 "coverage": 85,
-"evidence_points": 60.6,
+"evidence_points": 58.4,
 "rule_counts": {
 "mame_cited": 40,
 "hw_specific": 112,
@@ -16874,7 +16867,8 @@ null
 "mame_verified": 4,
 "mame_transcribed": 1,
 "copied_text": 1,
-"mame_diverge": 4
+"mame_diverge": 2,
+"diverge_unsourced": 2
 },
 "modules": [
 {
@@ -17111,9 +17105,9 @@ null
 {
 "module": "README",
 "lines": 1933.25,
-"hw": 7.965784284662087,
+"hw": 5.754887502163468,
 "mame": 3.9534452978042594,
-"fidelity": 0.6441293486498727
+"fidelity": 0.5769299197048863
 }
 ],
 "items": [
@@ -18708,8 +18702,8 @@ null
 {
 "module": "README.md",
 "at": "README.md:222",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "diverge_unsourced",
+"points": 0,
 "text": "Where this core differs from MAME"
 },
 {
@@ -18764,8 +18758,8 @@ null
 {
 "module": "README.md",
 "at": "README.md:253",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "diverge_unsourced",
+"points": 0,
 "text": "**The pedal model and the self-test bit** are cases where MAME's model is not a model of this circuit."
 },
 {
@@ -20817,15 +20811,16 @@ null
 "reading": "both",
 "score": {
 "core": "Batman",
-"score": 49,
+"score": 48,
 "confidence": "high",
 "coverage": 77,
-"evidence_points": 76.3,
+"evidence_points": 70.3,
 "rule_counts": {
 "mame_cited": 58,
 "hw_ref_in_mame": 8,
 "hw_specific": 72,
-"mame_diverge": 6,
+"mame_diverge": 4,
+"diverge_unsourced": 2,
 "mame_verified": 11
 },
 "modules": [
@@ -20888,9 +20883,9 @@ null
 {
 "module": "rtl/main/batman_inputs.sv",
 "lines": 119,
-"hw": 4.160964047443681,
+"hw": 1.160964047443681,
 "mame": 0.5,
-"fidelity": 0.7748073718284572
+"fidelity": 0.5902718572045536
 },
 {
 "module": "rtl/main/batman_irq.sv",
@@ -21049,9 +21044,9 @@ null
 {
 "module": "rtl/video/batman_vad_dma.sv",
 "lines": 227,
-"hw": 3.0,
+"hw": 0,
 "mame": 2.792481250360578,
-"fidelity": 0.5133153191500986
+"fidelity": 0.20866017992762345
 },
 {
 "module": "rtl/video/batman_vad_regs.sv",
@@ -21413,8 +21408,8 @@ null
 {
 "module": "rtl/main/batman_inputs.sv",
 "at": "rtl/main/batman_inputs.sv:16",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "diverge_unsourced",
+"points": 0,
 "text": "MAME ignores A1 on the status read."
 },
 {
@@ -21935,8 +21930,8 @@ null
 {
 "module": "rtl/video/batman_vad_dma.sv",
 "at": "rtl/video/batman_vad_dma.sv:11",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "diverge_unsourced",
+"points": 0,
 "text": "The game sets bit 14 around every edit of these tables; MAME ignores reg 00, but those critical sections only make sense if bit 14 suspends the DMA."
 },
 {
@@ -23375,17 +23370,18 @@ null
 "reading": "both",
 "score": {
 "core": "Blasteroids",
-"score": 58,
+"score": 57,
 "confidence": "high",
 "coverage": 82,
-"evidence_points": 67.2,
+"evidence_points": 65.0,
 "rule_counts": {
 "mame_cited": 57,
 "hw_specific": 161,
-"mame_diverge": 5,
+"mame_diverge": 3,
 "copied_text": 2,
 "mame_surrogate": 1,
 "hw_ref_in_mame": 1,
+"diverge_unsourced": 2,
 "mame_verified": 2
 },
 "modules": [
@@ -23616,9 +23612,9 @@ null
 {
 "module": "README",
 "lines": 1886.0,
-"hw": 8.550746785383243,
+"hw": 6.339850002884624,
 "mame": 4.89964081076096,
-"fidelity": 0.6181558052153155
+"fidelity": 0.5543906564231035
 }
 ],
 "items": [
@@ -25130,8 +25126,8 @@ null
 {
 "module": "README.md",
 "at": "README.md:202",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "diverge_unsourced",
+"points": 0,
 "text": "All three interrupt levels are taken, including the row-programmable playfield interrupt that MAME does not implement, and the sound mailbox closes between the "
 },
 {
@@ -25144,8 +25140,8 @@ null
 {
 "module": "README.md",
 "at": "README.md:220",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "diverge_unsourced",
+"points": 0,
 "text": "Where this core differs from MAME"
 },
 {
@@ -38219,14 +38215,14 @@ null
 "reading": "mostly MAME",
 "score": {
 "core": "Darius2NinjaWarriors",
-"score": 30,
+"score": 22,
 "confidence": "medium",
 "coverage": 69,
-"evidence_points": 34.4,
+"evidence_points": 28.4,
 "rule_counts": {
 "mame_cited": 86,
 "copied_text": 10,
-"mame_diverge": 2,
+"diverge_unsourced": 2,
 "mame_verified": 1,
 "mame_transcribed": 1
 },
@@ -38269,9 +38265,9 @@ null
 {
 "module": "rtl/darius2/darius2_dual68k_top.sv",
 "lines": 2113,
-"hw": 3.0,
+"hw": 0,
 "mame": 3.403677461028802,
-"fidelity": 0.47598209457104845
+"fidelity": 0.18505915780724833
 },
 {
 "module": "rtl/darius2/darius2_local_ram.sv",
@@ -38416,9 +38412,9 @@ null
 {
 "module": "rtl/darius2/tc_mame/tc0100scn_mame.sv",
 "lines": 628,
-"hw": 3.0,
+"hw": 0,
 "mame": 2.9534452978042594,
-"fidelity": 0.5029267003451066
+"fidelity": 0.20187968976729698
 },
 {
 "module": "rtl/darius2/tile_rom_arbiter.sv",
@@ -38810,8 +38806,8 @@ null
 {
 "module": "rtl/darius2/darius2_dual68k_top.sv",
 "at": "rtl/darius2/darius2_dual68k_top.sv:1418",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "diverge_unsourced",
+"points": 0,
 "text": "Port B VRAM addr/we/din: chip MAME non usa SA/SDout/WE legacy; l'arbiter Port B è guidato da scn_m*_vram_b_addr (vedi mux scn_pb_addr più sotto)."
 },
 {
@@ -39125,8 +39121,8 @@ null
 {
 "module": "rtl/darius2/tc_mame/tc0100scn_mame.sv",
 "at": "rtl/darius2/tc_mame/tc0100scn_mame.sv:207",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "diverge_unsourced",
+"points": 0,
 "text": "Chip MAME non finisce la scansione dentro hblank window (2652 clk a 96/24)."
 },
 {
@@ -39277,14 +39273,14 @@ null
 "reading": "mostly MAME",
 "score": {
 "core": "Darius2WarriorBlade",
-"score": 38,
+"score": 28,
 "confidence": "medium",
 "coverage": 68,
-"evidence_points": 30.1,
+"evidence_points": 22.3,
 "rule_counts": {
-"mame_cited": 103,
+"mame_cited": 104,
 "copied_text": 6,
-"mame_diverge": 3,
+"diverge_unsourced": 2,
 "mame_verified": 1
 },
 "modules": [
@@ -39326,9 +39322,9 @@ null
 {
 "module": "rtl/darius2/darius2_dual68k_top.sv",
 "lines": 1791,
-"hw": 4.754887502163468,
-"mame": 2.6239637567217926,
-"fidelity": 0.6136025983684781
+"hw": 0,
+"mame": 2.6427011094311244,
+"fidelity": 0.21539185410161613
 },
 {
 "module": "rtl/darius2/darius2_local_ram.sv",
@@ -39459,9 +39455,9 @@ null
 {
 "module": "rtl/darius2/tc_mame/tc0100scn_mame.sv",
 "lines": 685,
-"hw": 3.0,
+"hw": 0,
 "mame": 2.9534452978042594,
-"fidelity": 0.5029267003451066
+"fidelity": 0.20187968976729698
 },
 {
 "module": "rtl/darius2/tile_rom_arbiter.sv",
@@ -39853,8 +39849,8 @@ null
 {
 "module": "rtl/darius2/darius2_dual68k_top.sv",
 "at": "rtl/darius2/darius2_dual68k_top.sv:1156",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "mame_cited",
+"points": -0.5,
 "text": "MAME chip TC0100SCN (2× warriorb.cpp) — wire driver per Port A BRAM e segnali ausiliari ex-Donlon (tied 0/1'b1 dato che MAME non li espone)."
 },
 {
@@ -39895,8 +39891,8 @@ null
 {
 "module": "rtl/darius2/darius2_dual68k_top.sv",
 "at": "rtl/darius2/darius2_dual68k_top.sv:1188",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "diverge_unsourced",
+"points": 0,
 "text": "Port B VRAM addr/we/din: chip MAME non usa SA/SDout/WE legacy; l'arbiter Port B è guidato da scn_m*_vram_b_addr (vedi mux scn_pb_addr più sotto)."
 },
 {
@@ -40259,8 +40255,8 @@ null
 {
 "module": "rtl/darius2/tc_mame/tc0100scn_mame.sv",
 "at": "rtl/darius2/tc_mame/tc0100scn_mame.sv:255",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "diverge_unsourced",
+"points": 0,
 "text": "Chip MAME non finisce la scansione dentro hblank window (2652 clk a 96/24)."
 },
 {
@@ -43653,7 +43649,7 @@ null
 "mame_refs": [
 [
 "shared text",
-"seibu/legionna_v.cpp",
+"seibu/legionna.cpp",
 null
 ]
 ]
@@ -53595,7 +53591,7 @@ null
 "mame_refs": [
 [
 "shared text",
-"seibu/legionna_v.cpp",
+"seibu/legionna.cpp",
 null
 ]
 ]
@@ -55734,7 +55730,7 @@ null
 "mame_refs": [
 [
 "shared text",
-"seibu/legionna_v.cpp",
+"seibu/legionna.cpp",
 null
 ]
 ]
@@ -55900,19 +55896,19 @@ null
 "jt51": 22,
 "jt6295": 8
 },
-"reading": "both",
+"reading": "mostly MAME",
 "score": {
 "core": "Hyprduel",
-"score": 50,
+"score": 36,
 "confidence": "medium",
 "coverage": 49,
-"evidence_points": 33.2,
+"evidence_points": 28.5,
 "rule_counts": {
 "mame_cited": 21,
 "mame_verified": 6,
 "mame_surrogate": 2,
 "hw_measured": 4,
-"mame_diverge": 2
+"diverge_unsourced": 2
 },
 "modules": [
 {
@@ -56044,9 +56040,9 @@ null
 {
 "module": "README",
 "lines": 2036.0,
-"hw": 4.754887502163468,
+"hw": 0,
 "mame": 1.403677461028802,
-"fidelity": 0.705379871108081
+"fidelity": 0.2937998713008894
 }
 ],
 "items": [
@@ -56256,15 +56252,15 @@ null
 {
 "module": "README.md",
 "at": "README.md:55",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "diverge_unsourced",
+"points": 0,
 "text": "Where the core differs from MAME, and why."
 },
 {
 "module": "README.md",
 "at": "README.md:58",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "diverge_unsourced",
+"points": 0,
 "text": "**Visible area.** The CRTC registers MAME ignores set the monitor's visible window."
 },
 {
@@ -63952,26 +63948,27 @@ null
 "reading": "both",
 "score": {
 "core": "Klax",
-"score": 47,
+"score": 44,
 "confidence": "medium",
 "coverage": 72,
-"evidence_points": 50.6,
+"evidence_points": 43.4,
 "rule_counts": {
 "mame_cited": 52,
 "hw_specific": 45,
-"mame_diverge": 5,
+"diverge_unsourced": 3,
 "hw_ref_in_mame": 7,
 "mame_verified": 7,
 "copied_text": 1,
+"mame_diverge": 2,
 "hw_verified_unclear": 1
 },
 "modules": [
 {
 "module": "Klax.sv",
 "lines": 413,
-"hw": 3.5,
+"hw": 0.5,
 "mame": 0.792481250360578,
-"fidelity": 0.7151391988243329
+"fidelity": 0.45558345999258965
 },
 {
 "module": "rtl/crt_adjust.sv",
@@ -63983,9 +63980,9 @@ null
 {
 "module": "rtl/klax_addr_decode.v",
 "lines": 125,
-"hw": 4.292481250360578,
+"hw": 1.292481250360578,
 "mame": 0.5,
-"fidelity": 0.7791675906473245
+"fidelity": 0.6044805759138864
 },
 {
 "module": "rtl/klax_audio_filter.v",
@@ -64144,9 +64141,9 @@ null
 {
 "module": "README",
 "lines": 1598.75,
-"hw": 8.903677461028803,
+"hw": 7.65856496319227,
 "mame": 4.0,
-"fidelity": 0.6645123317332681
+"fidelity": 0.6339293319997942
 }
 ],
 "items": [
@@ -64174,8 +64171,8 @@ null
 {
 "module": "Klax.sv",
 "at": "Klax.sv:261",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "diverge_unsourced",
+"points": 0,
 "text": "MAME cannot reproduce that at all - its Klax watchdog is instantiated but never enabled, so MAME gets stuck in self-test forever (verified: frames 699-1900 byte-identical)."
 },
 {
@@ -64202,8 +64199,8 @@ null
 {
 "module": "rtl/klax_addr_decode.v",
 "at": "rtl/klax_addr_decode.v:15",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "diverge_unsourced",
+"points": 0,
 "text": "Headline hardware facts modeled here (all differ from MAME's klax_map): - MA22/MA23 reach no decoder: the whole map MIRRORS x4 across the 24-bit space (only cpu_addr[21:0] participates below)."
 },
 {
@@ -64835,8 +64832,8 @@ null
 {
 "module": "README.md",
 "at": "README.md:96",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "diverge_unsourced",
+"points": 0,
 "text": "MAME cannot reproduce this, because its Klax watchdog is never enabled."
 },
 {
@@ -68192,7 +68189,7 @@ null
 "mame_refs": [
 [
 "shared text",
-"seibu/legionna_v.cpp",
+"seibu/legionna.cpp",
 null
 ]
 ]
@@ -75002,19 +74999,19 @@ null
 "lib": 30,
 "sound": 11
 },
-"reading": "mostly hardware",
+"reading": "both",
 "score": {
 "core": "OffTheWall",
-"score": 61,
+"score": 51,
 "confidence": "low",
 "coverage": 27,
-"evidence_points": 14.0,
+"evidence_points": 11.0,
 "rule_counts": {
 "hw_ref_in_mame": 10,
 "hw_specific": 16,
 "mame_verified": 1,
 "mame_cited": 8,
-"mame_diverge": 1
+"diverge_unsourced": 1
 },
 "modules": [
 {
@@ -75279,9 +75276,9 @@ null
 {
 "module": "README",
 "lines": 1114.75,
-"hw": 4.160964047443681,
+"hw": 1.160964047443681,
 "mame": 1.5,
-"fidelity": 0.6736703129635228
+"fidelity": 0.4636302759359124
 }
 ],
 "items": [
@@ -75599,8 +75596,8 @@ null
 {
 "module": "README.md",
 "at": "README.md:139",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "diverge_unsourced",
+"points": 0,
 "text": "Where this core differs from MAME"
 },
 {
@@ -83774,18 +83771,19 @@ null
 "reading": "mostly MAME",
 "score": {
 "core": "Psikyo",
-"score": 30,
+"score": 25,
 "confidence": "high",
 "coverage": 64,
-"evidence_points": 66.2,
+"evidence_points": 63.2,
 "rule_counts": {
 "mame_cited": 91,
 "mame_verified": 14,
 "hw_verified_unclear": 1,
 "copied_text": 12,
 "hw_verified": 1,
-"mame_diverge": 2,
-"mame_surrogate": 1
+"mame_diverge": 1,
+"mame_surrogate": 1,
+"diverge_unsourced": 1
 },
 "modules": [
 {
@@ -83903,9 +83901,9 @@ null
 {
 "module": "rtl/psikyo_core.sv",
 "lines": 1357,
-"hw": 3.0,
+"hw": 0,
 "mame": 1.850219859070546,
-"fidelity": 0.5839228641258135
+"fidelity": 0.2597254277945059
 },
 {
 "module": "rtl/psikyo_top.sv",
@@ -84486,8 +84484,8 @@ null
 {
 "module": "rtl/psikyo_core.sv",
 "at": "rtl/psikyo_core.sv:1249",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "diverge_unsourced",
+"points": 0,
 "text": "MAME's boot never executes any of the loop's addresses, so this is a fault path, not game logic."
 },
 {
@@ -85810,10 +85808,10 @@ null
 "reading": "both",
 "score": {
 "core": "Qix",
-"score": 56,
+"score": 49,
 "confidence": "medium",
 "coverage": 84,
-"evidence_points": 43.5,
+"evidence_points": 40.5,
 "rule_counts": {
 "hw_specific": 13,
 "mame_cited": 58,
@@ -85822,7 +85820,7 @@ null
 "mame_transcribed": 3,
 "mame_surrogate": 1,
 "mame_verified": 1,
-"mame_diverge": 1,
+"diverge_unsourced": 1,
 "hw_files": 7
 },
 "modules": [
@@ -86046,9 +86044,9 @@ null
 {
 "module": "README",
 "lines": 3484.0,
-"hw": 3.0,
+"hw": 0,
 "mame": 0.5,
-"fidelity": 0.7272727272727273
+"fidelity": 0.4
 }
 ],
 "items": [
@@ -86699,8 +86697,8 @@ null
 {
 "module": "README.MD",
 "at": "README.MD:51",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "diverge_unsourced",
+"points": 0,
 "text": "Not included: Kram (encrypted), whose protection MAME does not emulate, and the Zoo Keeper bootleg, which has no coin MCU."
 },
 {
@@ -86797,16 +86795,16 @@ null
 "sound": 50,
 "ucore": 5
 },
-"reading": "both",
+"reading": "mostly MAME",
 "score": {
 "core": "Raiden",
-"score": 43,
+"score": 33,
 "confidence": "medium",
-"coverage": 62,
-"evidence_points": 46.6,
+"coverage": 59,
+"evidence_points": 34.6,
 "rule_counts": {
 "mame_cited": 96,
-"mame_diverge": 4,
+"diverge_unsourced": 2,
 "hw_verified_unclear": 2,
 "copied_text": 7,
 "hw_measured": 1,
@@ -86817,9 +86815,9 @@ null
 {
 "module": "Raiden.sv",
 "lines": 1984,
-"hw": 4.584962500721156,
+"hw": 1.584962500721156,
 "mame": 3.1609640474436813,
-"fidelity": 0.5730560838028076
+"fidelity": 0.3831886520354079
 },
 {
 "module": "rtl/Raiden/Raiden_audio_z80.sv",
@@ -86831,9 +86829,9 @@ null
 {
 "module": "rtl/Raiden/Raiden_main_top.sv",
 "lines": 757,
-"hw": 3.0,
+"hw": 0,
 "mame": 1.292481250360578,
-"fidelity": 0.6356792878438514
+"fidelity": 0.30372230666172645
 },
 {
 "module": "rtl/Raiden/Raiden_seibu_crtc.sv",
@@ -86852,9 +86850,9 @@ null
 {
 "module": "rtl/Raiden/Raiden_sub_top.sv",
 "lines": 378,
-"hw": 3.0,
+"hw": 0,
 "mame": 0,
-"fidelity": 0.8
+"fidelity": 0.5
 },
 {
 "module": "rtl/Raiden/Raiden_text_renderer.sv",
@@ -87055,9 +87053,9 @@ null
 {
 "module": "rtl/Raiden/v30_new/v30_bus.sv",
 "lines": 692,
-"hw": 3.0,
+"hw": 0,
 "mame": 3.5,
-"fidelity": 0.47058823529411764
+"fidelity": 0.18181818181818182
 },
 {
 "module": "rtl/pll.v",
@@ -87106,8 +87104,8 @@ null
 {
 "module": "Raiden.sv",
 "at": "Raiden.sv:516",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "diverge_unsourced",
+"points": 0,
 "text": "(Storico: il vecchio bypass \"pattern WonderSwan\" era di un'era pre-latch-FSM; oggi il ricevitore Main latcha il ready-pulse come il Sub -> cache ok.) MAIN ROM via rom_cache (come il Sub): senza cache il Main fetcha DIRETTO da SDRAM in arbit"
 },
 {
@@ -87448,13 +87446,6 @@ null
 },
 {
 "module": "rtl/Raiden/Raiden_main_top.sv",
-"at": "rtl/Raiden/Raiden_main_top.sv:120",
-"rule": "mame_diverge",
-"points": 3,
-"text": "La coperta dichiarava 2 periodi dove ce n'e' 1: STA verde e SILICIO CHE SBAGLIA -- la stessa forma del bug punteggio storico (multicycle 9 falso, -11.03/-11.85) e di CE_HALF a +1 clk (-11.316, vedi cpu_v30_bridge)."
-},
-{
-"module": "rtl/Raiden/Raiden_main_top.sv",
 "at": "rtl/Raiden/Raiden_main_top.sv:350",
 "rule": "mame_cited",
 "points": -0.5,
@@ -87578,13 +87569,6 @@ null
 "rule": "mame_cited",
 "points": -0.5,
 "text": "priority=0 skip (MAME raiden.cpp:322-324)."
-},
-{
-"module": "rtl/Raiden/Raiden_sub_top.sv",
-"at": "rtl/Raiden/Raiden_sub_top.sv:102",
-"rule": "mame_diverge",
-"points": 3,
-"text": "La coperta dichiarava 2 periodi dove ce n'e' 1: STA verde e SILICIO CHE SBAGLIA -- la stessa forma del bug punteggio storico (multicycle 9 falso, -11.03/-11.85) e di CE_HALF a +1 clk (-11.316, vedi cpu_v30_bridge)."
 },
 {
 "module": "rtl/Raiden/Raiden_text_renderer.sv",
@@ -87890,8 +87874,8 @@ null
 {
 "module": "rtl/Raiden/v30_new/v30_bus.sv",
 "at": "rtl/Raiden/v30_new/v30_bus.sv:644",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "diverge_unsourced",
+"points": 0,
 "text": "Se in sim arrivano sbagliati (attivi bassi!), il gioco va in un'altra modalita' e tutto il confronto con MAME non vale niente."
 },
 {
@@ -90453,16 +90437,16 @@ null
 "reading": "both",
 "score": {
 "core": "Rampart",
-"score": 48,
-"confidence": "medium",
+"score": 40,
+"confidence": "low",
 "coverage": 52,
-"evidence_points": 21.9,
+"evidence_points": 18.9,
 "rule_counts": {
 "mame_cited": 29,
 "hw_ref_in_mame": 14,
 "hw_specific": 18,
 "mame_verified": 2,
-"mame_diverge": 1
+"diverge_unsourced": 1
 },
 "modules": [
 {
@@ -90741,9 +90725,9 @@ null
 {
 "module": "README",
 "lines": 1367.25,
-"hw": 3.5,
+"hw": 0.5,
 "mame": 4.123963756721793,
-"fidelity": 0.4675828082641111
+"fidelity": 0.22645051438843497
 }
 ],
 "items": [
@@ -91311,8 +91295,8 @@ null
 {
 "module": "README.md",
 "at": "README.md:156",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "diverge_unsourced",
+"points": 0,
 "text": "Attract-mode and demo timing can differ from MAME by a frame or two; the game plays the same."
 },
 {
@@ -95039,7 +95023,7 @@ null
 "mame_refs": [
 [
 "shared text",
-"seibu/legionna_v.cpp",
+"seibu/legionna.cpp",
 null
 ]
 ]
@@ -97499,7 +97483,7 @@ null
 "mame_refs": [
 [
 "shared text",
-"seibu/legionna_v.cpp",
+"seibu/legionna.cpp",
 null
 ]
 ]
@@ -99876,20 +99860,21 @@ null
 "excluded_libraries": {
 "sound": 48
 },
-"reading": "both",
+"reading": "mostly MAME",
 "score": {
 "core": "S32",
-"score": 40,
+"score": 33,
 "confidence": "high",
 "coverage": 79,
-"evidence_points": 120.4,
+"evidence_points": 100.7,
 "rule_counts": {
-"mame_cited": 320,
+"mame_cited": 321,
 "mame_verified": 16,
 "hw_specific": 16,
-"mame_diverge": 8,
+"diverge_unsourced": 6,
 "mame_surrogate": 1,
 "copied_text": 17,
+"mame_diverge": 1,
 "hw_measured": 1
 },
 "modules": [
@@ -99910,9 +99895,9 @@ null
 {
 "module": "rtl/sys32/mb8421.sv",
 "lines": 111,
-"hw": 3.0,
-"mame": 0,
-"fidelity": 0.8
+"hw": 0,
+"mame": 0.0,
+"fidelity": 0.5
 },
 {
 "module": "rtl/sys32/s32_board.sv",
@@ -99945,9 +99930,9 @@ null
 {
 "module": "rtl/sys32/s32_dspbd.sv",
 "lines": 173,
-"hw": 3.0,
+"hw": 0,
 "mame": 5.330889048885993,
-"fidelity": 0.38718836114412924
+"fidelity": 0.1364091030885211
 },
 {
 "module": "rtl/sys32/s32_fbddr.sv",
@@ -100099,9 +100084,9 @@ null
 {
 "module": "rtl/v60/v60.sv",
 "lines": 3182,
-"hw": 3.792481250360578,
-"mame": 4.836212670985748,
-"fidelity": 0.45090029742370447
+"hw": 0.792481250360578,
+"mame": 4.850219859070545,
+"fidelity": 0.23453504522748497
 },
 {
 "module": "rtl/v60/v60_alu.sv",
@@ -100148,9 +100133,9 @@ null
 {
 "module": "rtl/v60/v60_regs.sv",
 "lines": 204,
-"hw": 3.792481250360578,
+"hw": 0.792481250360578,
 "mame": 3.0,
-"fidelity": 0.545065848182962
+"fidelity": 0.3094496421976329
 },
 {
 "module": "rtl/v60/v60_shifter.sv",
@@ -100190,9 +100175,9 @@ null
 {
 "module": "rtl/video/s32_mixer.sv",
 "lines": 581,
-"hw": 3.0,
+"hw": 0,
 "mame": 4.160964047443681,
-"fidelity": 0.43663526887393245
+"fidelity": 0.16231226027279316
 },
 {
 "module": "rtl/video/s32_nbg_rowscroll_live.sv",
@@ -100232,9 +100217,9 @@ null
 {
 "module": "rtl/video/s32_video.sv",
 "lines": 1246,
-"hw": 3.792481250360578,
+"hw": 0.792481250360578,
 "mame": 5.321928094887362,
-"fidelity": 0.43119531605245803
+"fidelity": 0.2209010137515817
 },
 {
 "module": "rtl/video/s32_vidout.sv",
@@ -100246,9 +100231,9 @@ null
 {
 "module": "README",
 "lines": 5133.5,
-"hw": 8.254887502163468,
+"hw": 6.5,
 "mame": 4.642701109431124,
-"fidelity": 0.6212339287554574
+"fidelity": 0.5706589488380014
 }
 ],
 "items": [
@@ -100493,8 +100478,8 @@ null
 {
 "module": "rtl/sys32/mb8421.sv",
 "at": "rtl/sys32/mb8421.sv:22",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "diverge_unsourced",
+"points": 0,
 "text": "That is a real outcome for two asynchronous CPUs (the reader's access starting just after the write), it never drops a write (MAME's atomic accesses never do), and it keeps the M10K's mixed-port read-during-write — DONT_CARE, i.e. garbage o"
 },
 {
@@ -100640,8 +100625,8 @@ null
 {
 "module": "rtl/sys32/s32_dspbd.sv",
 "at": "rtl/sys32/s32_dspbd.sv:50",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "diverge_unsourced",
+"points": 0,
 "text": "Command 3's answer differs from MAME's guessed $8000/$0001; the V60 reads it at boot and never uses it."
 },
 {
@@ -101515,8 +101500,8 @@ null
 {
 "module": "rtl/v60/v60.sv",
 "at": "rtl/v60/v60.sv:891",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "mame_cited",
+"points": -0.5,
 "text": "The mask pattern (extension byte) is ignored, as MAME ignores it: Rad Mobile passes #0, which masks nothing."
 },
 {
@@ -101991,8 +101976,8 @@ null
 {
 "module": "rtl/v60/v60_regs.sv",
 "at": "rtl/v60/v60_regs.sv:27",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "diverge_unsourced",
+"points": 0,
 "text": "One corner differs from MAME and is recorded as open (docs/OPEN-QUESTIONS.md Q68): ldtask at IS = 0 with the level in use left out of the walk keeps SP here, where MAME reloads it from the register."
 },
 {
@@ -102208,8 +102193,8 @@ null
 {
 "module": "rtl/video/s32_mixer.sv",
 "at": "rtl/video/s32_mixer.sv:560",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "diverge_unsourced",
+"points": 0,
 "text": "S32_MIX_SHADOW_MAME (benches only, sim/s32_video_mixfuzz.sh) takes MAME's order instead, so that a fuzz sample which differs from MAME can be told apart: this known difference, or a new one."
 },
 {
@@ -102621,8 +102606,8 @@ null
 {
 "module": "rtl/video/s32_video.sv",
 "at": "rtl/video/s32_video.sv:484",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "diverge_unsourced",
+"points": 0,
 "text": "MAME leaves these bits unread; S32_OPAQUE_MAME (benches only, sim/s32_video_mixfuzz.sh) does the same, so that a fuzz sample which differs from MAME can be told apart: this known difference, or a new one."
 },
 {
@@ -102838,8 +102823,8 @@ null
 {
 "module": "README.md",
 "at": "README.md:414",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "diverge_unsourced",
+"points": 0,
 "text": "**Wait states.** Games program the bus controller's wait-state table, one setting per megabyte of the main CPU's address space, and the core applies it as 3-, 4"
 },
 {
@@ -104532,10 +104517,10 @@ null
 "reading": "mostly MAME",
 "score": {
 "core": "SegaXBoard",
-"score": 34,
+"score": 30,
 "confidence": "medium",
 "coverage": 67,
-"evidence_points": 38.1,
+"evidence_points": 35.1,
 "rule_counts": {
 "mame_cited": 63,
 "copied_text": 4,
@@ -104544,7 +104529,7 @@ null
 "mame_surrogate": 2,
 "mame_verified": 6,
 "hw_verified_unclear": 6,
-"mame_diverge": 1
+"diverge_unsourced": 1
 },
 "modules": [
 {
@@ -104767,9 +104752,9 @@ null
 {
 "module": "README",
 "lines": 1437.0,
-"hw": 5.807354922057604,
+"hw": 2.807354922057604,
 "mame": 7.114709844115208,
-"fidelity": 0.4561939000217557
+"fidelity": 0.3193536519664312
 }
 ],
 "items": [
@@ -105364,8 +105349,8 @@ null
 {
 "module": "README.md",
 "at": "README.md:165",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "diverge_unsourced",
+"points": 0,
 "text": "`docs/DESIGN.md` records the results per milestone, and where the RTL deliberately differs from MAME."
 },
 {
@@ -106358,18 +106343,19 @@ null
 "reading": "both",
 "score": {
 "core": "SkullXBones",
-"score": 56,
-"confidence": "high",
+"score": 54,
+"confidence": "medium",
 "coverage": 79,
-"evidence_points": 67.2,
+"evidence_points": 58.2,
 "rule_counts": {
 "mame_cited": 64,
 "hw_verified_unclear": 2,
 "hw_specific": 86,
 "hw_ref_in_mame": 3,
-"mame_diverge": 4,
+"diverge_unsourced": 3,
 "mame_verified": 4,
 "copied_text": 1,
+"mame_diverge": 1,
 "hw_measured": 1
 },
 "modules": [
@@ -106397,9 +106383,9 @@ null
 {
 "module": "rtl/main/skullxbo_dtack.sv",
 "lines": 123,
-"hw": 4.292481250360578,
+"hw": 1.292481250360578,
 "mame": 0.0,
-"fidelity": 0.8410801780390371
+"fidelity": 0.6962776933382736
 },
 {
 "module": "rtl/main/skullxbo_eeprom_28c16.sv",
@@ -106425,9 +106411,9 @@ null
 {
 "module": "rtl/main/skullxbo_main.sv",
 "lines": 664,
-"hw": 4.792481250360578,
+"hw": 1.792481250360578,
 "mame": 0.792481250360578,
-"fidelity": 0.7636796160574091
+"fidelity": 0.6090521459927658
 },
 {
 "module": "rtl/main/skullxbo_nvram_io.sv",
@@ -106516,9 +106502,9 @@ null
 {
 "module": "rtl/video/skullxbo_cram.sv",
 "lines": 150,
-"hw": 4.292481250360578,
+"hw": 1.292481250360578,
 "mame": 0.5,
-"fidelity": 0.7791675906473245
+"fidelity": 0.6044805759138864
 },
 {
 "module": "rtl/video/skullxbo_dac.sv",
@@ -106770,8 +106756,8 @@ null
 {
 "module": "rtl/main/skullxbo_dtack.sv",
 "at": "rtl/main/skullxbo_dtack.sv:28",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "diverge_unsourced",
+"points": 0,
 "text": "EEPROM (FF6000)                         13    2 (MAME does not model them)"
 },
 {
@@ -107022,8 +107008,8 @@ null
 {
 "module": "rtl/main/skullxbo_main.sv",
 "at": "rtl/main/skullxbo_main.sv:577",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "diverge_unsourced",
+"points": 0,
 "text": "MAME does not model this."
 },
 {
@@ -107260,8 +107246,8 @@ null
 {
 "module": "rtl/video/skullxbo_cram.sv",
 "at": "rtl/video/skullxbo_cram.sv:20",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "diverge_unsourced",
+"points": 0,
 "text": "MAME does not model this."
 },
 {
@@ -120939,13 +120925,14 @@ null
 "score": 51,
 "confidence": "medium",
 "coverage": 66,
-"evidence_points": 47.0,
+"evidence_points": 46.0,
 "rule_counts": {
 "mame_cited": 41,
 "mame_verified": 6,
 "hw_specific": 37,
 "copied_text": 2,
-"mame_diverge": 5,
+"mame_diverge": 4,
+"diverge_unsourced": 1,
 "hw_verified_unclear": 1
 },
 "modules": [
@@ -121183,9 +121170,9 @@ null
 {
 "module": "README",
 "lines": 1138.25,
-"hw": 10.009515705287257,
+"hw": 9.04373142062517,
 "mame": 4.084962500721156,
-"fidelity": 0.6840554607838837
+"fidelity": 0.663886219976573
 }
 ],
 "items": [
@@ -121647,8 +121634,8 @@ null
 {
 "module": "README.md",
 "at": "README.md:171",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "diverge_unsourced",
+"points": 0,
 "text": "Where this core differs from MAME"
 },
 {
@@ -126500,16 +126487,17 @@ null
 "reading": "both",
 "score": {
 "core": "Vindicators",
-"score": 58,
+"score": 56,
 "confidence": "high",
 "coverage": 84,
-"evidence_points": 101.8,
+"evidence_points": 94.6,
 "rule_counts": {
 "mame_cited": 69,
 "hw_specific": 305,
 "mame_verified": 12,
 "copied_text": 6,
-"mame_diverge": 5
+"diverge_unsourced": 3,
+"mame_diverge": 2
 },
 "modules": [
 {
@@ -126669,9 +126657,9 @@ null
 {
 "module": "rtl/video/vind_cram.sv",
 "lines": 116,
-"hw": 4.0,
+"hw": 1.0,
 "mame": 2.0,
-"fidelity": 0.625
+"fidelity": 0.4
 },
 {
 "module": "rtl/video/vind_gfx_hold.sv",
@@ -126683,9 +126671,9 @@ null
 {
 "module": "rtl/video/vind_intensity_dac.sv",
 "lines": 486,
-"hw": 4.292481250360578,
+"hw": 1.292481250360578,
 "mame": 7.169925001442312,
-"fidelity": 0.3931304071032478
+"fidelity": 0.21911606137121048
 },
 {
 "module": "rtl/video/vind_mo.sv",
@@ -126767,9 +126755,9 @@ null
 {
 "module": "README",
 "lines": 2171.5,
-"hw": 8.04373142062517,
+"hw": 6.798618922788638,
 "mame": 2.0437314206251695,
-"fidelity": 0.7481910421897667
+"fidelity": 0.7192738360023493
 }
 ],
 "items": [
@@ -127728,8 +127716,8 @@ null
 {
 "module": "rtl/video/vind_cram.sv",
 "at": "rtl/video/vind_cram.sv:25",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "diverge_unsourced",
+"points": 0,
 "text": "MAME does not model any of this."
 },
 {
@@ -127812,8 +127800,8 @@ null
 {
 "module": "rtl/video/vind_intensity_dac.sv",
 "at": "rtl/video/vind_intensity_dac.sv:88",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "diverge_unsourced",
+"points": 0,
 "text": "MAME does NOT compute this sum."
 },
 {
@@ -129450,8 +129438,8 @@ null
 {
 "module": "README.md",
 "at": "README.md:242",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "diverge_unsourced",
+"points": 0,
 "text": "Where this core differs from MAME"
 },
 {
@@ -130419,19 +130407,20 @@ null
 "reading": "both",
 "score": {
 "core": "Xybots",
-"score": 52,
+"score": 50,
 "confidence": "high",
 "coverage": 75,
-"evidence_points": 85.8,
+"evidence_points": 84.0,
 "rule_counts": {
 "hw_specific": 182,
 "mame_cited": 84,
 "mame_verified": 9,
 "mame_transcribed": 1,
 "mame_surrogate": 1,
-"mame_diverge": 3,
+"mame_diverge": 2,
 "copied_text": 3,
-"hw_ref_in_mame": 1
+"hw_ref_in_mame": 1,
+"diverge_unsourced": 1
 },
 "modules": [
 {
@@ -130675,9 +130664,9 @@ null
 {
 "module": "README",
 "lines": 1721.75,
-"hw": 6.6051073612340145,
+"hw": 4.850219859070546,
 "mame": 6.0,
-"fidelity": 0.5207156081180251
+"fidelity": 0.45526223856326237
 }
 ],
 "items": [
@@ -131334,8 +131323,8 @@ null
 "mame_refs": [
 [
 "shared text",
-"atari/slapstic.h",
-283
+"atari/slapstic.cpp",
+1280
 ]
 ]
 },
@@ -132593,8 +132582,8 @@ null
 {
 "module": "README.md",
 "at": "README.md:216",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "diverge_unsourced",
+"points": 0,
 "text": "Where this core differs from MAME"
 },
 {
@@ -133130,13 +133119,13 @@ null
 "reading": "both",
 "score": {
 "core": "jt1942",
-"score": 54,
+"score": 51,
 "confidence": "low",
 "coverage": 19,
-"evidence_points": 8.9,
+"evidence_points": 5.9,
 "rule_counts": {
 "hw_specific": 7,
-"mame_diverge": 1,
+"diverge_unsourced": 1,
 "mame_verified": 1,
 "mame_cited": 2
 },
@@ -133200,9 +133189,9 @@ null
 {
 "module": "hdl/jt1942_sound.v",
 "lines": 205,
-"hw": 3.5,
-"mame": 0,
-"fidelity": 0.8181818181818182
+"hw": 0.5,
+"mame": 0.0,
+"fidelity": 0.6
 },
 {
 "module": "hdl/jt1942_video.v",
@@ -133335,8 +133324,8 @@ null
 {
 "module": "hdl/jt1942_sound.v",
 "at": "hdl/jt1942_sound.v:23",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "diverge_unsourced",
+"points": 0,
 "text": "MAME ignores one of them."
 },
 {
@@ -149168,16 +149157,16 @@ null
 "reading": "both",
 "score": {
 "core": "jtpole",
-"score": 53,
+"score": 44,
 "confidence": "low",
 "coverage": 53,
-"evidence_points": 18.1,
+"evidence_points": 15.1,
 "rule_counts": {
 "hw_specific": 13,
 "mame_cited": 14,
 "mame_verified": 2,
 "hw_ref_in_mame": 17,
-"mame_diverge": 1
+"diverge_unsourced": 1
 },
 "modules": [
 {
@@ -149337,9 +149326,9 @@ null
 {
 "module": "README",
 "lines": 1017.25,
-"hw": 3.5,
+"hw": 0.5,
 "mame": 0.792481250360578,
-"fidelity": 0.7151391988243329
+"fidelity": 0.45558345999258965
 }
 ],
 "items": [
@@ -149813,8 +149802,8 @@ null
 {
 "module": "README.md",
 "at": "README.md:8",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "diverge_unsourced",
+"points": 0,
 "text": "`doc/mame-diffs.md` lists where it differs from MAME on purpose."
 },
 {
@@ -169819,13 +169808,13 @@ null
 "hiscore.v": 1,
 "jtopl": 1
 },
-"reading": "both",
+"reading": "mostly MAME",
 "score": {
 "core": "Arcade-GingaNin",
-"score": 42,
+"score": 27,
 "confidence": "medium",
 "coverage": 23,
-"evidence_points": 29.8,
+"evidence_points": 26.8,
 "rule_counts": {
 "mame_cited": 50,
 "hw_measured": 1,
@@ -169833,7 +169822,7 @@ null
 "copied_text": 2,
 "hw_specific": 2,
 "mame_verified": 3,
-"mame_diverge": 1
+"diverge_unsourced": 1
 },
 "modules": [
 {
@@ -170028,9 +170017,9 @@ null
 {
 "module": "README",
 "lines": 2759.0,
-"hw": 3.0,
+"hw": 0,
 "mame": 3.584962500721156,
-"fidelity": 0.4659309810222224
+"fidelity": 0.17905223175104137
 }
 ],
 "items": [
@@ -170436,8 +170425,8 @@ null
 {
 "module": "README.md",
 "at": "README.md:29",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "diverge_unsourced",
+"points": 0,
 "text": "The attract demo and scripted play diverge from MAME's later (GN-7, open)."
 },
 {
@@ -170543,17 +170532,17 @@ null
 "reading": "mostly MAME",
 "score": {
 "core": "Arcade-JalecoMS1BCD",
-"score": 27,
-"confidence": "high",
+"score": 21,
+"confidence": "medium",
 "coverage": 65,
-"evidence_points": 60.7,
+"evidence_points": 54.9,
 "rule_counts": {
 "mame_verified": 11,
-"mame_cited": 95,
+"mame_cited": 97,
 "hw_specific": 3,
 "copied_text": 17,
 "mame_transcribed": 1,
-"mame_diverge": 3
+"mame_diverge": 1
 },
 "modules": [
 {
@@ -170755,16 +170744,16 @@ null
 {
 "module": "rtl/tlcs90/tlcs90.sv",
 "lines": 2323,
-"hw": 3.0,
-"mame": 4.96240625180289,
-"fidelity": 0.4015094244200414
+"hw": 0,
+"mame": 5.0201448605128585,
+"fidelity": 0.1424472029950312
 },
 {
 "module": "rtl/tlcs90/tlcs90_periph_ref.sv",
 "lines": 684,
-"hw": 3.0,
-"mame": 5.403677461028802,
-"fidelity": 0.38447943191084344
+"hw": 0,
+"mame": 5.5,
+"fidelity": 0.13333333333333333
 },
 {
 "module": "rtl/video_retime.sv",
@@ -171597,8 +171586,8 @@ null
 {
 "module": "rtl/tlcs90/tlcs90.sv",
 "at": "rtl/tlcs90/tlcs90.sv:43",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "mame_cited",
+"points": -0.5,
 "text": "Still deferred: the TSET/LDA dead opcode space MAME's own reference model can't execute either — this is the CPU core's entire real opcode table, complete."
 },
 {
@@ -171709,8 +171698,8 @@ null
 {
 "module": "rtl/tlcs90/tlcs90_periph_ref.sv",
 "at": "rtl/tlcs90/tlcs90_periph_ref.sv:47",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "mame_cited",
+"points": -0.5,
 "text": "- Watchdog (WDMOD/WDCR), serial (SCMOD/SCCR/SCBUF — not even mapped for this specific TLCS-90 variant in the reference), ADC (ADREG/ADMOD), stepping-motor mode (SMMOD's *functional* effect, though the register itself is stored and read back"
 },
 {
@@ -172744,20 +172733,20 @@ null
 "reading": "mostly MAME",
 "score": {
 "core": "Arcade-NMK16_AfegaMD",
-"score": 33,
+"score": 24,
 "confidence": "high",
 "coverage": 76,
-"evidence_points": 107.1,
+"evidence_points": 98.4,
 "rule_counts": {
 "hw_specific": 12,
-"mame_cited": 264,
+"mame_cited": 267,
 "copied_text": 30,
 "hw_verified_unclear": 1,
 "mame_surrogate": 3,
 "mame_verified": 15,
 "hw_verified": 1,
 "hw_ref_in_mame": 2,
-"mame_diverge": 4,
+"mame_diverge": 1,
 "mame_transcribed": 4
 },
 "modules": [
@@ -173065,9 +173054,9 @@ null
 {
 "module": "rtl/tlcs90/nmk004_periph.sv",
 "lines": 572,
-"hw": 3.0,
-"mame": 3.792481250360578,
-"fidelity": 0.4549341518170381
+"hw": 0,
+"mame": 4.0,
+"fidelity": 0.16666666666666666
 },
 {
 "module": "rtl/tlcs90/nmk_prot_core.sv",
@@ -173079,9 +173068,9 @@ null
 {
 "module": "rtl/tlcs90/tlcs90.sv",
 "lines": 2314,
-"hw": 3.0,
-"mame": 4.96240625180289,
-"fidelity": 0.4015094244200414
+"hw": 0,
+"mame": 5.0201448605128585,
+"fidelity": 0.1424472029950312
 },
 {
 "module": "rtl/video_retime.sv",
@@ -173093,9 +173082,9 @@ null
 {
 "module": "README",
 "lines": 6265.75,
-"hw": 3.5,
-"mame": 4.160964047443681,
-"fidelity": 0.46579202426394634
+"hw": 0.5,
+"mame": 4.19615871138938,
+"fidelity": 0.2240090273620122
 }
 ],
 "items": [
@@ -175277,8 +175266,8 @@ null
 {
 "module": "rtl/tlcs90/nmk004_periph.sv",
 "at": "rtl/tlcs90/nmk004_periph.sv:41",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "mame_cited",
+"points": -0.5,
 "text": "- Watchdog (WDMOD/WDCR), serial (SCMOD/SCCR/SCBUF — not even mapped for this specific TLCS-90 variant in the reference), ADC (ADREG/ADMOD), stepping-motor mode (SMMOD's *functional* effect, though the register itself is stored and read back"
 },
 {
@@ -175438,8 +175427,8 @@ null
 {
 "module": "rtl/tlcs90/tlcs90.sv",
 "at": "rtl/tlcs90/tlcs90.sv:43",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "mame_cited",
+"points": -0.5,
 "text": "Still deferred: the TSET/LDA dead opcode space MAME's own reference model can't execute either — this is the CPU core's entire real opcode table, complete."
 },
 {
@@ -175627,8 +175616,8 @@ null
 {
 "module": "README.md",
 "at": "README.md:110",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "mame_cited",
+"points": -0.5,
 "text": "| `tdragonb2` | *\"runs too quickly, Oki sounds terrible (IRQ problems?)\"* | Not attempted — it would mean diverging from MAME's own known-broken timing. |"
 },
 {
@@ -175842,20 +175831,20 @@ null
 "reading": "mostly MAME",
 "score": {
 "core": "Arcade-NMK16_GunnailMD",
-"score": 33,
+"score": 24,
 "confidence": "high",
 "coverage": 76,
-"evidence_points": 107.1,
+"evidence_points": 98.4,
 "rule_counts": {
 "hw_specific": 12,
-"mame_cited": 264,
+"mame_cited": 267,
 "copied_text": 30,
 "hw_verified_unclear": 1,
 "mame_surrogate": 3,
 "mame_verified": 15,
 "hw_verified": 1,
 "hw_ref_in_mame": 2,
-"mame_diverge": 4,
+"mame_diverge": 1,
 "mame_transcribed": 4
 },
 "modules": [
@@ -176163,9 +176152,9 @@ null
 {
 "module": "rtl/tlcs90/nmk004_periph.sv",
 "lines": 572,
-"hw": 3.0,
-"mame": 3.792481250360578,
-"fidelity": 0.4549341518170381
+"hw": 0,
+"mame": 4.0,
+"fidelity": 0.16666666666666666
 },
 {
 "module": "rtl/tlcs90/nmk_prot_core.sv",
@@ -176177,9 +176166,9 @@ null
 {
 "module": "rtl/tlcs90/tlcs90.sv",
 "lines": 2314,
-"hw": 3.0,
-"mame": 4.96240625180289,
-"fidelity": 0.4015094244200414
+"hw": 0,
+"mame": 5.0201448605128585,
+"fidelity": 0.1424472029950312
 },
 {
 "module": "rtl/video_retime.sv",
@@ -176191,9 +176180,9 @@ null
 {
 "module": "README",
 "lines": 6265.75,
-"hw": 3.5,
-"mame": 4.160964047443681,
-"fidelity": 0.46579202426394634
+"hw": 0.5,
+"mame": 4.19615871138938,
+"fidelity": 0.2240090273620122
 }
 ],
 "items": [
@@ -178375,8 +178364,8 @@ null
 {
 "module": "rtl/tlcs90/nmk004_periph.sv",
 "at": "rtl/tlcs90/nmk004_periph.sv:41",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "mame_cited",
+"points": -0.5,
 "text": "- Watchdog (WDMOD/WDCR), serial (SCMOD/SCCR/SCBUF — not even mapped for this specific TLCS-90 variant in the reference), ADC (ADREG/ADMOD), stepping-motor mode (SMMOD's *functional* effect, though the register itself is stored and read back"
 },
 {
@@ -178536,8 +178525,8 @@ null
 {
 "module": "rtl/tlcs90/tlcs90.sv",
 "at": "rtl/tlcs90/tlcs90.sv:43",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "mame_cited",
+"points": -0.5,
 "text": "Still deferred: the TSET/LDA dead opcode space MAME's own reference model can't execute either — this is the CPU core's entire real opcode table, complete."
 },
 {
@@ -178725,8 +178714,8 @@ null
 {
 "module": "README.md",
 "at": "README.md:110",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "mame_cited",
+"points": -0.5,
 "text": "| `tdragonb2` | *\"runs too quickly, Oki sounds terrible (IRQ problems?)\"* | Not attempted — it would mean diverging from MAME's own known-broken timing. |"
 },
 {
@@ -178861,20 +178850,20 @@ null
 "reading": "mostly MAME",
 "score": {
 "core": "Arcade-NMK16_Macross2MD",
-"score": 33,
+"score": 24,
 "confidence": "high",
 "coverage": 76,
-"evidence_points": 107.1,
+"evidence_points": 98.4,
 "rule_counts": {
 "hw_specific": 12,
-"mame_cited": 264,
+"mame_cited": 267,
 "copied_text": 30,
 "hw_verified_unclear": 1,
 "mame_surrogate": 3,
 "mame_verified": 15,
 "hw_verified": 1,
 "hw_ref_in_mame": 2,
-"mame_diverge": 4,
+"mame_diverge": 1,
 "mame_transcribed": 4
 },
 "modules": [
@@ -179182,9 +179171,9 @@ null
 {
 "module": "rtl/tlcs90/nmk004_periph.sv",
 "lines": 572,
-"hw": 3.0,
-"mame": 3.792481250360578,
-"fidelity": 0.4549341518170381
+"hw": 0,
+"mame": 4.0,
+"fidelity": 0.16666666666666666
 },
 {
 "module": "rtl/tlcs90/nmk_prot_core.sv",
@@ -179196,9 +179185,9 @@ null
 {
 "module": "rtl/tlcs90/tlcs90.sv",
 "lines": 2314,
-"hw": 3.0,
-"mame": 4.96240625180289,
-"fidelity": 0.4015094244200414
+"hw": 0,
+"mame": 5.0201448605128585,
+"fidelity": 0.1424472029950312
 },
 {
 "module": "rtl/video_retime.sv",
@@ -179210,9 +179199,9 @@ null
 {
 "module": "README",
 "lines": 6265.75,
-"hw": 3.5,
-"mame": 4.160964047443681,
-"fidelity": 0.46579202426394634
+"hw": 0.5,
+"mame": 4.19615871138938,
+"fidelity": 0.2240090273620122
 }
 ],
 "items": [
@@ -181394,8 +181383,8 @@ null
 {
 "module": "rtl/tlcs90/nmk004_periph.sv",
 "at": "rtl/tlcs90/nmk004_periph.sv:41",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "mame_cited",
+"points": -0.5,
 "text": "- Watchdog (WDMOD/WDCR), serial (SCMOD/SCCR/SCBUF — not even mapped for this specific TLCS-90 variant in the reference), ADC (ADREG/ADMOD), stepping-motor mode (SMMOD's *functional* effect, though the register itself is stored and read back"
 },
 {
@@ -181555,8 +181544,8 @@ null
 {
 "module": "rtl/tlcs90/tlcs90.sv",
 "at": "rtl/tlcs90/tlcs90.sv:43",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "mame_cited",
+"points": -0.5,
 "text": "Still deferred: the TSET/LDA dead opcode space MAME's own reference model can't execute either — this is the CPU core's entire real opcode table, complete."
 },
 {
@@ -181744,8 +181733,8 @@ null
 {
 "module": "README.md",
 "at": "README.md:110",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "mame_cited",
+"points": -0.5,
 "text": "| `tdragonb2` | *\"runs too quickly, Oki sounds terrible (IRQ problems?)\"* | Not attempted — it would mean diverging from MAME's own known-broken timing. |"
 },
 {
@@ -181857,20 +181846,20 @@ null
 "reading": "mostly MAME",
 "score": {
 "core": "Arcade-NMK16_RapheroMD",
-"score": 33,
+"score": 24,
 "confidence": "high",
 "coverage": 76,
-"evidence_points": 107.1,
+"evidence_points": 98.4,
 "rule_counts": {
 "hw_specific": 12,
-"mame_cited": 264,
+"mame_cited": 267,
 "copied_text": 30,
 "hw_verified_unclear": 1,
 "mame_surrogate": 3,
 "mame_verified": 15,
 "hw_verified": 1,
 "hw_ref_in_mame": 2,
-"mame_diverge": 4,
+"mame_diverge": 1,
 "mame_transcribed": 4
 },
 "modules": [
@@ -182178,9 +182167,9 @@ null
 {
 "module": "rtl/tlcs90/nmk004_periph.sv",
 "lines": 572,
-"hw": 3.0,
-"mame": 3.792481250360578,
-"fidelity": 0.4549341518170381
+"hw": 0,
+"mame": 4.0,
+"fidelity": 0.16666666666666666
 },
 {
 "module": "rtl/tlcs90/nmk_prot_core.sv",
@@ -182192,9 +182181,9 @@ null
 {
 "module": "rtl/tlcs90/tlcs90.sv",
 "lines": 2314,
-"hw": 3.0,
-"mame": 4.96240625180289,
-"fidelity": 0.4015094244200414
+"hw": 0,
+"mame": 5.0201448605128585,
+"fidelity": 0.1424472029950312
 },
 {
 "module": "rtl/video_retime.sv",
@@ -182206,9 +182195,9 @@ null
 {
 "module": "README",
 "lines": 6265.75,
-"hw": 3.5,
-"mame": 4.160964047443681,
-"fidelity": 0.46579202426394634
+"hw": 0.5,
+"mame": 4.19615871138938,
+"fidelity": 0.2240090273620122
 }
 ],
 "items": [
@@ -184390,8 +184379,8 @@ null
 {
 "module": "rtl/tlcs90/nmk004_periph.sv",
 "at": "rtl/tlcs90/nmk004_periph.sv:41",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "mame_cited",
+"points": -0.5,
 "text": "- Watchdog (WDMOD/WDCR), serial (SCMOD/SCCR/SCBUF — not even mapped for this specific TLCS-90 variant in the reference), ADC (ADREG/ADMOD), stepping-motor mode (SMMOD's *functional* effect, though the register itself is stored and read back"
 },
 {
@@ -184551,8 +184540,8 @@ null
 {
 "module": "rtl/tlcs90/tlcs90.sv",
 "at": "rtl/tlcs90/tlcs90.sv:43",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "mame_cited",
+"points": -0.5,
 "text": "Still deferred: the TSET/LDA dead opcode space MAME's own reference model can't execute either — this is the CPU core's entire real opcode table, complete."
 },
 {
@@ -184740,8 +184729,8 @@ null
 {
 "module": "README.md",
 "at": "README.md:110",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "mame_cited",
+"points": -0.5,
 "text": "| `tdragonb2` | *\"runs too quickly, Oki sounds terrible (IRQ problems?)\"* | Not attempted — it would mean diverging from MAME's own known-broken timing. |"
 },
 {
@@ -192374,8 +192363,8 @@ null
 "mame_refs": [
 [
 "shared text",
-"kaneko/kaneko_tmap.cpp",
-136
+"kaneko/sandscrp.cpp",
+418
 ]
 ]
 },
@@ -196041,14 +196030,14 @@ null
 "reading": "mostly MAME",
 "score": {
 "core": "ffdeadang",
-"score": 38,
+"score": 37,
 "confidence": "low",
 "coverage": 22,
-"evidence_points": 16.6,
+"evidence_points": 13.6,
 "rule_counts": {
 "mame_cited": 16,
 "hw_specific": 2,
-"mame_diverge": 1,
+"diverge_unsourced": 1,
 "mame_transcribed": 1,
 "mame_verified": 1,
 "copied_text": 1
@@ -196078,9 +196067,9 @@ null
 {
 "module": "cores/deadang/hdl/deadang_shared.v",
 "lines": 32,
-"hw": 3.0,
+"hw": 0,
 "mame": 0.5,
-"fidelity": 0.7272727272727273
+"fidelity": 0.4
 },
 {
 "module": "cores/deadang/hdl/deadang_sei80bu.v",
@@ -196248,8 +196237,8 @@ null
 {
 "module": "cores/deadang/hdl/deadang_shared.v",
 "at": "cores/deadang/hdl/deadang_shared.v:6",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "diverge_unsourced",
+"points": 0,
 "text": "MAME does not emulate the lock (\"0x80: Always set?\"), see GAPS-REPORT.md O1."
 },
 {
@@ -206829,6 +206818,1121 @@ null
 "note": "the repository holds builds or MRAs, no HDL"
 },
 {
+"db": "bazset",
+"channel": "independent database",
+"core": "Aqua_Jack",
+"rbf": "Aqua_Jack.rbf",
+"status": "source not published",
+"note": "",
+"setnames": [
+"aquajack"
+],
+"titles": [
+"Aqua Jack (World)"
+]
+},
+{
+"db": "bazset",
+"channel": "independent database",
+"core": "Arcade-Agress",
+"rbf": "Arcade-Agress.rbf",
+"status": "source not published",
+"note": "",
+"setnames": [
+"agress"
+],
+"titles": [
+"Agress - Missile Daisenryaku (Japan) [Boot repair]"
+]
+},
+{
+"db": "bazset",
+"channel": "independent database",
+"core": "Arcade-BRapBoysSpecial",
+"rbf": "Arcade-BRapBoysSpecial.rbf",
+"status": "source not published",
+"note": "",
+"setnames": [
+"brapboysp"
+],
+"titles": [
+"B.Rap Boys Special (World, newer)"
+]
+},
+{
+"db": "bazset",
+"channel": "independent database",
+"core": "Arcade-BerlinWall",
+"rbf": "Arcade-BerlinWall.rbf",
+"status": "source not published",
+"note": "",
+"setnames": [
+"berlwall"
+],
+"titles": [
+"The Berlin Wall (World)"
+]
+},
+{
+"db": "bazset",
+"channel": "independent database",
+"core": "Arcade-BombJackCRT",
+"rbf": "Arcade-BombJackCRT.rbf",
+"status": "source not published",
+"note": "",
+"setnames": [
+"bombjack"
+],
+"titles": [
+"Bomb Jack (BAZSET CRT B01)"
+]
+},
+{
+"db": "bazset",
+"channel": "independent database",
+"core": "Arcade-Buccaneers",
+"rbf": "Arcade-Buccaneers.rbf",
+"status": "source not published",
+"note": "",
+"setnames": [
+"buccanrs"
+],
+"titles": [
+"Buccaneers (set 1)"
+]
+},
+{
+"db": "bazset",
+"channel": "independent database",
+"core": "Arcade-BuggyBoyJunior",
+"rbf": "Arcade-BuggyBoyJunior.rbf",
+"status": "source not published",
+"note": "",
+"setnames": [
+"buggyboyjr"
+],
+"titles": [
+"Buggy Boy Junior"
+]
+},
+{
+"db": "bazset",
+"channel": "independent database",
+"core": "Arcade-ChacknPop",
+"rbf": "Arcade-ChacknPop.rbf",
+"status": "source not published",
+"note": "",
+"setnames": [
+"chaknpop"
+],
+"titles": [
+"Chack'n Pop"
+]
+},
+{
+"db": "bazset",
+"channel": "independent database",
+"core": "Arcade-ChacknPop",
+"rbf": "Arcade-ChacknPop_20261028.rbf",
+"status": "source not published",
+"note": "",
+"setnames": [
+"chaknpop"
+],
+"titles": [
+"Chack'n Pop"
+]
+},
+{
+"db": "bazset",
+"channel": "independent database",
+"core": "Arcade-CommandoCRT",
+"rbf": "Arcade-CommandoCRT.rbf",
+"status": "source not published",
+"note": "",
+"setnames": [
+"commando"
+],
+"titles": [
+"Commando (BAZSET CRT N21 RGB Fix Test)"
+]
+},
+{
+"db": "bazset",
+"channel": "independent database",
+"core": "Arcade-DonkeyKong3CRT",
+"rbf": "Arcade-DonkeyKong3CRT.rbf",
+"status": "source not published",
+"note": "",
+"setnames": [
+"dkong3"
+],
+"titles": [
+"Donkey Kong 3 (BAZSET CRT)"
+]
+},
+{
+"db": "bazset",
+"channel": "independent database",
+"core": "Arcade-DonkeyKongCRT",
+"rbf": "Arcade-DonkeyKongCRT.rbf",
+"status": "source not published",
+"note": "",
+"setnames": [
+"dkong"
+],
+"titles": [
+"Donkey Kong (BAZSET CRT)"
+]
+},
+{
+"db": "bazset",
+"channel": "independent database",
+"core": "Arcade-DonkeyKongJuniorCRT",
+"rbf": "Arcade-DonkeyKongJuniorCRT.rbf",
+"status": "source not published",
+"note": "",
+"setnames": [
+"dkongjr"
+],
+"titles": [
+"Donkey Kong Junior (BAZSET CRT)"
+]
+},
+{
+"db": "bazset",
+"channel": "independent database",
+"core": "Arcade-DragonGunB01",
+"rbf": "Arcade-DragonGunB01.rbf",
+"status": "source not published",
+"note": "",
+"setnames": [
+"dragngun"
+],
+"titles": [
+"Dragon Gun (US, B01 RASTER STABILITY TEST)"
+]
+},
+{
+"db": "bazset",
+"channel": "independent database",
+"core": "Arcade-GalsPanic2",
+"rbf": "Arcade-GalsPanic2.rbf",
+"status": "source not published",
+"note": "",
+"setnames": [
+"galpani2e",
+"gp2quiz",
+"gp2se"
+],
+"titles": [
+"Gals Panic II (English) [B06 BG TEST]",
+"Gals Panic II - Quiz Version [B06 BG TEST]",
+"Gals Panic II - Special Edition [B06 BG TEST]"
+]
+},
+{
+"db": "bazset",
+"channel": "independent database",
+"core": "Arcade-KnuckleJoe",
+"rbf": "Arcade-KnuckleJoe.rbf",
+"status": "source not published",
+"note": "",
+"setnames": [
+"kncljoe"
+],
+"titles": [
+"Knuckle Joe (set 1)"
+]
+},
+{
+"db": "bazset",
+"channel": "independent database",
+"core": "Arcade-KnuckleJoe_20261029.",
+"rbf": "Arcade-KnuckleJoe_20261029..rbf",
+"status": "source not published",
+"note": "",
+"setnames": [],
+"titles": []
+},
+{
+"db": "bazset",
+"channel": "independent database",
+"core": "Arcade-KungFuTaikun",
+"rbf": "Arcade-KungFuTaikun.rbf",
+"status": "source not published",
+"note": "",
+"setnames": [
+"kungfut"
+],
+"titles": [
+"Kung-Fu Taikun"
+]
+},
+{
+"db": "bazset",
+"channel": "independent database",
+"core": "Arcade-LockedNLoadedB01",
+"rbf": "Arcade-LockedNLoadedB01.rbf",
+"status": "source not published",
+"note": "",
+"setnames": [
+"lockloadu"
+],
+"titles": [
+"Locked 'n Loaded (US, B01)"
+]
+},
+{
+"db": "bazset",
+"channel": "independent database",
+"core": "Arcade-MugSmashers",
+"rbf": "Arcade-MugSmashers.rbf",
+"status": "source not published",
+"note": "",
+"setnames": [
+"mugsmash"
+],
+"titles": [
+"Mug Smashers (B205 Test)"
+]
+},
+{
+"db": "bazset",
+"channel": "independent database",
+"core": "Arcade-MustacheBoy",
+"rbf": "Arcade-MustacheBoy.rbf",
+"status": "source not published",
+"note": "",
+"setnames": [
+"mustache"
+],
+"titles": [
+"Mustache Boy (Japan)"
+]
+},
+{
+"db": "bazset",
+"channel": "independent database",
+"core": "Arcade-PackNBangBang",
+"rbf": "Arcade-PackNBangBang.rbf",
+"status": "source not published",
+"note": "",
+"setnames": [
+"packbang"
+],
+"titles": [
+"Pack'n Bang Bang"
+]
+},
+{
+"db": "bazset",
+"channel": "independent database",
+"core": "Arcade-RoundUp5",
+"rbf": "Arcade-RoundUp5.rbf",
+"status": "source not published",
+"note": "",
+"setnames": [
+"roundup5"
+],
+"titles": [
+"Round Up 5 - Super Delta Force (BAZSET B02 TEST)"
+]
+},
+{
+"db": "bazset",
+"channel": "independent database",
+"core": "Arcade-SEGASYS1_B23_FULL",
+"rbf": "Arcade-SEGASYS1_B23_FULL_20261013.rbf",
+"status": "source not published",
+"note": "",
+"setnames": [
+"chopliftu",
+"ufosensi",
+"wbmlvcd",
+"wboy"
+],
+"titles": [
+"Choplifter (unprotected)",
+"UFO Senshi Yohko Chan (MC-8123, 317-0064) - source staged",
+"Wonder Boy (World / English, 315-5177)",
+"Wonder Boy in Monster Land (English - Virtual Console Decrypted)"
+]
+},
+{
+"db": "bazset",
+"channel": "independent database",
+"core": "Arcade-SEGASYS1_B23_FULL",
+"rbf": "Arcade-SEGASYS1_B23_FULL_20261018.rbf",
+"status": "source not published",
+"note": "",
+"setnames": [
+"chopliftu",
+"ufosensi",
+"wbmlvcd",
+"wboy"
+],
+"titles": [
+"Choplifter (unprotected)",
+"UFO Senshi Yohko Chan (MC-8123, 317-0064) - source staged",
+"Wonder Boy (World / English, 315-5177)",
+"Wonder Boy in Monster Land (English - Virtual Console Decrypted)"
+]
+},
+{
+"db": "bazset",
+"channel": "independent database",
+"core": "Arcade-Sauro",
+"rbf": "Arcade-Sauro.rbf",
+"status": "source not published",
+"note": "",
+"setnames": [
+"sauro"
+],
+"titles": [
+"Sauro (Tecfri 1987)"
+]
+},
+{
+"db": "bazset",
+"channel": "independent database",
+"core": "Arcade-Sauro_20261029.",
+"rbf": "Arcade-Sauro_20261029..rbf",
+"status": "source not published",
+"note": "",
+"setnames": [],
+"titles": []
+},
+{
+"db": "bazset",
+"channel": "independent database",
+"core": "Arcade-Scion",
+"rbf": "Arcade-Scion.rbf",
+"status": "source not published",
+"note": "",
+"setnames": [
+"scion"
+],
+"titles": [
+"Scion"
+]
+},
+{
+"db": "bazset",
+"channel": "independent database",
+"core": "Arcade-Stinger",
+"rbf": "Arcade-Stinger.rbf",
+"status": "source not published",
+"note": "",
+"setnames": [
+"stinger"
+],
+"titles": [
+"Stinger"
+]
+},
+{
+"db": "bazset",
+"channel": "independent database",
+"core": "Arcade-TX1",
+"rbf": "Arcade-TX1.rbf",
+"status": "source not published",
+"note": "",
+"setnames": [
+"tx1"
+],
+"titles": [
+"TX-1 World (B01 GEAR OSD FIX TEST)"
+]
+},
+{
+"db": "bazset",
+"channel": "independent database",
+"core": "Arcade-TX1",
+"rbf": "Arcade-TX1_20261114.rbf",
+"status": "source not published",
+"note": "",
+"setnames": [
+"tx1"
+],
+"titles": [
+"TX-1 World (B01 GEAR OSD FIX TEST)"
+]
+},
+{
+"db": "bazset",
+"channel": "independent database",
+"core": "Arcade-TimePilot84CRT",
+"rbf": "Arcade-TimePilot84CRT.rbf",
+"status": "source not published",
+"note": "",
+"setnames": [
+"tp84"
+],
+"titles": [
+"Time Pilot '84 (BAZSET CRT B01)"
+]
+},
+{
+"db": "bazset",
+"channel": "independent database",
+"core": "Arcade-Wiz",
+"rbf": "Arcade-Wiz.rbf",
+"status": "source not published",
+"note": "",
+"setnames": [
+"wiz"
+],
+"titles": [
+"Wiz"
+]
+},
+{
+"db": "bazset",
+"channel": "independent database",
+"core": "Arcade_Enforce",
+"rbf": "Arcade_Enforce.rbf",
+"status": "source not published",
+"note": "",
+"setnames": [
+"enforce"
+],
+"titles": [
+"Enforce (World)"
+]
+},
+{
+"db": "bazset",
+"channel": "independent database",
+"core": "Asuka_bazset",
+"rbf": "Asuka_bazset.rbf",
+"status": "source not published",
+"note": "",
+"setnames": [
+"asuka"
+],
+"titles": [
+"Asuka &amp; Asuka (World, bazset)"
+]
+},
+{
+"db": "bazset",
+"channel": "independent database",
+"core": "BAZDIAMRUN",
+"rbf": "BAZDIAMRUN.rbf",
+"status": "source not published",
+"note": "",
+"setnames": [
+"diamrun"
+],
+"titles": [
+"Diamond Run (KH Video) [Audio Lab B01]"
+]
+},
+{
+"db": "bazset",
+"channel": "independent database",
+"core": "BAZSET_CVS",
+"rbf": "BAZSET_CVS.rbf",
+"status": "source not published",
+"note": "",
+"setnames": [
+"8ball",
+"cosmos",
+"darkwar",
+"dazzler",
+"diggerc",
+"goldbug",
+"heartatk",
+"hero",
+"hunchbak",
+"huncholy",
+"logger",
+"radarzon",
+"raiders",
+"spacefrt",
+"superbik",
+"wallst"
+],
+"titles": [
+"Cosmos (CVS)",
+"Dark Warrior (CVS)",
+"Dazzler (CVS)",
+"Digger (CVS)",
+"Gold Bug (CVS)",
+"Heart Attack (CVS)",
+"Hero (CVS)",
+"Hunchback (CVS)",
+"Hunchback Olympic (CVS)",
+"Logger (CVS)",
+"Radar Zone (CVS)",
+"Raiders (CVS)",
+"Space Fortress (CVS)",
+"Superbike (CVS)",
+"Video Eight Ball (CVS)",
+"Wall Street (CVS)"
+]
+},
+{
+"db": "bazset",
+"channel": "independent database",
+"core": "BRapBoys_bazset",
+"rbf": "BRapBoys_bazset.rbf",
+"status": "source not published",
+"note": "",
+"setnames": [
+"brapboys"
+],
+"titles": [
+"B.Rap Boys (World) - Sound Test 1006-1008"
+]
+},
+{
+"db": "bazset",
+"channel": "independent database",
+"core": "BonksAdventure",
+"rbf": "BonksAdventure.rbf",
+"status": "source not published",
+"note": "",
+"setnames": [],
+"titles": []
+},
+{
+"db": "bazset",
+"channel": "independent database",
+"core": "BonzeAdventure_bazset",
+"rbf": "BonzeAdventure_bazset.rbf",
+"status": "source not published",
+"note": "",
+"setnames": [
+"bonzeadv"
+],
+"titles": [
+"Bonze Adventure (World)"
+]
+},
+{
+"db": "bazset",
+"channel": "independent database",
+"core": "Cadash_bazset",
+"rbf": "Cadash_bazset.rbf",
+"status": "source not published",
+"note": "",
+"setnames": [
+"cadash"
+],
+"titles": [
+"Cadash (World, bazset)"
+]
+},
+{
+"db": "bazset",
+"channel": "independent database",
+"core": "Chase_HQ_bazset",
+"rbf": "Chase_HQ_bazset.rbf",
+"status": "source not published",
+"note": "",
+"setnames": [
+"chasehq"
+],
+"titles": [
+"Chase H.Q. (World)"
+]
+},
+{
+"db": "bazset",
+"channel": "independent database",
+"core": "Chase_HQ_bazset",
+"rbf": "Chase_HQ_bazset_20261006.rbf",
+"status": "source not published",
+"note": "",
+"setnames": [
+"chasehq"
+],
+"titles": [
+"Chase H.Q. (World)"
+]
+},
+{
+"db": "bazset",
+"channel": "independent database",
+"core": "Continental_Circus",
+"rbf": "Continental_Circus.rbf",
+"status": "source not published",
+"note": "",
+"setnames": [
+"contcirc"
+],
+"titles": [
+"Continental Circus (World)"
+]
+},
+{
+"db": "bazset",
+"channel": "independent database",
+"core": "Double_Axle",
+"rbf": "Double_Axle.rbf",
+"status": "source not published",
+"note": "",
+"setnames": [
+"dblaxle",
+"pwheelsj"
+],
+"titles": [
+"Double Axle (US)",
+"Power Wheels (Japan)"
+]
+},
+{
+"db": "bazset",
+"channel": "independent database",
+"core": "EXPRO02_bazset",
+"rbf": "EXPRO02_bazset.rbf",
+"status": "source not published",
+"note": "",
+"setnames": [
+"fantasia",
+"missmw96",
+"newfant",
+"pgalvip",
+"smissw",
+"supmodel",
+"supmodl2",
+"wownfant",
+"zipzap"
+],
+"titles": [
+"Fantasia (940429 PCB, set 1)",
+"Miss Mister World '96 (Nude)",
+"New Fantasia (1995 copyright)",
+"Pocket Gals V.I.P (set 1)",
+"Super Miss World",
+"Super Model",
+"Super Model II",
+"WOW New Fantasia (Explicit)",
+"Zip &amp; Zap (Explicit)"
+]
+},
+{
+"db": "bazset",
+"channel": "independent database",
+"core": "EarthJoker_bazset",
+"rbf": "EarthJoker_bazset.rbf",
+"status": "source not published",
+"note": "",
+"setnames": [
+"earthjkr"
+],
+"titles": [
+"U.N. Defense Force: Earth Joker (US / Japan, set 1, bazset)"
+]
+},
+{
+"db": "bazset",
+"channel": "independent database",
+"core": "Galmedes_bazset",
+"rbf": "Galmedes_bazset.rbf",
+"status": "source not published",
+"note": "",
+"setnames": [
+"galmedes"
+],
+"titles": [
+"Galmedes (Japan)"
+]
+},
+{
+"db": "bazset",
+"channel": "independent database",
+"core": "Gigandes_bazset",
+"rbf": "Gigandes_bazset.rbf",
+"status": "source not published",
+"note": "",
+"setnames": [
+"gigandes"
+],
+"titles": [
+"Gigandes"
+]
+},
+{
+"db": "bazset",
+"channel": "independent database",
+"core": "Juezhan_Tianhuang_.20261019",
+"rbf": "Juezhan_Tianhuang_.20261019.rbf",
+"status": "source not published",
+"note": "",
+"setnames": [],
+"titles": []
+},
+{
+"db": "bazset",
+"channel": "independent database",
+"core": "Juezhan_Tianhuang_b03",
+"rbf": "Juezhan_Tianhuang_b03.rbf",
+"status": "source not published",
+"note": "",
+"setnames": [],
+"titles": []
+},
+{
+"db": "bazset",
+"channel": "independent database",
+"core": "KanekoFamily",
+"rbf": "KanekoFamily.rbf",
+"status": "source not published",
+"note": "",
+"setnames": [
+"bloodwar",
+"bonkadv",
+"gtmr"
+],
+"titles": [
+"1000 Miglia - Great 1000 Miles Rally (BAZSET b01)",
+"Blood Warrior [Kaneko Family V3 BETA b01 - MAME ROMs]",
+"Bonk's Adventure: Arcade Version [Kaneko Family V3 BETA b01 - MAME ROMs]"
+]
+},
+{
+"db": "bazset",
+"channel": "independent database",
+"core": "KanekoFamily",
+"rbf": "KanekoFamily_20261021.rbf",
+"status": "source not published",
+"note": "",
+"setnames": [
+"bloodwar",
+"bonkadv",
+"gtmr"
+],
+"titles": [
+"1000 Miglia - Great 1000 Miles Rally (BAZSET b01)",
+"Blood Warrior [Kaneko Family V3 BETA b01 - MAME ROMs]",
+"Bonk's Adventure: Arcade Version [Kaneko Family V3 BETA b01 - MAME ROMs]"
+]
+},
+{
+"db": "bazset",
+"channel": "independent database",
+"core": "Krull_bazset",
+"rbf": "Krull_bazset.rbf",
+"status": "source not published",
+"note": "",
+"setnames": [
+"krull"
+],
+"titles": [
+"Krull"
+]
+},
+{
+"db": "bazset",
+"channel": "independent database",
+"core": "MazeOfFlott_bazset",
+"rbf": "MazeOfFlott_bazset.rbf",
+"status": "source not published",
+"note": "",
+"setnames": [
+"mofflott"
+],
+"titles": [
+"Maze of Flott (Japan)"
+]
+},
+{
+"db": "bazset",
+"channel": "independent database",
+"core": "MilleMiglia2_bazset",
+"rbf": "MilleMiglia2_bazset.rbf",
+"status": "source not published",
+"note": "",
+"setnames": [
+"gtmr2a"
+],
+"titles": [
+"Mille Miglia 2 (bazset, experimental)"
+]
+},
+{
+"db": "bazset",
+"channel": "independent database",
+"core": "Night_Striker_bazset",
+"rbf": "Night_Striker_bazset.rbf",
+"status": "source not published",
+"note": "",
+"setnames": [
+"nightstr"
+],
+"titles": [
+"Night Striker (World)"
+]
+},
+{
+"db": "bazset",
+"channel": "independent database",
+"core": "Operation_Thunderbolt_b01",
+"rbf": "Operation_Thunderbolt_b01.rbf",
+"status": "source not published",
+"note": "",
+"setnames": [
+"othunder"
+],
+"titles": [
+"Operation Thunderbolt (World) RC40 | PATREON TEST"
+]
+},
+{
+"db": "bazset",
+"channel": "independent database",
+"core": "Ordyne_bazset",
+"rbf": "Ordyne_bazset.rbf",
+"status": "source not published",
+"note": "",
+"setnames": [
+"ordyneje"
+],
+"titles": [
+"Ordyne (Japan, English Version)"
+]
+},
+{
+"db": "bazset",
+"channel": "independent database",
+"core": "PlumpPop_BAZSET_B01",
+"rbf": "PlumpPop_BAZSET_B01.rbf",
+"status": "source not published",
+"note": "",
+"setnames": [
+"plumppop"
+],
+"titles": [
+"Plump Pop (Japan)"
+]
+},
+{
+"db": "bazset",
+"channel": "independent database",
+"core": "PlumpPop_BAZSET_B01",
+"rbf": "PlumpPop_BAZSET_B01_20261026.rbf",
+"status": "source not published",
+"note": "",
+"setnames": [
+"plumppop"
+],
+"titles": [
+"Plump Pop (Japan)"
+]
+},
+{
+"db": "bazset",
+"channel": "independent database",
+"core": "Rainbow_Islands_B02",
+"rbf": "Rainbow_Islands_B02.rbf",
+"status": "source not published",
+"note": "",
+"setnames": [
+"rbisland",
+"rbislande"
+],
+"titles": [
+"Rainbow Islands (World, rev 2, set 1)",
+"Rainbow Islands Extra"
+]
+},
+{
+"db": "bazset",
+"channel": "independent database",
+"core": "Reaktor_bazset",
+"rbf": "Reaktor_bazset.rbf",
+"status": "source not published",
+"note": "",
+"setnames": [
+"reaktor"
+],
+"titles": [
+"Reaktor (bazset)"
+]
+},
+{
+"db": "bazset",
+"channel": "independent database",
+"core": "SCI_bazset",
+"rbf": "SCI_bazset.rbf",
+"status": "source not published",
+"note": "",
+"setnames": [
+"sci"
+],
+"titles": [
+"S.C.I. (World)"
+]
+},
+{
+"db": "bazset",
+"channel": "independent database",
+"core": "ShogunWarriors_bazset",
+"rbf": "ShogunWarriors_bazset.rbf",
+"status": "source not published",
+"note": "",
+"setnames": [
+"shogwarr"
+],
+"titles": [
+"Shogun Warriors (World, bazset b01 Mode6Fix)"
+]
+},
+{
+"db": "bazset",
+"channel": "independent database",
+"core": "Space_Gun",
+"rbf": "Space_Gun.rbf",
+"status": "source not published",
+"note": "",
+"setnames": [
+"spacegun"
+],
+"titles": [
+"Space Gun (World)"
+]
+},
+{
+"db": "bazset",
+"channel": "independent database",
+"core": "Superman_bazset",
+"rbf": "Superman_bazset.rbf",
+"status": "source not published",
+"note": "",
+"setnames": [
+"superman"
+],
+"titles": [
+"Superman (World)"
+]
+},
+{
+"db": "bazset",
+"channel": "independent database",
+"core": "Tee_d_Off_bazset",
+"rbf": "Tee_d_Off_bazset.rbf",
+"status": "source not published",
+"note": "",
+"setnames": [
+"teedoff"
+],
+"titles": [
+"Tee'd Off (World, BAZSET V8 video-safe calibration test)"
+]
+},
+{
+"db": "bazset",
+"channel": "independent database",
+"core": "TwinHawk_bazset",
+"rbf": "TwinHawk_bazset.rbf",
+"status": "source not published",
+"note": "",
+"setnames": [
+"twinhawk"
+],
+"titles": [
+"Twin Hawk (World)"
+]
+},
+{
+"db": "bazset",
+"channel": "independent database",
+"core": "Volfied_bazset",
+"rbf": "Volfied_bazset.rbf",
+"status": "source not published",
+"note": "",
+"setnames": [],
+"titles": []
+},
+{
+"db": "bazset",
+"channel": "independent database",
+"core": "bazbirdtry",
+"rbf": "bazbirdtry.rbf",
+"status": "source not published",
+"note": "",
+"setnames": [
+"birdtry"
+],
+"titles": [
+"Birdie Try (Japan, revision 2, revision 1 MCU)"
+]
+},
+{
+"db": "bazset",
+"channel": "independent database",
+"core": "bazsetpushman",
+"rbf": "bazsetpushman.rbf",
+"status": "source not published",
+"note": "",
+"setnames": [
+"pushmans"
+],
+"titles": [
+"Pushman (American Sammy license) [b01]"
+]
+},
+{
+"db": "bazset",
+"channel": "independent database",
+"core": "bazturtship",
+"rbf": "bazturtship.rbf",
+"status": "source not published",
+"note": "",
+"setnames": [
+"turtship"
+],
+"titles": [
+"BAZSET Turtle Ship b01r3 (North America)"
+]
+},
+{
+"db": "bazset",
+"channel": "independent database",
+"core": "kickle",
+"rbf": "kickle.rbf",
+"status": "source not published",
+"note": "",
+"setnames": [
+"kikcubic"
+],
+"titles": [
+"Kickle Cubicle (English B03 Repair Test)",
+"Meikyu Jima (Japan)"
+]
+},
+{
+"db": "bazset",
+"channel": "independent database",
+"core": "mastkin",
+"rbf": "mastkin.rbf",
+"status": "source not published",
+"note": "",
+"setnames": [
+"mastkin"
+],
+"titles": [
+"The Masters of Kin"
+]
+},
+{
+"db": "bazset",
+"channel": "independent database",
+"core": "suck_my_bouncing_balls",
+"rbf": "suck_my_bouncing_balls.rbf",
+"status": "source not published",
+"note": "",
+"setnames": [
+"bballs"
+],
+"titles": [
+"Bouncing Balls (Comad, 1991, bazset experimental)"
+]
+},
+{
 "db": "repo",
 "channel": "repository only",
 "core": "Rayforce (DanimanX)",
@@ -213177,15 +214281,16 @@ null
 "reading": "mostly MAME",
 "score": {
 "core": "Arcade-Atari-G42 (Gm0rk)",
-"score": 37,
+"score": 35,
 "confidence": "high",
 "coverage": 63,
-"evidence_points": 64.7,
+"evidence_points": 61.7,
 "rule_counts": {
 "mame_cited": 152,
 "hw_specific": 2,
 "hw_ref_in_mame": 1,
-"mame_diverge": 3,
+"diverge_unsourced": 1,
+"mame_diverge": 2,
 "mame_verified": 3,
 "copied_text": 6,
 "mame_transcribed": 3
@@ -213250,9 +214355,9 @@ null
 {
 "module": "rtl/board/g42_top.sv",
 "lines": 848,
-"hw": 3.0,
+"hw": 0,
 "mame": 1.850219859070546,
-"fidelity": 0.5839228641258135
+"fidelity": 0.2597254277945059
 },
 {
 "module": "rtl/board/g42_watchdog.sv",
@@ -213917,8 +215022,8 @@ null
 {
 "module": "rtl/board/g42_top.sv",
 "at": "rtl/board/g42_top.sv:792",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "diverge_unsourced",
+"points": 0,
 "text": "synthesis translate_off Unmapped accesses are legal (MAME ignores them) but worth seeing in a simulation log."
 },
 {
@@ -214884,15 +215989,15 @@ null
 "reading": "mostly MAME",
 "score": {
 "core": "Arcade-Midway-T-Unit (Gm0rk)",
-"score": 29,
+"score": 26,
 "confidence": "medium",
 "coverage": 53,
-"evidence_points": 31.7,
+"evidence_points": 28.7,
 "rule_counts": {
 "mame_cited": 98,
 "mame_transcribed": 2,
 "mame_verified": 2,
-"mame_diverge": 1,
+"diverge_unsourced": 1,
 "mame_surrogate": 1,
 "copied_text": 3
 },
@@ -214935,9 +216040,9 @@ null
 {
 "module": "rtl/midway_tunit.sv",
 "lines": 1463,
-"hw": 3.0,
+"hw": 0,
 "mame": 1.9534452978042594,
-"fidelity": 0.5752543996086529
+"fidelity": 0.25294393236081936
 },
 {
 "module": "rtl/sdram.sv",
@@ -215252,8 +216357,8 @@ null
 {
 "module": "rtl/midway_tunit.sv",
 "at": "rtl/midway_tunit.sv:4",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "diverge_unsourced",
+"points": 0,
 "text": "TMS34010 plus everything on its local bus (MAME midtunit.cpp main_map; 34010 bit addresses, unmapped reads return 0xFFFF as in MAME): 0x00000000-0x003FFFFF  frame store (VRAM, in DDR3), entries 0-0x7FFFF 0x01000000-0x013FFFFF  main RAM, 512"
 },
 {
@@ -242616,14 +243721,14 @@ null
 "score": 42,
 "confidence": "high",
 "coverage": 88,
-"evidence_points": 88.3,
+"evidence_points": 85.3,
 "rule_counts": {
 "mame_transcribed": 21,
 "hw_specific": 13,
 "hw_ref_in_mame": 2,
 "mame_cited": 64,
 "mame_verified": 1,
-"mame_diverge": 1,
+"diverge_unsourced": 1,
 "hw_files": 1
 },
 "modules": [
@@ -242868,9 +243973,9 @@ null
 {
 "module": "rtl/rodimus/msm5232/msm5232.sv",
 "lines": 742,
-"hw": 3.0,
+"hw": 0,
 "mame": 7.0437314206251695,
-"fidelity": 0.3321229825127043
+"fidelity": 0.1105738277144538
 },
 {
 "module": "rtl/rodimus/msm5232/msm5232_fleet.sv",
@@ -243362,8 +244467,8 @@ null
 {
 "module": "rtl/rodimus/msm5232/msm5232.sv",
 "at": "rtl/rodimus/msm5232/msm5232.sv:504",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "diverge_unsourced",
+"points": 0,
 "text": "0x0E / 0x0F: MAME ignores them"
 },
 {
@@ -248180,6 +249285,895 @@ null
 {
 "db": "repo",
 "channel": "repository only",
+"core": "Arcade-CineColor (Videodr0me)",
+"rbf": "Arcade-CineColor_20261214.rbf",
+"repo": "Videodr0me/Arcade-CinematronicsColor_MiSTer",
+"ref": "main",
+"subdir": "",
+"build_commit": "bf1a8bdb8f1c3d8bf8383fcfc0ce827902809b6c",
+"build_commit_date": "2026-12-15",
+"found_via": "search",
+"match": "exact file: the newest build committed to the repository",
+"setnames": [
+"boxingb",
+"wotwc"
+],
+"titles": [
+"Boxing Bugs",
+"War of the Worlds (color)"
+],
+"status": "analyzed",
+"file_scope": "Quartus project",
+"mame_drivers": [
+"cinematronics/cinemat.cpp"
+],
+"mame_files": [
+"cinematronics/cinemat.cpp",
+"cinematronics/cinemat.h",
+"cinematronics/cinemat_a.cpp",
+"cinematronics/cinemat_a.h",
+"cinematronics/cinemat_v.cpp",
+"cinematronics/nl_armora.cpp",
+"cinematronics/nl_armora.h",
+"cinematronics/nl_barrier.cpp",
+"cinematronics/nl_barrier.h",
+"cinematronics/nl_boxingb.cpp",
+"cinematronics/nl_boxingb.h",
+"cinematronics/nl_cinemat_common.h",
+"cinematronics/nl_ripoff.cpp",
+"cinematronics/nl_ripoff.h",
+"cinematronics/nl_solarq.cpp",
+"cinematronics/nl_solarq.h",
+"cinematronics/nl_spacewar.cpp",
+"cinematronics/nl_spacewar.h",
+"cinematronics/nl_speedfrk.cpp",
+"cinematronics/nl_speedfrk.h",
+"cinematronics/nl_starcas.cpp",
+"cinematronics/nl_starcas.h",
+"cinematronics/nl_starhawk.cpp",
+"cinematronics/nl_starhawk.h",
+"cinematronics/nl_sundance.cpp",
+"cinematronics/nl_sundance.h",
+"cinematronics/nl_tailg.cpp",
+"cinematronics/nl_tailg.h",
+"cinematronics/nl_warrior.cpp",
+"cinematronics/nl_warrior.h"
+],
+"own_hdl_files": 41,
+"own_hdl_lines": 16011,
+"excluded_libraries": {},
+"reading": "mostly hardware",
+"score": {
+"core": "Arcade-CineColor (Videodr0me)",
+"score": 87,
+"confidence": "medium",
+"coverage": 30,
+"evidence_points": 47.4,
+"rule_counts": {
+"hw_specific": 24,
+"mame_diverge": 7,
+"hw_measured": 4,
+"hw_verified": 4,
+"diverge_unsourced": 9,
+"hw_ref_in_mame": 8,
+"mame_cited": 2,
+"hw_files": 4
+},
+"modules": [
+{
+"module": "CineColor.sv",
+"lines": 509,
+"hw": 0,
+"mame": 0,
+"fidelity": 0.5
+},
+{
+"module": "rtl/audio/audio_boxingb.sv",
+"lines": 469,
+"hw": 8.792481250360577,
+"mame": 0,
+"fidelity": 0.9073429013400797
+},
+{
+"module": "rtl/audio/audio_starcastle_v2.sv",
+"lines": 556,
+"hw": 6.0,
+"mame": 0.0,
+"fidelity": 0.875
+},
+{
+"module": "rtl/cchasm_beam_energy.sv",
+"lines": 145,
+"hw": 0,
+"mame": 0,
+"fidelity": 0.5
+},
+{
+"module": "rtl/cchasm_profile_control.sv",
+"lines": 240,
+"hw": 0,
+"mame": 0,
+"fidelity": 0.5
+},
+{
+"module": "rtl/cchasm_status_guard.sv",
+"lines": 67,
+"hw": 0,
+"mame": 0,
+"fidelity": 0.5
+},
+{
+"module": "rtl/ccpu.sv",
+"lines": 460,
+"hw": 6.15856496319227,
+"mame": 0.5,
+"fidelity": 0.8267611311601254
+},
+{
+"module": "rtl/ccpu_vector_pkg.sv",
+"lines": 28,
+"hw": 0.792481250360578,
+"mame": 0.0,
+"fidelity": 0.6418955364979173
+},
+{
+"module": "rtl/cinecolor_dial.sv",
+"lines": 525,
+"hw": 0,
+"mame": 0.0,
+"fidelity": 0.5
+},
+{
+"module": "rtl/cinecolor_io.sv",
+"lines": 119,
+"hw": 0.5,
+"mame": 0.0,
+"fidelity": 0.6
+},
+{
+"module": "rtl/cinecolor_machine.sv",
+"lines": 79,
+"hw": 0.5,
+"mame": 0.0,
+"fidelity": 0.6
+},
+{
+"module": "rtl/cinecolor_vector.sv",
+"lines": 221,
+"hw": 3.5,
+"mame": 0,
+"fidelity": 0.8181818181818182
+},
+{
+"module": "rtl/cinecolor_video.sv",
+"lines": 994,
+"hw": 0,
+"mame": 0,
+"fidelity": 0.5
+},
+{
+"module": "rtl/pause.v",
+"lines": 95,
+"hw": 0,
+"mame": 0,
+"fidelity": 0.5
+},
+{
+"module": "rtl/videodr0me_fb/cchasm_rgb_pkg.sv",
+"lines": 24,
+"hw": 0,
+"mame": 0,
+"fidelity": 0.5
+},
+{
+"module": "rtl/videodr0me_fb/vfb_blur.sv",
+"lines": 188,
+"hw": 0,
+"mame": 0,
+"fidelity": 0.5
+},
+{
+"module": "rtl/videodr0me_fb/vfb_buffer_controller.sv",
+"lines": 463,
+"hw": 0,
+"mame": 0,
+"fidelity": 0.5
+},
+{
+"module": "rtl/videodr0me_fb/vfb_control_pkg.sv",
+"lines": 479,
+"hw": 0,
+"mame": 0,
+"fidelity": 0.5
+},
+{
+"module": "rtl/videodr0me_fb/vfb_ddr_arbiter.sv",
+"lines": 259,
+"hw": 0,
+"mame": 0,
+"fidelity": 0.5
+},
+{
+"module": "rtl/videodr0me_fb/vfb_filter.sv",
+"lines": 449,
+"hw": 0,
+"mame": 0,
+"fidelity": 0.5
+},
+{
+"module": "rtl/videodr0me_fb/vfb_final_present.sv",
+"lines": 749,
+"hw": 0,
+"mame": 0,
+"fidelity": 0.5
+},
+{
+"module": "rtl/videodr0me_fb/vfb_halo_bspline.sv",
+"lines": 416,
+"hw": 0,
+"mame": 0,
+"fidelity": 0.5
+},
+{
+"module": "rtl/videodr0me_fb/vfb_halo_pipeline.sv",
+"lines": 387,
+"hw": 0,
+"mame": 0,
+"fidelity": 0.5
+},
+{
+"module": "rtl/videodr0me_fb/vfb_halo_wide.sv",
+"lines": 1423,
+"hw": 0,
+"mame": 0,
+"fidelity": 0.5
+},
+{
+"module": "rtl/videodr0me_fb/vfb_interlacer.sv",
+"lines": 345,
+"hw": 0,
+"mame": 0,
+"fidelity": 0.5
+},
+{
+"module": "rtl/videodr0me_fb/vfb_layout_pkg.sv",
+"lines": 128,
+"hw": 0,
+"mame": 0,
+"fidelity": 0.5
+},
+{
+"module": "rtl/videodr0me_fb/vfb_phosphor_compositor.sv",
+"lines": 456,
+"hw": 0,
+"mame": 0,
+"fidelity": 0.5
+},
+{
+"module": "rtl/videodr0me_fb/vfb_phosphor_timing.sv",
+"lines": 168,
+"hw": 0,
+"mame": 0,
+"fidelity": 0.5
+},
+{
+"module": "rtl/videodr0me_fb/vfb_rasterizer.sv",
+"lines": 533,
+"hw": 0,
+"mame": 0,
+"fidelity": 0.5
+},
+{
+"module": "rtl/videodr0me_fb/vfb_readout.sv",
+"lines": 474,
+"hw": 0,
+"mame": 0,
+"fidelity": 0.5
+},
+{
+"module": "rtl/videodr0me_fb/vfb_rle_decoder.sv",
+"lines": 144,
+"hw": 0,
+"mame": 0,
+"fidelity": 0.5
+},
+{
+"module": "rtl/videodr0me_fb/vfb_rle_encoder.sv",
+"lines": 232,
+"hw": 0,
+"mame": 0,
+"fidelity": 0.5
+},
+{
+"module": "rtl/videodr0me_fb/vfb_sdram_core.sv",
+"lines": 372,
+"hw": 0,
+"mame": 0,
+"fidelity": 0.5
+},
+{
+"module": "rtl/videodr0me_fb/vfb_sdram_delay.sv",
+"lines": 927,
+"hw": 0,
+"mame": 0,
+"fidelity": 0.5
+},
+{
+"module": "rtl/videodr0me_fb/vfb_spill_bloom_pkg.sv",
+"lines": 175,
+"hw": 0,
+"mame": 0,
+"fidelity": 0.5
+},
+{
+"module": "rtl/videodr0me_fb/vfb_spill_source.sv",
+"lines": 51,
+"hw": 0,
+"mame": 0,
+"fidelity": 0.5
+},
+{
+"module": "rtl/videodr0me_fb/vfb_sync_fifo.sv",
+"lines": 158,
+"hw": 0,
+"mame": 0,
+"fidelity": 0.5
+},
+{
+"module": "rtl/videodr0me_fb/vfb_tile_cache_manager.sv",
+"lines": 996,
+"hw": 0,
+"mame": 0,
+"fidelity": 0.5
+},
+{
+"module": "rtl/videodr0me_fb/vfb_top.sv",
+"lines": 750,
+"hw": 0,
+"mame": 0,
+"fidelity": 0.5
+},
+{
+"module": "rtl/videodr0me_fb/vfb_wg6100_rom.sv",
+"lines": 185,
+"hw": 0,
+"mame": 0,
+"fidelity": 0.5
+},
+{
+"module": "rtl/videodr0me_fb/vfb_white_spill.sv",
+"lines": 573,
+"hw": 0,
+"mame": 0,
+"fidelity": 0.5
+},
+{
+"module": "repository files",
+"lines": 4002.75,
+"hw": 4.643856189774724,
+"mame": 0,
+"fidelity": 0.8494850021680094
+},
+{
+"module": "README",
+"lines": 4002.75,
+"hw": 15.509775004326936,
+"mame": 0.5,
+"fidelity": 0.9167118967538674
+}
+],
+"items": [
+{
+"module": "rtl/audio/audio_boxingb.sv",
+"at": "rtl/audio/audio_boxingb.sv:1",
+"rule": "hw_specific",
+"points": 0.5,
+"text": "Boxing Bugs discrete sound board 81-11516-01, based on schematic 72-11516-001 (A-21 to A-26)."
+},
+{
+"module": "rtl/audio/audio_boxingb.sv",
+"at": "rtl/audio/audio_boxingb.sv:2",
+"rule": "hw_specific",
+"points": 0.5,
+"text": "Copyright (C) 2026 Videodr0me SPDX-License-Identifier: GPL-3.0-or-later All six LM566 oscillators follow the schematic RC networks rather than MAME's WIP HLE surrogates, U43 (/11) and U33/U44 (/4) yield the 113,636.36 Hz music counter clock"
+},
+{
+"module": "rtl/audio/audio_boxingb.sv",
+"at": "rtl/audio/audio_boxingb.sv:2",
+"rule": "mame_diverge",
+"points": 3,
+"text": "Copyright (C) 2026 Videodr0me SPDX-License-Identifier: GPL-3.0-or-later All six LM566 oscillators follow the schematic RC networks rather than MAME's WIP HLE surrogates, U43 (/11) and U33/U44 (/4) yield the 113,636.36 Hz music counter clock"
+},
+{
+"module": "rtl/audio/audio_boxingb.sv",
+"at": "rtl/audio/audio_boxingb.sv:7",
+"rule": "hw_measured",
+"points": 3,
+"text": "Verified and measured against original dedicated cabinet and 1981 PCB recordings (113,606 Hz music clock, 1697.8/2440.7 Hz bells)."
+},
+{
+"module": "rtl/audio/audio_boxingb.sv",
+"at": "rtl/audio/audio_boxingb.sv:7",
+"rule": "hw_verified",
+"points": 2,
+"text": "Verified and measured against original dedicated cabinet and 1981 PCB recordings (113,606 Hz music clock, 1697.8/2440.7 Hz bells)."
+},
+{
+"module": "rtl/audio/audio_starcastle_v2.sv",
+"at": "rtl/audio/audio_starcastle_v2.sv:4",
+"rule": "hw_specific",
+"points": 0.5,
+"text": "Copyright (C) 2026 Videodr0me SPDX-License-Identifier: GPL-3.0-or-later Circuit topology follows schematic 72-10861-02, sheets 1 and 2 (bare PCB 80-10875-01 Rev B)."
+},
+{
+"module": "rtl/audio/audio_starcastle_v2.sv",
+"at": "rtl/audio/audio_starcastle_v2.sv:7",
+"rule": "hw_measured",
+"points": 3,
+"text": "Verified against original dedicated cabinet recordings for the two background tones and ~3.4 Hz beat (modeled 3.393 Hz at max pitch; two original dedicated cabinets measured 214.3/217.7 Hz and 213.2/216.6 Hz), though harmonic balance and be"
+},
+{
+"module": "rtl/audio/audio_starcastle_v2.sv",
+"at": "rtl/audio/audio_starcastle_v2.sv:7",
+"rule": "hw_verified",
+"points": 2,
+"text": "Verified against original dedicated cabinet recordings for the two background tones and ~3.4 Hz beat (modeled 3.393 Hz at max pitch; two original dedicated cabinets measured 214.3/217.7 Hz and 213.2/216.6 Hz), though harmonic balance and be"
+},
+{
+"module": "rtl/audio/audio_starcastle_v2.sv",
+"at": "rtl/audio/audio_starcastle_v2.sv:10",
+"rule": "diverge_unsourced",
+"points": 0,
+"text": "This module models the analytical IC9/IC17 LM566 circuits, selectable IC25 868.3 Hz final amplifier filter and unbiased Q17/Q18 Class-B crossover stage (4096 counts/volt); MAME does not model the IC25 power stage and uses polynomial VCO cur"
+},
+{
+"module": "rtl/audio/audio_starcastle_v2.sv",
+"at": "rtl/audio/audio_starcastle_v2.sv:32",
+"rule": "hw_ref_in_mame",
+"points": 0,
+"text": "Schematic 72-10861-02 sheet 1: IC9 LM566 background VCO control voltage V_CC - V_5 = -V(IC9.5) in Q28 volts (1 V = 2^28 = 268,435,456).",
+"mame_refs": [
+[
+"sheet 1",
+"cinematronics/nl_starcas.cpp",
+409
+]
+]
+},
+{
+"module": "rtl/audio/audio_starcastle_v2.sv",
+"at": "rtl/audio/audio_starcastle_v2.sv:42",
+"rule": "hw_specific",
+"points": 0.5,
+"text": "Schematic 72-10861-02 sheet 2: IC17 LM566 laser VCO control voltage V_CC - V_5 = 15V - V(C22) in Q28 volts (R39=51k/+15V, R41=270k via Q4, R42=1M/GND, C22=0.68uF): 2.90214 V idle (tau=27.97 ms) to 0.72788 V active (tau=33.00 ms)."
+},
+{
+"module": "rtl/audio/audio_starcastle_v2.sv",
+"at": "rtl/audio/audio_starcastle_v2.sv:50",
+"rule": "hw_specific",
+"points": 0.5,
+"text": "IC9  background (sheet 1, R16=10k,  C13=2.2nF, Vs=15V): 8422 Hz/V ->  8,594..27,362 Hz."
+},
+{
+"module": "rtl/audio/audio_starcastle_v2.sv",
+"at": "rtl/audio/audio_starcastle_v2.sv:51",
+"rule": "hw_ref_in_mame",
+"points": 0,
+"text": "IC17 laser      (sheet 2, R43=4.3k, C24=4.7nF, Vs=15V): 9167 Hz/V -> 26,603..",
+"mame_refs": [
+[
+"sheet 2",
+"cinematronics/nl_starcas.cpp",
+542
+],
+[
+"15V",
+"cinematronics/nl_armora.cpp",
+260
+]
+]
+},
+{
+"module": "rtl/audio/audio_starcastle_v2.sv",
+"at": "rtl/audio/audio_starcastle_v2.sv:59",
+"rule": "hw_ref_in_mame",
+"points": 0,
+"text": "IC2 (74LS164) serial shift register and IC3 (74LS377) control latch, schematic 72-10861-02 sheet 1.",
+"mame_refs": [
+[
+"74LS164",
+"cinematronics/nl_armora.cpp",
+252
+],
+[
+"74LS377",
+"cinematronics/nl_armora.cpp",
+256
+],
+[
+"sheet 1",
+"cinematronics/nl_starcas.cpp",
+409
+]
+]
+},
+{
+"module": "rtl/audio/audio_starcastle_v2.sv",
+"at": "rtl/audio/audio_starcastle_v2.sv:96",
+"rule": "hw_ref_in_mame",
+"points": 0,
+"text": "IC23 555 star modulator (sheet 2): cabinet-calibrated 9.65 Hz astable.",
+"mame_refs": [
+[
+"sheet 2",
+"cinematronics/nl_starcas.cpp",
+542
+]
+]
+},
+{
+"module": "rtl/audio/audio_starcastle_v2.sv",
+"at": "rtl/audio/audio_starcastle_v2.sv:209",
+"rule": "hw_ref_in_mame",
+"points": 0,
+"text": "IC9 Background LM566 (sheet 1): C11*R11 (2.244 s) Q28-volt RC, then f = dV * BG_VCO_SLOPE.",
+"mame_refs": [
+[
+"sheet 1",
+"cinematronics/nl_starcas.cpp",
+409
+]
+]
+},
+{
+"module": "rtl/audio/audio_starcastle_v2.sv",
+"at": "rtl/audio/audio_starcastle_v2.sv:212",
+"rule": "hw_ref_in_mame",
+"points": 0,
+"text": "IC17 Laser LM566 (sheet 2): C22 (33.0/28.0 ms) Q28-volt RC, then f = dV * LASER_VCO_SLOPE.",
+"mame_refs": [
+[
+"sheet 2",
+"cinematronics/nl_starcas.cpp",
+542
+]
+]
+},
+{
+"module": "rtl/audio/audio_starcastle_v2.sv",
+"at": "rtl/audio/audio_starcastle_v2.sv:252",
+"rule": "hw_ref_in_mame",
+"points": 0,
+"text": "IC25/Q17/Q18 (sheet 2) uses a nominal midband gain of 27; direct shelf is 1/27.",
+"mame_refs": [
+[
+"sheet 2",
+"cinematronics/nl_starcas.cpp",
+542
+]
+]
+},
+{
+"module": "rtl/ccpu.sv",
+"at": "rtl/ccpu.sv:7",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "SystemVerilog implementation by Videodr0me, based on Zonn Moore's Reference Guide and Aaron Giles' MAME CCPU."
+},
+{
+"module": "rtl/ccpu.sv",
+"at": "rtl/ccpu.sv:10",
+"rule": "hw_specific",
+"points": 0.5,
+"text": "Details from CPU schematics 72-10626-02 and 72-11142-02 that MAME does not emulate: - E8 PROM draw timing, 11-clock DV onset and live drawing status for JDR."
+},
+{
+"module": "rtl/ccpu.sv",
+"at": "rtl/ccpu.sv:10",
+"rule": "mame_diverge",
+"points": 3,
+"text": "Details from CPU schematics 72-10626-02 and 72-11142-02 that MAME does not emulate: - E8 PROM draw timing, 11-clock DV onset and live drawing status for JDR."
+},
+{
+"module": "rtl/ccpu.sv",
+"at": "rtl/ccpu.sv:17",
+"rule": "hw_specific",
+"points": 0.5,
+"text": "References: - CPU schematic 72-10626-02, sheets 1, 5 and 6; E8 PROM CRC32 791ec9e1."
+},
+{
+"module": "rtl/ccpu.sv",
+"at": "rtl/ccpu.sv:19",
+"rule": "hw_specific",
+"points": 0.5,
+"text": "- CPU schematic 72-11142-02, sheets 4 and 5 (J14/F14 program fetch and sequencer PROMs)."
+},
+{
+"module": "rtl/ccpu.sv",
+"at": "rtl/ccpu.sv:351",
+"rule": "hw_specific",
+"points": 0.5,
+"text": "Schematic 72-11142-02 sheets 4-5 (J14/F14 PROMs): direct STA takes two cycles, adding a third only after a taken jump or LKP when the STA opcode sits at an odd ROM address; this differs from MAME, which always takes three."
+},
+{
+"module": "rtl/ccpu.sv",
+"at": "rtl/ccpu.sv:351",
+"rule": "mame_diverge",
+"points": 3,
+"text": "Schematic 72-11142-02 sheets 4-5 (J14/F14 PROMs): direct STA takes two cycles, adding a third only after a taken jump or LKP when the STA opcode sits at an odd ROM address; this differs from MAME, which always takes three."
+},
+{
+"module": "rtl/ccpu.sv",
+"at": "rtl/ccpu.sv:361",
+"rule": "hw_specific",
+"points": 0.5,
+"text": "CPU sheet 5, C8: CST clears the watchdog within the PROCEED window."
+},
+{
+"module": "rtl/ccpu.sv",
+"at": "rtl/ccpu.sv:438",
+"rule": "hw_specific",
+"points": 0.5,
+"text": "Following CPU schematic 72-10626-02 (page 1): B6 inverts selected accumulator bus K0 into F2."
+},
+{
+"module": "rtl/ccpu_vector_pkg.sv",
+"at": "rtl/ccpu_vector_pkg.sv:1",
+"rule": "hw_specific",
+"points": 0.5,
+"text": "Cinematronics E8 normalization timer, CPU board sheet 6."
+},
+{
+"module": "rtl/ccpu_vector_pkg.sv",
+"at": "rtl/ccpu_vector_pkg.sv:9",
+"rule": "hw_specific",
+"points": 0.5,
+"text": "Beam exposure and JDR duration follow the E8 74S288 PROM preload table (1000h minus preload); MAME does not implement the draw timer, using fixed line intensity and shift-scaled dots."
+},
+{
+"module": "rtl/ccpu_vector_pkg.sv",
+"at": "rtl/ccpu_vector_pkg.sv:9",
+"rule": "diverge_unsourced",
+"points": 0,
+"text": "Beam exposure and JDR duration follow the E8 74S288 PROM preload table (1000h minus preload); MAME does not implement the draw timer, using fixed line intensity and shift-scaled dots."
+},
+{
+"module": "rtl/cinecolor_dial.sv",
+"at": "rtl/cinecolor_dial.sv:7",
+"rule": "hw_ref_in_mame",
+"points": 0,
+"text": "Boxing Bugs reads an 8-bit hardware counter (U16/U17 74LS191) via OUT7/INP, shifts it left by one (0x0F48) and adds RAM[0x24] to form the 256-step cannon angle in RAM[0x25].",
+"mame_refs": [
+[
+"74LS191",
+"cinematronics/nl_boxingb.cpp",
+483
+]
+]
+},
+{
+"module": "rtl/cinecolor_io.sv",
+"at": "rtl/cinecolor_io.sv:104",
+"rule": "hw_specific",
+"points": 0.5,
+"text": "Following schematic A-9, P0..P5 wire cannon, glove and start/panic on both sides."
+},
+{
+"module": "rtl/cinecolor_io.sv",
+"at": "rtl/cinecolor_io.sv:105",
+"rule": "diverge_unsourced",
+"points": 0,
+"text": "P6 wires the active-low coin-door bookkeeping switch separately from E2 SW7 (MAME ignores P6 as unused)."
+},
+{
+"module": "rtl/cinecolor_machine.sv",
+"at": "rtl/cinecolor_machine.sv:1",
+"rule": "hw_specific",
+"points": 0.5,
+"text": "Conventional JMI CCPU (schematic 72-10626-02) and RGB interface (David Fish 81-11517-01)."
+},
+{
+"module": "rtl/cinecolor_machine.sv",
+"at": "rtl/cinecolor_machine.sv:2",
+"rule": "diverge_unsourced",
+"points": 0,
+"text": "Copyright (C) 2026 Videodr0me SPDX-License-Identifier: GPL-3.0-or-later The 4.98075 MHz CCPU enable drives the 17-bit F4 divider to open the 1/8-frame PROCEED window and C8 watchdog; this diverges from MAME, which drives frame waits and a t"
+},
+{
+"module": "rtl/cinecolor_vector.sv",
+"at": "rtl/cinecolor_vector.sv:113",
+"rule": "hw_specific",
+"points": 0.5,
+"text": "Following CPU schematic 72-10626-02 sheet 6 (74S288 PROM at E8), stroke velocity and dot dwell use the hardware E8 clocks, contrary to MAME (fixed line intensity, shift-scaled dots)."
+},
+{
+"module": "rtl/cinecolor_vector.sv",
+"at": "rtl/cinecolor_vector.sv:113",
+"rule": "mame_diverge",
+"points": 3,
+"text": "Following CPU schematic 72-10626-02 sheet 6 (74S288 PROM at E8), stroke velocity and dot dwell use the hardware E8 clocks, contrary to MAME (fixed line intensity, shift-scaled dots)."
+},
+{
+"module": "README.md",
+"at": "README.md:40",
+"rule": "hw_specific",
+"points": 0.5,
+"text": "| Vector timer | 74S288 PROM at E8 (32 x 8 bits) and three cascaded 74LS163 counters at E6, D6 and C6 | 74S288 PROM at E8 (32 x 8 bits) and three cascaded 74LS1"
+},
+{
+"module": "README.md",
+"at": "README.md:43",
+"rule": "hw_specific",
+"points": 0.5,
+"text": "| Sound | Cinematronics discrete sound board, assembly **81-11516-01** (schematic 72-11516-001), with programmable music divider, bell and noise generators | Ci"
+},
+{
+"module": "README.md",
+"at": "README.md:337",
+"rule": "hw_specific",
+"points": 0.5,
+"text": "CineColor models the CCPU and discrete sound circuits from Cinematronics' original schematics (CPU 72-10626-02 and 72-11142-02, Boxing Bugs sound 72-11516-001 a"
+},
+{
+"module": "README.md",
+"at": "README.md:339",
+"rule": "hw_verified",
+"points": 2,
+"text": "Sound output is verified against original dedicated cabinet and 1981 PCB recordings."
+},
+{
+"module": "README.md",
+"at": "README.md:341",
+"rule": "diverge_unsourced",
+"points": 0,
+"text": "The following hardware details differ from MAME:"
+},
+{
+"module": "README.md",
+"at": "README.md:343",
+"rule": "hw_specific",
+"points": 0.5,
+"text": "**Vector draw timer and JDR:** Implements the E8 74S288 PROM preload table and the 11-clock delay between DV execution and the start of drawing, with JDR readin"
+},
+{
+"module": "README.md",
+"at": "README.md:343",
+"rule": "diverge_unsourced",
+"points": 0,
+"text": "**Vector draw timer and JDR:** Implements the E8 74S288 PROM preload table and the 11-clock delay between DV execution and the start of drawing, with JDR readin"
+},
+{
+"module": "README.md",
+"at": "README.md:344",
+"rule": "diverge_unsourced",
+"points": 0,
+"text": "PROCEED is active during the final eighth of each frame, and the CCPU must service the watchdog with `CST` during this window or it resets when the window close"
+},
+{
+"module": "README.md",
+"at": "README.md:345",
+"rule": "diverge_unsourced",
+"points": 0,
+"text": "**CCPU bus behavior:** Reproduces alternating one-cycle ROM fetch waits, the NRM hang when both accumulators are zero, B6-inverted OUT on either selected accumu"
+},
+{
+"module": "README.md",
+"at": "README.md:346",
+"rule": "hw_specific",
+"points": 0.5,
+"text": "**CCPU direct stores (`STA`):** Executes direct `STA` in two cycles from schematic 72-11142-02 (sheets 4 and 5, J14/F14 PROMs), adding a third opcode-fetch cycl"
+},
+{
+"module": "README.md",
+"at": "README.md:346",
+"rule": "mame_diverge",
+"points": 3,
+"text": "**CCPU direct stores (`STA`):** Executes direct `STA` in two cycles from schematic 72-11142-02 (sheets 4 and 5, J14/F14 PROMs), adding a third opcode-fetch cycl"
+},
+{
+"module": "README.md",
+"at": "README.md:347",
+"rule": "mame_diverge",
+"points": 3,
+"text": "**Boxing Bugs bookkeeping switch and War of the Worlds options:** Implements the independent active-low coin-door Bookkeeping switch at P6 on schematic A-9 sepa"
+},
+{
+"module": "README.md",
+"at": "README.md:348",
+"rule": "hw_specific",
+"points": 0.5,
+"text": "**Boxing Bugs audio (81-11516-01):** U43 divides the 5 MHz clock by 11 and two divide-by-two stages (U33/U44) produce the 113,636.36 Hz music counter clock (con"
+},
+{
+"module": "README.md",
+"at": "README.md:348",
+"rule": "hw_measured",
+"points": 3,
+"text": "**Boxing Bugs audio (81-11516-01):** U43 divides the 5 MHz clock by 11 and two divide-by-two stages (U33/U44) produce the 113,636.36 Hz music counter clock (con"
+},
+{
+"module": "README.md",
+"at": "README.md:348",
+"rule": "hw_verified",
+"points": 2,
+"text": "**Boxing Bugs audio (81-11516-01):** U43 divides the 5 MHz clock by 11 and two divide-by-two stages (U33/U44) produce the 113,636.36 Hz music counter clock (con"
+},
+{
+"module": "README.md",
+"at": "README.md:348",
+"rule": "mame_diverge",
+"points": 3,
+"text": "**Boxing Bugs audio (81-11516-01):** U43 divides the 5 MHz clock by 11 and two divide-by-two stages (U33/U44) produce the 113,636.36 Hz music counter clock (con"
+},
+{
+"module": "README.md",
+"at": "README.md:349",
+"rule": "diverge_unsourced",
+"points": 0,
+"text": "**War of the Worlds audio (72-10861-02):** Models the IC9 and IC17 LM566 oscillators from their calibrated circuit equations, the IC25 final amplifier response "
+},
+{
+"module": "README.md",
+"at": "README.md:349",
+"rule": "hw_measured",
+"points": 3,
+"text": "At maximum pitch, the two modeled drone tones (213.8/217.2 Hz) produce a 3.393 Hz beat; two original dedicated cabinet recordings measured 214.3/217.7 Hz and 21"
+},
+{
+"module": "README.md",
+"at": "README.md:357",
+"rule": "hw_specific",
+"points": 0.5,
+"text": "**Videodr0me** implemented the CCPU, RGB interface and discrete sound boards for MiSTer using original Cinematronics schematics and cabinet recordings."
+},
+{
+"module": "README.md",
+"at": "README.md:358",
+"rule": "hw_specific",
+"points": 0.5,
+"text": "The CCPU and RGB interface are based on original schematics, **Zonn Moore**'s [CCPU Programmer's Reference Guide](https://www.outerworldarcade.com/cinematronics"
+},
+{
+"module": "README.md",
+"at": "README.md:358",
+"rule": "mame_cited",
+"points": -0.5,
+"text": "The CCPU and RGB interface are based on original schematics, **Zonn Moore**'s [CCPU Programmer's Reference Guide](https://www.outerworldarcade.com/cinematronics"
+},
+{
+"module": "repository files",
+"at": "docs/schematics/boxing_bugs_sound_81-11516-01.txt",
+"rule": "hw_files",
+"points": 2,
+"text": "docs/schematics/boxing_bugs_sound_81-11516-01.txt"
+},
+{
+"module": "repository files",
+"at": "docs/schematics/ccpu_e8_prom_timer.txt",
+"rule": "hw_files",
+"points": 2,
+"text": "docs/schematics/ccpu_e8_prom_timer.txt"
+},
+{
+"module": "repository files",
+"at": "docs/schematics/color_converter_81-11517-01.txt",
+"rule": "hw_files",
+"points": 2,
+"text": "docs/schematics/color_converter_81-11517-01.txt"
+},
+{
+"module": "repository files",
+"at": "docs/schematics/wotw_sound_72-10861-02.txt",
+"rule": "hw_files",
+"points": 2,
+"text": "docs/schematics/wotw_sound_72-10861-02.txt"
+}
+]
+}
+},
+{
+"db": "repo",
+"channel": "repository only",
 "core": "xnbrkthru (XelaNotPu)",
 "rbf": "xnbrkthru_20260705.rbf",
 "repo": "XelaNotPu/BreakThru_MiSTer",
@@ -248219,16 +250213,16 @@ null
 "reading": "both",
 "score": {
 "core": "xnbrkthru (XelaNotPu)",
-"score": 42,
+"score": 41,
 "confidence": "low",
 "coverage": 21,
-"evidence_points": 14.6,
+"evidence_points": 11.6,
 "rule_counts": {
 "mame_cited": 10,
 "copied_text": 1,
 "hw_ref_in_mame": 1,
 "hw_specific": 1,
-"mame_diverge": 1,
+"diverge_unsourced": 1,
 "mame_verified": 2,
 "hw_verified_unclear": 3
 },
@@ -248299,9 +250293,9 @@ null
 {
 "module": "rtl/brkthru_sound.sv",
 "lines": 162,
-"hw": 3.5,
+"hw": 0.5,
 "mame": 0.5,
-"fidelity": 0.75
+"fidelity": 0.5
 },
 {
 "module": "rtl/brkthru_sprite.sv",
@@ -248427,8 +250421,8 @@ null
 {
 "module": "rtl/brkthru_sound.sv",
 "at": "rtl/brkthru_sound.sv:136",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "diverge_unsourced",
+"points": 0,
 "text": "MAME routes FM x0.50 / SSG x0.10 / OPL x1.0, but the jt cores' raw output scales differ from MAME's normalized streams, and the game's gunfire/explosions sit mostly on the YM2203 FM channels."
 },
 {
@@ -260057,15 +262051,15 @@ null
 "reading": "mostly MAME",
 "score": {
 "core": "Kaneko16 (alphanu1)",
-"score": 29,
+"score": 22,
 "confidence": "high",
 "coverage": 73,
-"evidence_points": 78.6,
+"evidence_points": 70.9,
 "rule_counts": {
 "mame_verified": 15,
 "hw_verified": 4,
-"mame_cited": 134,
-"mame_diverge": 3,
+"mame_cited": 136,
+"diverge_unsourced": 1,
 "copied_text": 30,
 "mame_transcribed": 3,
 "hw_specific": 1
@@ -260074,16 +262068,16 @@ null
 {
 "module": "Kaneko16.sv",
 "lines": 2922,
-"hw": 8.754887502163468,
-"mame": 12.543700341678994,
-"fidelity": 0.41869007544770864
+"hw": 4.0,
+"mame": 12.556031368796129,
+"fidelity": 0.2694541683308433
 },
 {
 "module": "rtl/cpu/kaneko_bus.sv",
 "lines": 555,
-"hw": 3.0,
-"mame": 6.321928094887362,
-"fidelity": 0.3532967147005887
+"hw": 0,
+"mame": 6.365659515512531,
+"fidelity": 0.11953630172799758
 },
 {
 "module": "rtl/cpu/kaneko_irq.sv",
@@ -260426,8 +262420,8 @@ null
 {
 "module": "Kaneko16.sv",
 "at": "Kaneko16.sv:1395",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "mame_cited",
+"points": -0.5,
 "text": "MAME does not model that chip, but it does honour the RAM, so a read gives back what was written."
 },
 {
@@ -260706,8 +262700,8 @@ null
 {
 "module": "Kaneko16.sv",
 "at": "Kaneko16.sv:2697",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "diverge_unsourced",
+"points": 0,
 "text": "This core renders that list with ONE engine into a 320-wide bitmap, which covers the same area — but unlike MAME it has a real per-frame time budget."
 },
 {
@@ -260951,8 +262945,8 @@ null
 {
 "module": "rtl/cpu/kaneko_bus.sv",
 "at": "rtl/cpu/kaneko_bus.sv:209",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "mame_cited",
+"points": -0.5,
 "text": "The board carries two VU-002 chips and this is the second one's register window; MAME does not model the chip but it does honour the RAM, so a read returns what was written."
 },
 {
@@ -261864,17 +263858,17 @@ null
 "reading": "mostly MAME",
 "score": {
 "core": "Model1 (alphanu1)",
-"score": 27,
+"score": 22,
 "confidence": "high",
 "coverage": 74,
-"evidence_points": 194.3,
+"evidence_points": 182.4,
 "rule_counts": {
 "mame_verified": 17,
-"mame_cited": 461,
+"mame_cited": 462,
 "mame_surrogate": 2,
 "hw_verified_unclear": 4,
 "hw_specific": 6,
-"mame_diverge": 4,
+"diverge_unsourced": 3,
 "copied_text": 50,
 "mame_transcribed": 13,
 "hw_ref_in_mame": 1
@@ -261995,9 +263989,9 @@ null
 {
 "module": "rtl/io/m1_glue.sv",
 "lines": 220,
-"hw": 3.5,
+"hw": 0.5,
 "mame": 3.8502198590705463,
-"fidelity": 0.4812721056644031
+"fidelity": 0.23621229395033078
 },
 {
 "module": "rtl/io/m1_rom_loader.sv",
@@ -262023,9 +264017,9 @@ null
 {
 "module": "rtl/io/m1_speed_report.sv",
 "lines": 499,
-"hw": 3.0,
+"hw": 0,
 "mame": 0.792481250360578,
-"fidelity": 0.6905503578023671
+"fidelity": 0.35810446350208275
 },
 {
 "module": "rtl/io/m1_decode.sv",
@@ -262086,9 +264080,9 @@ null
 {
 "module": "rtl/tgp/m1_tgp.sv",
 "lines": 550,
-"hw": 3.0,
-"mame": 2.988639961749958,
-"fidelity": 0.5007110120311113
+"hw": 0,
+"mame": 3.084962500721156,
+"fidelity": 0.19665828407941627
 },
 {
 "module": "rtl/tgp/mb86233_agu.sv",
@@ -262499,9 +264493,9 @@ null
 {
 "module": "README",
 "lines": 10215.0,
-"hw": 5.084962500721156,
+"hw": 2.084962500721156,
 "mame": 10.984603311482116,
-"fidelity": 0.33675200411355094
+"fidelity": 0.20471475682616988
 }
 ],
 "items": [
@@ -263432,8 +265426,8 @@ null
 {
 "module": "rtl/io/m1_glue.sv",
 "at": "rtl/io/m1_glue.sv:48",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "diverge_unsourced",
+"points": 0,
 "text": "With no USART, level 3 never existed here, the queue never drained, and `make v60_trace GAME=vf` diverged from MAME 21,817 instructions in — one boundary after the game enables interrupts — because the reference services vblank AND THEN lev"
 },
 {
@@ -263607,8 +265601,8 @@ null
 {
 "module": "rtl/io/m1_speed_report.sv",
 "at": "rtl/io/m1_speed_report.sv:214",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "diverge_unsourced",
+"points": 0,
 "text": "MAME is the oracle for what the REFERENCE does; it says nothing about what our V60 writes, and ours is known to diverge from MAME's at instruction 197,251."
 },
 {
@@ -264083,8 +266077,8 @@ null
 {
 "module": "rtl/tgp/m1_tgp.sv",
 "at": "rtl/tgp/m1_tgp.sv:322",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "mame_cited",
+"points": -0.5,
 "text": "It must not block, and the comment that used to stand here - \"MAME's generic_fifo blocks the same way\" - was wrong about the one thing it was cited for."
 },
 {
@@ -266561,8 +268555,8 @@ null
 {
 "module": "README.md",
 "at": "README.md:9",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "diverge_unsourced",
+"points": 0,
 "text": "The core implements one MB86233, because MAME instantiates one and never executes the other two — decision D4, reversed, with what that gives up stated there."
 },
 {
@@ -266857,18 +268851,18 @@ null
 "reading": "mostly MAME",
 "score": {
 "core": "Model2 (alphanu1)",
-"score": 19,
+"score": 18,
 "confidence": "high",
-"coverage": 78,
-"evidence_points": 199.5,
+"coverage": 77,
+"evidence_points": 193.5,
 "rule_counts": {
-"mame_cited": 493,
+"mame_cited": 494,
 "mame_surrogate": 2,
 "mame_verified": 18,
 "hw_specific": 6,
 "copied_text": 47,
 "mame_transcribed": 18,
-"mame_diverge": 2,
+"diverge_unsourced": 1,
 "hw_verified_unclear": 1,
 "hw_ref_in_mame": 1
 },
@@ -266953,9 +268947,9 @@ null
 {
 "module": "rtl/cpu/i960/i960_icache.sv",
 "lines": 511,
-"hw": 3.0,
-"mame": 0,
-"fidelity": 0.8
+"hw": 0,
+"mame": 0.0,
+"fidelity": 0.5
 },
 {
 "module": "rtl/cpu/i960/i960_ldst.sv",
@@ -267240,9 +269234,9 @@ null
 {
 "module": "rtl/tgp/m2_tgp.sv",
 "lines": 798,
-"hw": 3.0,
-"mame": 3.7089262574429487,
-"fidelity": 0.45929887126802366
+"hw": 0,
+"mame": 3.7459265481648374,
+"fidelity": 0.1740363354138916
 },
 {
 "module": "rtl/tgp/mb86233_agu.sv",
@@ -268362,8 +270356,8 @@ null
 {
 "module": "rtl/cpu/i960/i960_icache.sv",
 "at": "rtl/cpu/i960/i960_icache.sv:16",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "diverge_unsourced",
+"points": 0,
 "text": "MAME does not model an instruction cache at all: its `m_cache` is an address space accessor, and the IAC that would invalidate the real cache — 0x89, \"invalidate internal instruction cache\" — is logged rather than executed."
 },
 {
@@ -269524,8 +271518,8 @@ null
 {
 "module": "rtl/tgp/m2_tgp.sv",
 "at": "rtl/tgp/m2_tgp.sv:370",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "mame_cited",
+"points": -0.5,
 "text": "It must not block, and the comment that used to stand here - \"MAME's generic_fifo blocks the same way\" - was wrong about the one thing it was cited for."
 },
 {
@@ -270440,8 +272434,8 @@ null
 "mame_refs": [
 [
 "shared text",
-"sega/model2_v.cpp",
-544
+"../devices/sound/scsp.cpp",
+1405
 ]
 ]
 },
@@ -272135,18 +274129,18 @@ null
 "reading": "mostly MAME",
 "score": {
 "core": "Model2A (alphanu1)",
-"score": 19,
+"score": 18,
 "confidence": "high",
-"coverage": 78,
-"evidence_points": 199.5,
+"coverage": 77,
+"evidence_points": 193.5,
 "rule_counts": {
-"mame_cited": 493,
+"mame_cited": 494,
 "mame_surrogate": 2,
 "mame_verified": 18,
 "hw_specific": 6,
 "copied_text": 47,
 "mame_transcribed": 18,
-"mame_diverge": 2,
+"diverge_unsourced": 1,
 "hw_verified_unclear": 1,
 "hw_ref_in_mame": 1
 },
@@ -272231,9 +274225,9 @@ null
 {
 "module": "rtl/cpu/i960/i960_icache.sv",
 "lines": 511,
-"hw": 3.0,
-"mame": 0,
-"fidelity": 0.8
+"hw": 0,
+"mame": 0.0,
+"fidelity": 0.5
 },
 {
 "module": "rtl/cpu/i960/i960_ldst.sv",
@@ -272518,9 +274512,9 @@ null
 {
 "module": "rtl/tgp/m2_tgp.sv",
 "lines": 798,
-"hw": 3.0,
-"mame": 3.7089262574429487,
-"fidelity": 0.45929887126802366
+"hw": 0,
+"mame": 3.7459265481648374,
+"fidelity": 0.1740363354138916
 },
 {
 "module": "rtl/tgp/mb86233_agu.sv",
@@ -273640,8 +275634,8 @@ null
 {
 "module": "rtl/cpu/i960/i960_icache.sv",
 "at": "rtl/cpu/i960/i960_icache.sv:16",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "diverge_unsourced",
+"points": 0,
 "text": "MAME does not model an instruction cache at all: its `m_cache` is an address space accessor, and the IAC that would invalidate the real cache — 0x89, \"invalidate internal instruction cache\" — is logged rather than executed."
 },
 {
@@ -274802,8 +276796,8 @@ null
 {
 "module": "rtl/tgp/m2_tgp.sv",
 "at": "rtl/tgp/m2_tgp.sv:370",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "mame_cited",
+"points": -0.5,
 "text": "It must not block, and the comment that used to stand here - \"MAME's generic_fifo blocks the same way\" - was wrong about the one thing it was cited for."
 },
 {
@@ -275718,8 +277712,8 @@ null
 "mame_refs": [
 [
 "shared text",
-"sega/model2_v.cpp",
-544
+"../devices/sound/scsp.cpp",
+1405
 ]
 ]
 },
@@ -277449,18 +279443,18 @@ null
 "reading": "mostly MAME",
 "score": {
 "core": "Model2B (alphanu1)",
-"score": 19,
+"score": 18,
 "confidence": "high",
-"coverage": 78,
-"evidence_points": 199.5,
+"coverage": 77,
+"evidence_points": 193.5,
 "rule_counts": {
-"mame_cited": 493,
+"mame_cited": 494,
 "mame_surrogate": 2,
 "mame_verified": 18,
 "hw_specific": 6,
 "copied_text": 47,
 "mame_transcribed": 18,
-"mame_diverge": 2,
+"diverge_unsourced": 1,
 "hw_verified_unclear": 1,
 "hw_ref_in_mame": 1
 },
@@ -277545,9 +279539,9 @@ null
 {
 "module": "rtl/cpu/i960/i960_icache.sv",
 "lines": 511,
-"hw": 3.0,
-"mame": 0,
-"fidelity": 0.8
+"hw": 0,
+"mame": 0.0,
+"fidelity": 0.5
 },
 {
 "module": "rtl/cpu/i960/i960_ldst.sv",
@@ -277832,9 +279826,9 @@ null
 {
 "module": "rtl/tgp/m2_tgp.sv",
 "lines": 798,
-"hw": 3.0,
-"mame": 3.7089262574429487,
-"fidelity": 0.45929887126802366
+"hw": 0,
+"mame": 3.7459265481648374,
+"fidelity": 0.1740363354138916
 },
 {
 "module": "rtl/tgp/mb86233_agu.sv",
@@ -278954,8 +280948,8 @@ null
 {
 "module": "rtl/cpu/i960/i960_icache.sv",
 "at": "rtl/cpu/i960/i960_icache.sv:16",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "diverge_unsourced",
+"points": 0,
 "text": "MAME does not model an instruction cache at all: its `m_cache` is an address space accessor, and the IAC that would invalidate the real cache — 0x89, \"invalidate internal instruction cache\" — is logged rather than executed."
 },
 {
@@ -280116,8 +282110,8 @@ null
 {
 "module": "rtl/tgp/m2_tgp.sv",
 "at": "rtl/tgp/m2_tgp.sv:370",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "mame_cited",
+"points": -0.5,
 "text": "It must not block, and the comment that used to stand here - \"MAME's generic_fifo blocks the same way\" - was wrong about the one thing it was cited for."
 },
 {
@@ -281032,8 +283026,8 @@ null
 "mame_refs": [
 [
 "shared text",
-"sega/model2_v.cpp",
-544
+"../devices/sound/scsp.cpp",
+1405
 ]
 ]
 },
@@ -282715,18 +284709,18 @@ null
 "reading": "mostly MAME",
 "score": {
 "core": "Model2C (alphanu1)",
-"score": 19,
+"score": 18,
 "confidence": "high",
-"coverage": 78,
-"evidence_points": 199.5,
+"coverage": 77,
+"evidence_points": 193.5,
 "rule_counts": {
-"mame_cited": 493,
+"mame_cited": 494,
 "mame_surrogate": 2,
 "mame_verified": 18,
 "hw_specific": 6,
 "copied_text": 47,
 "mame_transcribed": 18,
-"mame_diverge": 2,
+"diverge_unsourced": 1,
 "hw_verified_unclear": 1,
 "hw_ref_in_mame": 1
 },
@@ -282811,9 +284805,9 @@ null
 {
 "module": "rtl/cpu/i960/i960_icache.sv",
 "lines": 511,
-"hw": 3.0,
-"mame": 0,
-"fidelity": 0.8
+"hw": 0,
+"mame": 0.0,
+"fidelity": 0.5
 },
 {
 "module": "rtl/cpu/i960/i960_ldst.sv",
@@ -283098,9 +285092,9 @@ null
 {
 "module": "rtl/tgp/m2_tgp.sv",
 "lines": 798,
-"hw": 3.0,
-"mame": 3.7089262574429487,
-"fidelity": 0.45929887126802366
+"hw": 0,
+"mame": 3.7459265481648374,
+"fidelity": 0.1740363354138916
 },
 {
 "module": "rtl/tgp/mb86233_agu.sv",
@@ -284220,8 +286214,8 @@ null
 {
 "module": "rtl/cpu/i960/i960_icache.sv",
 "at": "rtl/cpu/i960/i960_icache.sv:16",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "diverge_unsourced",
+"points": 0,
 "text": "MAME does not model an instruction cache at all: its `m_cache` is an address space accessor, and the IAC that would invalidate the real cache — 0x89, \"invalidate internal instruction cache\" — is logged rather than executed."
 },
 {
@@ -285382,8 +287376,8 @@ null
 {
 "module": "rtl/tgp/m2_tgp.sv",
 "at": "rtl/tgp/m2_tgp.sv:370",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "mame_cited",
+"points": -0.5,
 "text": "It must not block, and the comment that used to stand here - \"MAME's generic_fifo blocks the same way\" - was wrong about the one thing it was cited for."
 },
 {
@@ -286298,8 +288292,8 @@ null
 "mame_refs": [
 [
 "shared text",
-"sega/model2_v.cpp",
-544
+"../devices/sound/scsp.cpp",
+1405
 ]
 ]
 },
@@ -295187,13 +297181,12 @@ null
 "reading": "mostly MAME",
 "score": {
 "core": "atarigx2 (decoryah)",
-"score": 24,
+"score": 20,
 "confidence": "medium",
 "coverage": 83,
-"evidence_points": 25.6,
+"evidence_points": 22.8,
 "rule_counts": {
-"mame_cited": 74,
-"mame_diverge": 1,
+"mame_cited": 75,
 "copied_text": 2,
 "hw_ref_in_mame": 5,
 "mame_transcribed": 1,
@@ -295203,9 +297196,9 @@ null
 {
 "module": "AtariGX2.sv",
 "lines": 626,
-"hw": 3.0,
-"mame": 1.0,
-"fidelity": 0.6666666666666666
+"hw": 0,
+"mame": 1.160964047443681,
+"fidelity": 0.3163591818795646
 },
 {
 "module": "rtl/gx2_crtadj.sv",
@@ -295317,8 +297310,8 @@ null
 {
 "module": "AtariGX2.sv",
 "at": "AtariGX2.sv:150",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "mame_cited",
+"points": -0.5,
 "text": "Moto Frenzy's sound watchdog (6DC8: every ~35 frames it sends 07 and needs the reply to the heartbeat 03, sent at the start of that interrupt, to be in by then) fails at that speed: the game resets the sound board every 6 s. Paced: the inte"
 },
 {
@@ -296776,14 +298769,14 @@ null
 "reading": "mostly MAME",
 "score": {
 "core": "blockhl (decoryah)",
-"score": 37,
+"score": 30,
 "confidence": "low",
 "coverage": 84,
-"evidence_points": 10.9,
+"evidence_points": 7.9,
 "rule_counts": {
 "mame_cited": 36,
 "hw_specific": 1,
-"mame_diverge": 1
+"diverge_unsourced": 1
 },
 "modules": [
 {
@@ -296852,9 +298845,9 @@ null
 {
 "module": "README",
 "lines": 285.75,
-"hw": 3.0,
+"hw": 0,
 "mame": 2.0437314206251695,
-"fidelity": 0.5678808235486325
+"fidelity": 0.24729634488073837
 }
 ],
 "items": [
@@ -297099,8 +299092,8 @@ null
 {
 "module": "README.md",
 "at": "README.md:78",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "diverge_unsourced",
+"points": 0,
 "text": "What the game counts from power-on keeps that offset in its phase: the logo's colour cycle on the coin screen is one step from MAME's, and from the first moves "
 },
 {
@@ -300884,15 +302877,15 @@ null
 "reading": "mostly MAME",
 "score": {
 "core": "gaiapolis (decoryah)",
-"score": 32,
+"score": 30,
 "confidence": "medium",
 "coverage": 96,
-"evidence_points": 25.9,
+"evidence_points": 22.9,
 "rule_counts": {
 "mame_cited": 62,
 "hw_ref_in_mame": 1,
 "copied_text": 3,
-"mame_diverge": 1,
+"diverge_unsourced": 1,
 "mame_verified": 4,
 "hw_specific": 3
 },
@@ -300970,9 +302963,9 @@ null
 {
 "module": "rtl/k053936_roz.sv",
 "lines": 351,
-"hw": 3.0,
+"hw": 0,
 "mame": 1.792481250360578,
-"fidelity": 0.5888864249404678
+"fidelity": 0.2636796160574091
 },
 {
 "module": "rtl/k054000.sv",
@@ -301203,8 +303196,8 @@ null
 {
 "module": "rtl/k053936_roz.sv",
 "at": "rtl/k053936_roz.sv:26",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "diverge_unsourced",
+"points": 0,
 "text": "Deliberate divergence from MAME: K053936GP_copyroz32clip advances its destination row before the loop body, so MAME paints raster row N with the transform for row N-1 and never writes the first visible row."
 },
 {
@@ -311337,10 +313330,10 @@ null
 "reading": "mostly MAME",
 "score": {
 "core": "metro (decoryah)",
-"score": 30,
+"score": 25,
 "confidence": "medium",
 "coverage": 83,
-"evidence_points": 53.1,
+"evidence_points": 50.1,
 "rule_counts": {
 "mame_cited": 162,
 "copied_text": 2,
@@ -311348,7 +313341,7 @@ null
 "mame_transcribed": 2,
 "hw_measured": 2,
 "mame_surrogate": 1,
-"mame_diverge": 1,
+"diverge_unsourced": 1,
 "hw_specific": 1
 },
 "modules": [
@@ -311565,9 +313558,9 @@ null
 {
 "module": "README",
 "lines": 2703.5,
-"hw": 3.5,
+"hw": 0.5,
 "mame": 5.293888758164105,
-"fidelity": 0.4169025733748056
+"fidelity": 0.1924584820932617
 }
 ],
 "items": [
@@ -312771,8 +314764,8 @@ null
 {
 "module": "README.md",
 "at": "README.md:198",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "diverge_unsourced",
+"points": 0,
 "text": "Sankokushi (`metro`): while a picture slides in, the game blits ~10,000 words a frame, more than the log holds: those frames are drawn live as before (replay: 1"
 },
 {
@@ -312899,10 +314892,10 @@ null
 "reading": "mostly MAME",
 "score": {
 "core": "metrod64 (decoryah)",
-"score": 30,
+"score": 25,
 "confidence": "medium",
 "coverage": 83,
-"evidence_points": 53.1,
+"evidence_points": 50.1,
 "rule_counts": {
 "mame_cited": 162,
 "copied_text": 2,
@@ -312910,7 +314903,7 @@ null
 "mame_transcribed": 2,
 "hw_measured": 2,
 "mame_surrogate": 1,
-"mame_diverge": 1,
+"diverge_unsourced": 1,
 "hw_specific": 1
 },
 "modules": [
@@ -313127,9 +315120,9 @@ null
 {
 "module": "README",
 "lines": 2703.5,
-"hw": 3.5,
+"hw": 0.5,
 "mame": 5.293888758164105,
-"fidelity": 0.4169025733748056
+"fidelity": 0.1924584820932617
 }
 ],
 "items": [
@@ -314333,8 +316326,8 @@ null
 {
 "module": "README.md",
 "at": "README.md:198",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "diverge_unsourced",
+"points": 0,
 "text": "Sankokushi (`metro`): while a picture slides in, the game blits ~10,000 words a frame, more than the log holds: those frames are drawn live as before (replay: 1"
 },
 {
@@ -315889,14 +317882,14 @@ null
 "reading": "mostly MAME",
 "score": {
 "core": "monstermaulers (decoryah)",
-"score": 28,
+"score": 25,
 "confidence": "medium",
 "coverage": 85,
-"evidence_points": 26.6,
+"evidence_points": 23.6,
 "rule_counts": {
 "mame_cited": 63,
 "copied_text": 5,
-"mame_diverge": 1,
+"diverge_unsourced": 1,
 "mame_verified": 5,
 "hw_ref_in_mame": 1
 },
@@ -315946,9 +317939,9 @@ null
 {
 "module": "rtl/k053936_roz.sv",
 "lines": 393,
-"hw": 3.0,
+"hw": 0,
 "mame": 2.160964047443681,
-"fidelity": 0.5585840081724638
+"fidelity": 0.24032892103798817
 },
 {
 "module": "rtl/k054321.sv",
@@ -316144,8 +318137,8 @@ null
 {
 "module": "rtl/k053936_roz.sv",
 "at": "rtl/k053936_roz.sv:33",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "diverge_unsourced",
+"points": 0,
 "text": "Deliberate divergence from MAME: K053936GP_copyroz32clip advances its destination row before the loop body, so MAME paints raster row N with the transform for row N-1 and never writes the first visible row."
 },
 {
@@ -318321,18 +320314,19 @@ null
 "modules": 12,
 "pll": 1
 },
-"reading": "both",
+"reading": "mostly MAME",
 "score": {
 "core": "ohmygod (decoryah)",
-"score": 43,
-"confidence": "medium",
+"score": 34,
+"confidence": "low",
 "coverage": 55,
-"evidence_points": 20.5,
+"evidence_points": 14.5,
 "rule_counts": {
 "mame_cited": 31,
-"mame_diverge": 4,
+"diverge_unsourced": 3,
 "mame_surrogate": 1,
-"mame_verified": 2
+"mame_verified": 2,
+"mame_diverge": 1
 },
 "modules": [
 {
@@ -318380,9 +320374,9 @@ null
 {
 "module": "rtl/omg_main.sv",
 "lines": 288,
-"hw": 3.0,
+"hw": 0,
 "mame": 2.292481250360578,
-"fidelity": 0.5485101521244528
+"fidelity": 0.2329654905111112
 },
 {
 "module": "rtl/omg_mem.sv",
@@ -318436,9 +320430,9 @@ null
 {
 "module": "README",
 "lines": 546.25,
-"hw": 6.0,
+"hw": 3.0,
 "mame": 5.073602462471114,
-"fidelity": 0.535430079053887
+"fidelity": 0.3970774124650911
 }
 ],
 "items": [
@@ -318508,8 +320502,8 @@ null
 {
 "module": "rtl/omg_main.sv",
 "at": "rtl/omg_main.sv:12",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "diverge_unsourced",
+"points": 0,
 "text": "800000 P1  800002 P2  A00000 DSW1  A00002 DSW2  (16 bit, active low) 900000         control (w): low byte = OKI bank (bits 7:4 Oh My God!, 3:0 Naname), high byte bits 12 / 13 coin counters B00001         OKI M6295 (byte, low lane) C00000   "
 },
 {
@@ -318648,8 +320642,8 @@ null
 {
 "module": "README.md",
 "at": "README.md:81",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "diverge_unsourced",
+"points": 0,
 "text": "Naname de Magic!'s **Flip Screen** turns the whole picture, tiles and sprites, through 180 degrees: the game then sets bit 14 of the sprite bank register (which"
 },
 {
@@ -318669,8 +320663,8 @@ null
 {
 "module": "README.md",
 "at": "README.md:92",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "diverge_unsourced",
+"points": 0,
 "text": "On MAME's own states (`tools/omg_bank_effect.py`) *At vblank* differs from MAME's picture in 18 of 60 sampled frames of Oh My God!"
 },
 {
@@ -318754,11 +320748,12 @@ null
 "score": 32,
 "confidence": "medium",
 "coverage": 82,
-"evidence_points": 29.1,
+"evidence_points": 27.3,
 "rule_counts": {
 "mame_cited": 71,
 "mame_surrogate": 1,
-"mame_diverge": 3,
+"diverge_unsourced": 1,
+"mame_diverge": 2,
 "hw_specific": 1,
 "mame_verified": 1
 },
@@ -318836,9 +320831,9 @@ null
 {
 "module": "rtl/pn_core.sv",
 "lines": 378,
-"hw": 4.754887502163468,
+"hw": 3.0,
 "mame": 1.292481250360578,
-"fidelity": 0.7151266058683411
+"fidelity": 0.6356792878438514
 },
 {
 "module": "rtl/pn_crt.sv",
@@ -319132,8 +321127,8 @@ null
 {
 "module": "rtl/pn_core.sv",
 "at": "rtl/pn_core.sv:288",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "diverge_unsourced",
+"points": 0,
 "text": "MAME ignores it."
 },
 {
@@ -319513,17 +321508,18 @@ null
 "reading": "mostly MAME",
 "score": {
 "core": "rabbit (decoryah)",
-"score": 32,
+"score": 31,
 "confidence": "medium",
 "coverage": 83,
-"evidence_points": 29.6,
+"evidence_points": 28.3,
 "rule_counts": {
 "mame_cited": 88,
 "copied_text": 1,
-"mame_diverge": 3,
+"mame_diverge": 2,
 "mame_transcribed": 1,
 "mame_verified": 1,
-"mame_surrogate": 2
+"mame_surrogate": 2,
+"diverge_unsourced": 1
 },
 "modules": [
 {
@@ -319648,9 +321644,9 @@ null
 {
 "module": "README",
 "lines": 846.25,
-"hw": 6.0,
+"hw": 4.754887502163468,
 "mame": 9.013952998284942,
-"fidelity": 0.4114270211458572
+"fidelity": 0.36495311763726823
 }
 ],
 "items": [
@@ -320294,8 +322290,8 @@ null
 {
 "module": "README.md",
 "at": "README.md:113",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "diverge_unsourced",
+"points": 0,
 "text": "That shows where the game races itself: from frame 306 of scripted play its blit queue (`docs/hardware.md` \"Blitter\") sometimes starts a frame's two blits from "
 },
 {
@@ -324001,13 +325997,13 @@ null
 "reading": "mostly MAME",
 "score": {
 "core": "slapshot (decoryah)",
-"score": 32,
+"score": 29,
 "confidence": "low",
 "coverage": 72,
-"evidence_points": 19.3,
+"evidence_points": 16.3,
 "rule_counts": {
 "mame_cited": 44,
-"mame_diverge": 1,
+"diverge_unsourced": 1,
 "copied_text": 2,
 "mame_verified": 1
 },
@@ -324071,9 +326067,9 @@ null
 {
 "module": "rtl/ss_board.sv",
 "lines": 407,
-"hw": 3.0,
+"hw": 0,
 "mame": 2.403677461028802,
-"fidelity": 0.5402720500798487
+"fidelity": 0.2270829343996453
 },
 {
 "module": "rtl/ss_color.sv",
@@ -324220,8 +326216,8 @@ null
 {
 "module": "rtl/ss_board.sv",
 "at": "rtl/ss_board.sv:193",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "diverge_unsourced",
+"points": 0,
 "text": "The copy holds the two 8 K-word areas the chip reads (sprite RAM words 0x0000-0x1FFF, 0x4000-0x5FFF: MAME's areas 0 / 0x8000; the TC0200OBJ's A13 bit, word 0x2000, is not used by these games -- MAME ignores it)."
 },
 {
@@ -325156,16 +327152,16 @@ null
 "reading": "mostly MAME",
 "score": {
 "core": "taitol (decoryah)",
-"score": 31,
+"score": 29,
 "confidence": "medium",
 "coverage": 85,
-"evidence_points": 29.0,
+"evidence_points": 26.0,
 "rule_counts": {
 "mame_cited": 68,
 "hw_specific": 1,
 "hw_verified_unclear": 1,
 "copied_text": 1,
-"mame_diverge": 1,
+"diverge_unsourced": 1,
 "mame_verified": 2,
 "mame_transcribed": 1
 },
@@ -325327,9 +327323,9 @@ null
 {
 "module": "rtl/taitol_video.sv",
 "lines": 155,
-"hw": 3.0,
+"hw": 0,
 "mame": 1.0,
-"fidelity": 0.6666666666666666
+"fidelity": 0.3333333333333333
 },
 {
 "module": "rtl/taitol_vmem.sv",
@@ -325679,8 +327675,8 @@ null
 {
 "module": "rtl/taitol_video.sv",
 "at": "rtl/taitol_video.sv:4",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "diverge_unsourced",
+"points": 0,
 "text": "MAME does not model the blanking (its screen is \"60 Hz, 320 x 256, visible 320 x 224 from line 16\"), so the totals are a choice: 424 x 262 is exactly 60.000 Hz at this pixel clock."
 },
 {
@@ -329399,14 +331395,14 @@ null
 "reading": "mostly MAME",
 "score": {
 "core": "DJMain (dj6502)",
-"score": 33,
+"score": 26,
 "confidence": "medium",
 "coverage": 89,
-"evidence_points": 26.7,
+"evidence_points": 21.9,
 "rule_counts": {
 "mame_cited": 66,
 "mame_verified": 5,
-"mame_diverge": 2
+"diverge_unsourced": 2
 },
 "modules": [
 {
@@ -329426,9 +331422,9 @@ null
 {
 "module": "rtl/djmain_main.vhd",
 "lines": 1693,
-"hw": 4.754887502163468,
+"hw": 0,
 "mame": 5.366083712831692,
-"fidelity": 0.47478765522056116
+"fidelity": 0.13575734935757022
 },
 {
 "module": "rtl/djmain_video.vhd",
@@ -329603,8 +331599,8 @@ null
 {
 "module": "rtl/djmain_main.vhd",
 "at": "rtl/djmain_main.vhd:238",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "diverge_unsourced",
+"points": 0,
 "text": "MAME 0.289 never does this during the tune."
 },
 {
@@ -329694,8 +331690,8 @@ null
 {
 "module": "rtl/djmain_main.vhd",
 "at": "rtl/djmain_main.vhd:1215",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "diverge_unsourced",
+"points": 0,
 "text": "A VBlank held through the masked period would then never be delivered when interrupts are enabled, waiting until the next frame and diverging from MAME."
 },
 {
@@ -330099,12 +332095,11 @@ null
 "score": 36,
 "confidence": "medium",
 "coverage": 73,
-"evidence_points": 38.0,
+"evidence_points": 35.3,
 "rule_counts": {
-"mame_cited": 102,
+"mame_cited": 103,
 "hw_specific": 24,
 "hw_ref_in_mame": 1,
-"mame_diverge": 1,
 "mame_verified": 2
 },
 "modules": [
@@ -330552,9 +332547,9 @@ null
 {
 "module": "rtl/dsk/harddrivin_dsk_board.sv",
 "lines": 190,
-"hw": 3.5,
-"mame": 2.5,
-"fidelity": 0.5625
+"hw": 0.5,
+"mame": 2.792481250360578,
+"fidelity": 0.28342093793866624
 },
 {
 "module": "rtl/duart/mc68681.sv",
@@ -331429,8 +333424,8 @@ null
 {
 "module": "rtl/dsk/harddrivin_dsk_board.sv",
 "at": "rtl/dsk/harddrivin_dsk_board.sv:17",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "mame_cited",
+"points": -0.5,
 "text": "MAME ignores the ZW1/ZW2 write-protect bits for the DSK zero-power RAM and so does this module."
 },
 {
@@ -340384,16 +342379,16 @@ null
 "reading": "mostly MAME",
 "score": {
 "core": "BraveBlade (kyledlester)",
-"score": 30,
+"score": 21,
 "confidence": "medium",
 "coverage": 37,
-"evidence_points": 44.4,
+"evidence_points": 41.4,
 "rule_counts": {
 "mame_cited": 89,
 "mame_verified": 12,
 "mame_surrogate": 3,
 "mame_transcribed": 1,
-"mame_diverge": 1
+"diverge_unsourced": 1
 },
 "modules": [
 {
@@ -340966,9 +342961,9 @@ null
 {
 "module": "README",
 "lines": 11741.25,
-"hw": 3.0,
+"hw": 0,
 "mame": 6.084962500721156,
-"fidelity": 0.36084921349438676
+"fidelity": 0.12368641164517495
 }
 ],
 "items": [
@@ -341661,8 +343656,8 @@ null
 {
 "module": "README.md",
 "at": "README.md:178",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "diverge_unsourced",
+"points": 0,
 "text": "**Song start timing** can differ from MAME by one tempo tick (8 ms)."
 },
 {
@@ -341758,14 +343753,14 @@ null
 "reading": "mostly MAME",
 "score": {
 "core": "Crystal (kyledlester)",
-"score": 34,
+"score": 27,
 "confidence": "medium",
 "coverage": 71,
-"evidence_points": 25.5,
+"evidence_points": 22.5,
 "rule_counts": {
 "mame_cited": 86,
 "copied_text": 1,
-"mame_diverge": 1,
+"diverge_unsourced": 1,
 "mame_verified": 1
 },
 "modules": [
@@ -341947,9 +343942,9 @@ null
 {
 "module": "README",
 "lines": 1724.75,
-"hw": 3.0,
+"hw": 0,
 "mame": 3.9534452978042594,
-"fidelity": 0.4467553960463643
+"fidelity": 0.16796996528528085
 }
 ],
 "items": [
@@ -342523,8 +344518,8 @@ null
 {
 "module": "README.md",
 "at": "README.md:114",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "diverge_unsourced",
+"points": 0,
 "text": "The core differs from MAME in one place on purpose."
 },
 {
@@ -346083,17 +348078,17 @@ null
 "reading": "mostly MAME",
 "score": {
 "core": "Namco_NA1_NA2 (kyledlester)",
-"score": 34,
+"score": 30,
 "confidence": "medium",
 "coverage": 75,
-"evidence_points": 49.3,
+"evidence_points": 40.3,
 "rule_counts": {
 "mame_cited": 154,
 "mame_verified": 4,
 "hw_ref_in_mame": 1,
 "mame_surrogate": 1,
 "copied_text": 2,
-"mame_diverge": 3
+"diverge_unsourced": 3
 },
 "modules": [
 {
@@ -346302,9 +348297,9 @@ null
 {
 "module": "rtl/na1/na1_mcu_fa_helper.sv",
 "lines": 67,
-"hw": 3.0,
+"hw": 0,
 "mame": 0.5,
-"fidelity": 0.7272727272727273
+"fidelity": 0.4
 },
 {
 "module": "rtl/na1/na1_mcu_interface.sv",
@@ -346337,9 +348332,9 @@ null
 {
 "module": "rtl/na1/na1_renderer.sv",
 "lines": 797,
-"hw": 3.0,
+"hw": 0,
 "mame": 2.4770981551934375,
-"fidelity": 0.5349668971807844
+"fidelity": 0.2233589627334838
 },
 {
 "module": "rtl/na1/na1_reset.sv",
@@ -346351,9 +348346,9 @@ null
 {
 "module": "rtl/na1/na1_rom_board_io.sv",
 "lines": 124,
-"hw": 3.0,
+"hw": 0,
 "mame": 1.584962500721156,
-"fidelity": 0.6074446133234529
+"fidelity": 0.27894294565112987
 },
 {
 "module": "rtl/na1/na1_rom_cache.sv",
@@ -347249,8 +349244,8 @@ null
 {
 "module": "rtl/na1/na1_mcu_fa_helper.sv",
 "at": "rtl/na1/na1_mcu_fa_helper.sv:7",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "diverge_unsourced",
+"points": 0,
 "text": "This scheduling differs from MAME."
 },
 {
@@ -347375,8 +349370,8 @@ null
 {
 "module": "rtl/na1/na1_renderer.sv",
 "at": "rtl/na1/na1_renderer.sv:73",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "diverge_unsourced",
+"points": 0,
 "text": "M33 GAME FLIP ($EFFF98, the operator FLIP setting; MAME does not implement it)."
 },
 {
@@ -347529,8 +349524,8 @@ null
 {
 "module": "rtl/na1/na1_rom_board_io.sv",
 "at": "rtl/na1/na1_rom_board_io.sv:24",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "diverge_unsourced",
+"points": 0,
 "text": "MSM6242 model = MAME's msm6242_device, not a datasheet superset: * time registers S1..W are READ-ONLY (MAME ignores writes to them) and come from MiSTer's RTC (hps_io `RTC`, MSM6242B layout: BCD sec/min/hour/date/ month/year, weekday 0 = Su"
 },
 {
@@ -347736,16 +349731,16 @@ null
 "reading": "mostly MAME",
 "score": {
 "core": "Namco_NB1 (kyledlester)",
-"score": 36,
+"score": 28,
 "confidence": "medium",
 "coverage": 76,
-"evidence_points": 49.6,
+"evidence_points": 46.6,
 "rule_counts": {
 "mame_cited": 186,
 "mame_verified": 2,
 "copied_text": 2,
 "mame_surrogate": 1,
-"mame_diverge": 1
+"diverge_unsourced": 1
 },
 "modules": [
 {
@@ -348073,9 +350068,9 @@ null
 {
 "module": "README",
 "lines": 2855.5,
-"hw": 3.0,
+"hw": 0,
 "mame": 2.0437314206251695,
-"fidelity": 0.5678808235486325
+"fidelity": 0.24729634488073837
 }
 ],
 "items": [
@@ -349412,8 +351407,8 @@ null
 {
 "module": "README.md",
 "at": "README.md:143",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "diverge_unsourced",
+"points": 0,
 "text": "**In MAME, turning it on flips the background but every sprite disappears**, because MAME does not emulate the sprite chip's screen flip."
 },
 {
@@ -357220,15 +359215,15 @@ null
 "reading": "mostly MAME",
 "score": {
 "core": "Kaneko16 (maurodvilarino)",
-"score": 29,
+"score": 22,
 "confidence": "high",
 "coverage": 73,
-"evidence_points": 78.6,
+"evidence_points": 70.9,
 "rule_counts": {
 "mame_verified": 15,
 "hw_verified": 4,
-"mame_cited": 134,
-"mame_diverge": 3,
+"mame_cited": 136,
+"diverge_unsourced": 1,
 "copied_text": 30,
 "mame_transcribed": 3,
 "hw_specific": 1
@@ -357237,16 +359232,16 @@ null
 {
 "module": "Kaneko16.sv",
 "lines": 2922,
-"hw": 8.754887502163468,
-"mame": 12.543700341678994,
-"fidelity": 0.41869007544770864
+"hw": 4.0,
+"mame": 12.556031368796129,
+"fidelity": 0.2694541683308433
 },
 {
 "module": "rtl/cpu/kaneko_bus.sv",
 "lines": 555,
-"hw": 3.0,
-"mame": 6.321928094887362,
-"fidelity": 0.3532967147005887
+"hw": 0,
+"mame": 6.365659515512531,
+"fidelity": 0.11953630172799758
 },
 {
 "module": "rtl/cpu/kaneko_irq.sv",
@@ -357589,8 +359584,8 @@ null
 {
 "module": "Kaneko16.sv",
 "at": "Kaneko16.sv:1395",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "mame_cited",
+"points": -0.5,
 "text": "MAME does not model that chip, but it does honour the RAM, so a read gives back what was written."
 },
 {
@@ -357869,8 +359864,8 @@ null
 {
 "module": "Kaneko16.sv",
 "at": "Kaneko16.sv:2697",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "diverge_unsourced",
+"points": 0,
 "text": "This core renders that list with ONE engine into a 320-wide bitmap, which covers the same area — but unlike MAME it has a real per-frame time budget."
 },
 {
@@ -358114,8 +360109,8 @@ null
 {
 "module": "rtl/cpu/kaneko_bus.sv",
 "at": "rtl/cpu/kaneko_bus.sv:209",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "mame_cited",
+"points": -0.5,
 "text": "The board carries two VU-002 chips and this is the second one's register window; MAME does not model the chip but it does honour the RAM, so a read returns what was written."
 },
 {
@@ -363282,16 +365277,16 @@ null
 "reading": "mostly MAME",
 "score": {
 "core": "Arcade-Cischeat (ppriest)",
-"score": 32,
+"score": 26,
 "confidence": "medium",
 "coverage": 60,
-"evidence_points": 23.1,
+"evidence_points": 20.1,
 "rule_counts": {
 "mame_cited": 42,
 "mame_surrogate": 3,
 "copied_text": 1,
 "mame_transcribed": 2,
-"mame_diverge": 1
+"diverge_unsourced": 1
 },
 "modules": [
 {
@@ -363465,9 +365460,9 @@ null
 {
 "module": "README",
 "lines": 1638.5,
-"hw": 3.0,
+"hw": 0,
 "mame": 7.708332799967728,
-"fidelity": 0.3147541115708079
+"fidelity": 0.10300429750444115
 }
 ],
 "items": [
@@ -363761,8 +365756,8 @@ null
 {
 "module": "README.md",
 "at": "README.md:114",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "diverge_unsourced",
+"points": 0,
 "text": "Sprite zoom differs from MAME by a few thousand pixels a frame on zoomed sprites (one accumulator per sprite)."
 },
 {
@@ -363867,15 +365862,15 @@ null
 "reading": "mostly MAME",
 "score": {
 "core": "Arcade-DecoMLC (ppriest)",
-"score": 29,
+"score": 22,
 "confidence": "medium",
 "coverage": 28,
-"evidence_points": 37.3,
+"evidence_points": 34.3,
 "rule_counts": {
 "mame_cited": 60,
 "mame_transcribed": 5,
 "copied_text": 2,
-"mame_diverge": 1,
+"diverge_unsourced": 1,
 "mame_verified": 3
 },
 "modules": [
@@ -364414,9 +366409,9 @@ null
 {
 "module": "README",
 "lines": 5644.25,
-"hw": 3.0,
+"hw": 0,
 "mame": 12.919229582466347,
-"fidelity": 0.22322388256657696
+"fidelity": 0.06702758976075002
 }
 ],
 "items": [
@@ -364836,8 +366831,8 @@ null
 {
 "module": "README.md",
 "at": "README.md:173",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "diverge_unsourced",
+"points": 0,
 "text": "**Sprite X zoom differs from MAME by design**: one source accumulator a sprite instead of MAME's per-tile restart."
 },
 {
@@ -364997,15 +366992,15 @@ null
 "reading": "mostly MAME",
 "score": {
 "core": "Arcade-DecoMLC156 (ppriest)",
-"score": 29,
+"score": 22,
 "confidence": "medium",
 "coverage": 28,
-"evidence_points": 37.3,
+"evidence_points": 34.3,
 "rule_counts": {
 "mame_cited": 60,
 "mame_transcribed": 5,
 "copied_text": 2,
-"mame_diverge": 1,
+"diverge_unsourced": 1,
 "mame_verified": 3
 },
 "modules": [
@@ -365544,9 +367539,9 @@ null
 {
 "module": "README",
 "lines": 5644.25,
-"hw": 3.0,
+"hw": 0,
 "mame": 12.919229582466347,
-"fidelity": 0.22322388256657696
+"fidelity": 0.06702758976075002
 }
 ],
 "items": [
@@ -365966,8 +367961,8 @@ null
 {
 "module": "README.md",
 "at": "README.md:173",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "diverge_unsourced",
+"points": 0,
 "text": "**Sprite X zoom differs from MAME by design**: one source accumulator a sprite instead of MAME's per-tile restart."
 },
 {
@@ -366112,14 +368107,14 @@ null
 "reading": "mostly MAME",
 "score": {
 "core": "Arcade-DreamWorld (ppriest)",
-"score": 27,
+"score": 23,
 "confidence": "medium",
 "coverage": 46,
-"evidence_points": 34.2,
+"evidence_points": 31.2,
 "rule_counts": {
 "mame_cited": 74,
 "mame_verified": 9,
-"mame_diverge": 1,
+"diverge_unsourced": 1,
 "mame_transcribed": 1
 },
 "modules": [
@@ -366154,9 +368149,9 @@ null
 {
 "module": "rtl/dreamworld_core.sv",
 "lines": 780,
-"hw": 3.0,
+"hw": 0,
 "mame": 1.403677461028802,
-"fidelity": 0.6246410791834865
+"fidelity": 0.2937998713008894
 },
 {
 "module": "rtl/dreamworld_top.sv",
@@ -366653,8 +368648,8 @@ null
 {
 "module": "rtl/dreamworld_core.sv",
 "at": "rtl/dreamworld_core.sv:691",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "diverge_unsourced",
+"points": 0,
 "text": "MAME's boot never executes any of the loop's addresses, so this is a fault path, not game logic."
 },
 {
@@ -375647,16 +377642,16 @@ null
 "reading": "mostly MAME",
 "score": {
 "core": "Arcade-HyperNG64 (ppriest)",
-"score": 20,
+"score": 19,
 "confidence": "medium",
 "coverage": 28,
-"evidence_points": 58.0,
+"evidence_points": 55.0,
 "rule_counts": {
 "mame_cited": 149,
 "mame_surrogate": 8,
 "mame_verified": 5,
 "mame_transcribed": 3,
-"mame_diverge": 1,
+"diverge_unsourced": 1,
 "copied_text": 1,
 "hw_specific": 1
 },
@@ -375874,9 +377869,9 @@ null
 {
 "module": "rtl/io/hng64_tlcs870.sv",
 "lines": 793,
-"hw": 3.0,
+"hw": 0,
 "mame": 7.123963756721793,
-"fidelity": 0.3299251037254472
+"fidelity": 0.10960148754024604
 },
 {
 "module": "rtl/io/hng64_tlcs870_alu.sv",
@@ -376506,8 +378501,8 @@ null
 {
 "module": "rtl/io/hng64_tlcs870.sv",
 "at": "rtl/io/hng64_tlcs870.sv:341",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "diverge_unsourced",
+"points": 0,
 "text": "---- interrupts (check_interrupts, tlcs870.cpp:954) ---------------------------------------- Priorities 0..2 are non-maskable and MAME does not implement them; 3..15 need EIR bit 0."
 },
 {
@@ -380643,16 +382638,17 @@ null
 "reading": "mostly MAME",
 "score": {
 "core": "Arcade-KonamiGX (ppriest)",
-"score": 26,
+"score": 22,
 "confidence": "high",
 "coverage": 73,
-"evidence_points": 66.9,
+"evidence_points": 60.9,
 "rule_counts": {
 "mame_cited": 176,
 "copied_text": 11,
-"mame_diverge": 3,
+"diverge_unsourced": 2,
 "mame_verified": 6,
 "mame_surrogate": 5,
+"mame_diverge": 1,
 "mame_transcribed": 3
 },
 "modules": [
@@ -380715,9 +382711,9 @@ null
 {
 "module": "rtl/gx_eeprom93c46.v",
 "lines": 219,
-"hw": 3.0,
+"hw": 0,
 "mame": 1.403677461028802,
-"fidelity": 0.6246410791834865
+"fidelity": 0.2937998713008894
 },
 {
 "module": "rtl/gx_esc.v",
@@ -381002,9 +382998,9 @@ null
 {
 "module": "README",
 "lines": 3778.5,
-"hw": 3.0,
+"hw": 0,
 "mame": 14.833545373310356,
-"fidelity": 0.20167851610548296
+"fidelity": 0.05940519230045878
 }
 ],
 "items": [
@@ -381298,8 +383294,8 @@ null
 {
 "module": "rtl/gx_eeprom93c46.v",
 "at": "rtl/gx_eeprom93c46.v:161",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "diverge_unsourced",
+"points": 0,
 "text": "MAME ignores a CLK edge at the same moment as the CS rise"
 },
 {
@@ -382299,8 +384295,8 @@ null
 {
 "module": "README.md",
 "at": "README.md:171",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "diverge_unsourced",
+"points": 0,
 "text": "On alternate rows of golf's fairway the colours differ from MAME's."
 },
 {
@@ -382582,16 +384578,17 @@ null
 "reading": "mostly MAME",
 "score": {
 "core": "Arcade-KonamiGXT1 (ppriest)",
-"score": 26,
+"score": 22,
 "confidence": "high",
 "coverage": 73,
-"evidence_points": 66.9,
+"evidence_points": 60.9,
 "rule_counts": {
 "mame_cited": 176,
 "copied_text": 11,
-"mame_diverge": 3,
+"diverge_unsourced": 2,
 "mame_verified": 6,
 "mame_surrogate": 5,
+"mame_diverge": 1,
 "mame_transcribed": 3
 },
 "modules": [
@@ -382654,9 +384651,9 @@ null
 {
 "module": "rtl/gx_eeprom93c46.v",
 "lines": 219,
-"hw": 3.0,
+"hw": 0,
 "mame": 1.403677461028802,
-"fidelity": 0.6246410791834865
+"fidelity": 0.2937998713008894
 },
 {
 "module": "rtl/gx_esc.v",
@@ -382941,9 +384938,9 @@ null
 {
 "module": "README",
 "lines": 3778.5,
-"hw": 3.0,
+"hw": 0,
 "mame": 14.833545373310356,
-"fidelity": 0.20167851610548296
+"fidelity": 0.05940519230045878
 }
 ],
 "items": [
@@ -383237,8 +385234,8 @@ null
 {
 "module": "rtl/gx_eeprom93c46.v",
 "at": "rtl/gx_eeprom93c46.v:161",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "diverge_unsourced",
+"points": 0,
 "text": "MAME ignores a CLK edge at the same moment as the CS rise"
 },
 {
@@ -384238,8 +386235,8 @@ null
 {
 "module": "README.md",
 "at": "README.md:171",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "diverge_unsourced",
+"points": 0,
 "text": "On alternate rows of golf's fairway the colours differ from MAME's."
 },
 {
@@ -384537,16 +386534,17 @@ null
 "reading": "mostly MAME",
 "score": {
 "core": "Arcade-KonamiGXT34 (ppriest)",
-"score": 26,
+"score": 22,
 "confidence": "high",
 "coverage": 73,
-"evidence_points": 66.9,
+"evidence_points": 60.9,
 "rule_counts": {
 "mame_cited": 176,
 "copied_text": 11,
-"mame_diverge": 3,
+"diverge_unsourced": 2,
 "mame_verified": 6,
 "mame_surrogate": 5,
+"mame_diverge": 1,
 "mame_transcribed": 3
 },
 "modules": [
@@ -384609,9 +386607,9 @@ null
 {
 "module": "rtl/gx_eeprom93c46.v",
 "lines": 219,
-"hw": 3.0,
+"hw": 0,
 "mame": 1.403677461028802,
-"fidelity": 0.6246410791834865
+"fidelity": 0.2937998713008894
 },
 {
 "module": "rtl/gx_esc.v",
@@ -384896,9 +386894,9 @@ null
 {
 "module": "README",
 "lines": 3778.5,
-"hw": 3.0,
+"hw": 0,
 "mame": 14.833545373310356,
-"fidelity": 0.20167851610548296
+"fidelity": 0.05940519230045878
 }
 ],
 "items": [
@@ -385192,8 +387190,8 @@ null
 {
 "module": "rtl/gx_eeprom93c46.v",
 "at": "rtl/gx_eeprom93c46.v:161",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "diverge_unsourced",
+"points": 0,
 "text": "MAME ignores a CLK edge at the same moment as the CS rise"
 },
 {
@@ -386193,8 +388191,8 @@ null
 {
 "module": "README.md",
 "at": "README.md:171",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "diverge_unsourced",
+"points": 0,
 "text": "On alternate rows of golf's fairway the colours differ from MAME's."
 },
 {
@@ -386479,14 +388477,14 @@ null
 "reading": "mostly MAME",
 "score": {
 "core": "Arcade-KonamiHornet (ppriest)",
-"score": 26,
+"score": 22,
 "confidence": "medium",
-"coverage": 94,
-"evidence_points": 35.2,
+"coverage": 93,
+"evidence_points": 29.2,
 "rule_counts": {
 "mame_cited": 128,
 "mame_surrogate": 2,
-"mame_diverge": 2,
+"diverge_unsourced": 2,
 "hw_ref_in_mame": 1,
 "mame_verified": 4,
 "mame_transcribed": 1
@@ -386502,9 +388500,9 @@ null
 {
 "module": "rtl/board/hornet_board.sv",
 "lines": 1153,
-"hw": 3.0,
+"hw": 0,
 "mame": 3.96240625180289,
-"fidelity": 0.4463087130418078
+"fidelity": 0.16771752171325524
 },
 {
 "module": "rtl/board/hornet_cdc.sv",
@@ -386530,9 +388528,9 @@ null
 {
 "module": "rtl/board/hornet_icache.sv",
 "lines": 127,
-"hw": 3.0,
-"mame": 0,
-"fidelity": 0.8
+"hw": 0,
+"mame": 0.0,
+"fidelity": 0.5
 },
 {
 "module": "rtl/board/hornet_rtc.sv",
@@ -386861,15 +388859,15 @@ null
 {
 "module": "rtl/board/hornet_board.sv",
 "at": "rtl/board/hornet_board.sv:1112",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "diverge_unsourced",
+"points": 0,
 "text": "clutData: index in bits 31:24; MAME ignores it while fbiInit1 holds video timing reset"
 },
 {
 "module": "rtl/board/hornet_icache.sv",
 "at": "rtl/board/hornet_icache.sv:3",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "diverge_unsourced",
+"points": 0,
 "text": "The PPC's instruction fetches through a 1 KB two-way cache of 8-word lines, on port A (the PPC403GA has a 2 KB instruction cache; MAME does not model it, so neither its size nor its timing is the chip's)."
 },
 {
@@ -387636,14 +389634,14 @@ null
 "reading": "mostly MAME",
 "score": {
 "core": "Arcade-KonamiHornet_area-perf (ppriest)",
-"score": 28,
+"score": 24,
 "confidence": "medium",
-"coverage": 94,
-"evidence_points": 35.7,
+"coverage": 93,
+"evidence_points": 29.7,
 "rule_counts": {
 "mame_cited": 128,
 "mame_surrogate": 2,
-"mame_diverge": 2,
+"diverge_unsourced": 2,
 "hw_specific": 1,
 "mame_verified": 4,
 "mame_transcribed": 1
@@ -387659,9 +389657,9 @@ null
 {
 "module": "rtl/board/hornet_board.sv",
 "lines": 1153,
-"hw": 3.0,
+"hw": 0,
 "mame": 3.96240625180289,
-"fidelity": 0.4463087130418078
+"fidelity": 0.16771752171325524
 },
 {
 "module": "rtl/board/hornet_cdc.sv",
@@ -387687,9 +389685,9 @@ null
 {
 "module": "rtl/board/hornet_icache.sv",
 "lines": 127,
-"hw": 3.0,
-"mame": 0,
-"fidelity": 0.8
+"hw": 0,
+"mame": 0.0,
+"fidelity": 0.5
 },
 {
 "module": "rtl/board/hornet_rtc.sv",
@@ -388018,15 +390016,15 @@ null
 {
 "module": "rtl/board/hornet_board.sv",
 "at": "rtl/board/hornet_board.sv:1112",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "diverge_unsourced",
+"points": 0,
 "text": "clutData: index in bits 31:24; MAME ignores it while fbiInit1 holds video timing reset"
 },
 {
 "module": "rtl/board/hornet_icache.sv",
 "at": "rtl/board/hornet_icache.sv:3",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "diverge_unsourced",
+"points": 0,
 "text": "The PPC's instruction fetches through a 1 KB two-way cache of 8-word lines, on port A (the PPC403GA has a 2 KB instruction cache; MAME does not model it, so neither its size nor its timing is the chip's)."
 },
 {
@@ -392268,17 +394266,17 @@ null
 "reading": "mostly MAME",
 "score": {
 "core": "Arcade-SetaDowntown (ppriest)",
-"score": 37,
+"score": 33,
 "confidence": "medium",
 "coverage": 52,
-"evidence_points": 31.3,
+"evidence_points": 28.3,
 "rule_counts": {
 "mame_cited": 73,
 "hw_verified": 3,
 "hw_ref_in_mame": 2,
 "copied_text": 2,
 "mame_verified": 3,
-"mame_diverge": 1,
+"diverge_unsourced": 1,
 "mame_surrogate": 1
 },
 "modules": [
@@ -392530,9 +394528,9 @@ null
 {
 "module": "README",
 "lines": 2440.75,
-"hw": 6.169925001442312,
+"hw": 3.169925001442312,
 "mame": 7.261780978028506,
-"fidelity": 0.4646229659235759
+"fidelity": 0.33542661066215257
 }
 ],
 "items": [
@@ -393083,8 +395081,8 @@ null
 {
 "module": "README.md",
 "at": "README.md:172",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "diverge_unsourced",
+"points": 0,
 "text": "See `docs/MAME_DIVERGENCE.md` for cases that are considered 'hacks' from MAME, and also any cases where we diverge from MAME."
 },
 {
@@ -393271,20 +395269,20 @@ null
 "fx68k": 3,
 "sound": 1
 },
-"reading": "both",
+"reading": "mostly MAME",
 "score": {
 "core": "Arcade-Seta (ppriest)",
-"score": 42,
+"score": 39,
 "confidence": "medium",
 "coverage": 60,
-"evidence_points": 35.1,
+"evidence_points": 32.1,
 "rule_counts": {
 "mame_cited": 75,
 "hw_measured": 2,
 "copied_text": 3,
 "mame_verified": 3,
 "hw_verified": 2,
-"mame_diverge": 1,
+"diverge_unsourced": 1,
 "mame_surrogate": 1
 },
 "modules": [
@@ -393515,9 +395513,9 @@ null
 {
 "module": "README",
 "lines": 1894.75,
-"hw": 9.169925001442312,
+"hw": 6.169925001442312,
 "mame": 7.428990497563786,
-"fidelity": 0.5468020434839752
+"fidelity": 0.45964253104000413
 }
 ],
 "items": [
@@ -394063,8 +396061,8 @@ null
 {
 "module": "README.md",
 "at": "README.md:396",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "diverge_unsourced",
+"points": 0,
 "text": "See `docs/MAME_DIVERGENCE.md` for cases that are considered 'hacks' from MAME, and also any cases where we diverge from MAME."
 },
 {
@@ -394192,16 +396190,15 @@ null
 "reading": "mostly MAME",
 "score": {
 "core": "Arcade-Silkroad (ppriest)",
-"score": 27,
+"score": 22,
 "confidence": "medium",
 "coverage": 46,
-"evidence_points": 32.8,
+"evidence_points": 29.9,
 "rule_counts": {
-"mame_cited": 57,
+"mame_cited": 58,
 "mame_verified": 13,
 "mame_transcribed": 1,
-"hw_verified_unclear": 1,
-"mame_diverge": 1
+"hw_verified_unclear": 1
 },
 "modules": [
 {
@@ -394389,9 +396386,9 @@ null
 {
 "module": "README",
 "lines": 1503.25,
-"hw": 4.0,
-"mame": 11.822540698303397,
-"fidelity": 0.2805436152251834
+"hw": 1.0,
+"mame": 11.872308535078854,
+"fidelity": 0.13447811382359784
 }
 ],
 "items": [
@@ -394874,8 +396871,8 @@ null
 {
 "module": "README.md",
 "at": "README.md:199",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "mame_cited",
+"points": -0.5,
 "text": "Graphics layout: `scripts/gfx_layout_check.py`, 0 of 1,049,344 pixels differ from MAME's decode."
 },
 {
@@ -394957,15 +396954,15 @@ null
 "reading": "mostly MAME",
 "score": {
 "core": "Arcade-Limenko (ppriest)",
-"score": 31,
+"score": 24,
 "confidence": "medium",
 "coverage": 75,
-"evidence_points": 30.1,
+"evidence_points": 24.1,
 "rule_counts": {
 "mame_cited": 126,
 "copied_text": 1,
 "mame_surrogate": 4,
-"mame_diverge": 2
+"diverge_unsourced": 2
 },
 "modules": [
 {
@@ -395132,9 +397129,9 @@ null
 {
 "module": "rtl/vh_eeprom93c46.v",
 "lines": 166,
-"hw": 3.0,
+"hw": 0,
 "mame": 1.5,
-"fidelity": 0.6153846153846154
+"fidelity": 0.2857142857142857
 },
 {
 "module": "rtl/video/crt_adjust.sv",
@@ -395181,9 +397178,9 @@ null
 {
 "module": "README",
 "lines": 2685.0,
-"hw": 3.0,
+"hw": 0,
 "mame": 3.403677461028802,
-"fidelity": 0.47598209457104845
+"fidelity": 0.18505915780724833
 }
 ],
 "items": [
@@ -395827,8 +397824,8 @@ null
 {
 "module": "rtl/vh_eeprom93c46.v",
 "at": "rtl/vh_eeprom93c46.v:109",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "diverge_unsourced",
+"points": 0,
 "text": "MAME ignores a CLK edge at the same moment as the CS rise"
 },
 {
@@ -395946,8 +397943,8 @@ null
 {
 "module": "README.md",
 "at": "README.md:51",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "diverge_unsourced",
+"points": 0,
 "text": "Boong-Ga Boong-Ga: the Test menu's items can be used (Start to move, Right to select) (unlike MAME)"
 },
 {
@@ -396232,14 +398229,14 @@ null
 "reading": "mostly MAME",
 "score": {
 "core": "Arcade-Vamphalf (ppriest)",
-"score": 32,
+"score": 24,
 "confidence": "medium",
 "coverage": 73,
-"evidence_points": 29.9,
+"evidence_points": 23.9,
 "rule_counts": {
 "mame_cited": 136,
 "mame_surrogate": 4,
-"mame_diverge": 2
+"diverge_unsourced": 2
 },
 "modules": [
 {
@@ -396399,9 +398396,9 @@ null
 {
 "module": "rtl/vh_eeprom93c46.v",
 "lines": 166,
-"hw": 3.0,
+"hw": 0,
 "mame": 1.5,
-"fidelity": 0.6153846153846154
+"fidelity": 0.2857142857142857
 },
 {
 "module": "rtl/vh_gfxport.sv",
@@ -396462,9 +398459,9 @@ null
 {
 "module": "README",
 "lines": 2649.5,
-"hw": 3.0,
+"hw": 0,
 "mame": 3.403677461028802,
-"fidelity": 0.47598209457104845
+"fidelity": 0.18505915780724833
 }
 ],
 "items": [
@@ -397073,8 +399070,8 @@ null
 {
 "module": "rtl/vh_eeprom93c46.v",
 "at": "rtl/vh_eeprom93c46.v:109",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "diverge_unsourced",
+"points": 0,
 "text": "MAME ignores a CLK edge at the same moment as the CS rise"
 },
 {
@@ -397283,8 +399280,8 @@ null
 {
 "module": "README.md",
 "at": "README.md:51",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "diverge_unsourced",
+"points": 0,
 "text": "Boong-Ga Boong-Ga: the Test menu's items can be used (Start to move, Right to select) (unlike MAME)"
 },
 {
@@ -398793,18 +400790,18 @@ null
 "reading": "mostly MAME",
 "score": {
 "core": "Model2 (retrorepair)",
-"score": 20,
+"score": 18,
 "confidence": "high",
-"coverage": 78,
-"evidence_points": 191.0,
+"coverage": 77,
+"evidence_points": 185.0,
 "rule_counts": {
-"mame_cited": 452,
+"mame_cited": 453,
 "mame_surrogate": 2,
 "mame_verified": 17,
 "hw_specific": 4,
 "copied_text": 46,
 "mame_transcribed": 18,
-"mame_diverge": 2,
+"diverge_unsourced": 1,
 "hw_verified_unclear": 1,
 "hw_ref_in_mame": 1
 },
@@ -398889,9 +400886,9 @@ null
 {
 "module": "rtl/cpu/i960/i960_icache.sv",
 "lines": 515,
-"hw": 3.0,
-"mame": 0,
-"fidelity": 0.8
+"hw": 0,
+"mame": 0.0,
+"fidelity": 0.5
 },
 {
 "module": "rtl/cpu/i960/i960_ldst.sv",
@@ -399162,9 +401159,9 @@ null
 {
 "module": "rtl/tgp/m2_tgp.sv",
 "lines": 798,
-"hw": 3.0,
-"mame": 3.7089262574429487,
-"fidelity": 0.45929887126802366
+"hw": 0,
+"mame": 3.7459265481648374,
+"fidelity": 0.1740363354138916
 },
 {
 "module": "rtl/tgp/mb86233_agu.sv",
@@ -400200,8 +402197,8 @@ null
 {
 "module": "rtl/cpu/i960/i960_icache.sv",
 "at": "rtl/cpu/i960/i960_icache.sv:16",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "diverge_unsourced",
+"points": 0,
 "text": "MAME does not model an instruction cache at all: its `m_cache` is an address space accessor, and the IAC that would invalidate the real cache — 0x89, \"invalidate internal instruction cache\" — is logged rather than executed."
 },
 {
@@ -401215,8 +403212,8 @@ null
 {
 "module": "rtl/tgp/m2_tgp.sv",
 "at": "rtl/tgp/m2_tgp.sv:370",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "mame_cited",
+"points": -0.5,
 "text": "It must not block, and the comment that used to stand here - \"MAME's generic_fifo blocks the same way\" - was wrong about the one thing it was cited for."
 },
 {
@@ -402124,8 +404121,8 @@ null
 "mame_refs": [
 [
 "shared text",
-"sega/model2_v.cpp",
-544
+"../devices/sound/scsp.cpp",
+1405
 ]
 ]
 },
@@ -403683,14 +405680,14 @@ null
 "reading": "mostly MAME",
 "score": {
 "core": "rmGalivan (rmonic79)",
-"score": 26,
+"score": 20,
 "confidence": "medium",
 "coverage": 36,
-"evidence_points": 28.4,
+"evidence_points": 22.4,
 "rule_counts": {
 "mame_cited": 169,
 "copied_text": 4,
-"mame_diverge": 2,
+"diverge_unsourced": 2,
 "hw_ref_in_mame": 4,
 "mame_verified": 1
 },
@@ -403712,9 +405709,9 @@ null
 {
 "module": "rtl/dangar/dangar_main.sv",
 "lines": 856,
-"hw": 3.0,
+"hw": 0,
 "mame": 2.9164450070823706,
-"fidelity": 0.5052773052072539
+"fidelity": 0.20339900040770373
 },
 {
 "module": "rtl/dangar/dangar_mem.sv",
@@ -403754,9 +405751,9 @@ null
 {
 "module": "rtl/dangar/dangar_video.sv",
 "lines": 594,
-"hw": 3.0,
+"hw": 0,
 "mame": 3.084962500721156,
-"fidelity": 0.4947456465806998
+"fidelity": 0.19665828407941627
 },
 {
 "module": "rtl/jtframe_sdram64.v",
@@ -404260,8 +406257,8 @@ null
 {
 "module": "rtl/dangar/dangar_main.sv",
 "at": "rtl/dangar/dangar_main.sv:635",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "diverge_unsourced",
+"points": 0,
 "text": "Il banco ROM in MAME NON viene azzerato dal reset a caldo (set_entry(0) sta solo in machine_start, galivan.cpp:1119): qui lo azzeriamo comunque, il latch sul PCB e' presumibilmente resettato."
 },
 {
@@ -405023,8 +407020,8 @@ null
 {
 "module": "rtl/dangar/dangar_video.sv",
 "at": "rtl/dangar/dangar_video.sv:197",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "diverge_unsourced",
+"points": 0,
 "text": "MAME non le disegna, le sostituisce tutte con la cella 0x12 (galivan.cpp, ninjemak_state::get_tx_tile_info: `if (index < 0x12) index = 0x12`)."
 },
 {
@@ -405602,14 +407599,14 @@ null
 "reading": "mostly MAME",
 "score": {
 "core": "monstermaulers (robloasd)",
-"score": 28,
+"score": 25,
 "confidence": "medium",
 "coverage": 85,
-"evidence_points": 26.6,
+"evidence_points": 23.6,
 "rule_counts": {
 "mame_cited": 63,
 "copied_text": 5,
-"mame_diverge": 1,
+"diverge_unsourced": 1,
 "mame_verified": 5,
 "hw_ref_in_mame": 1
 },
@@ -405659,9 +407656,9 @@ null
 {
 "module": "rtl/k053936_roz.sv",
 "lines": 393,
-"hw": 3.0,
+"hw": 0,
 "mame": 2.160964047443681,
-"fidelity": 0.5585840081724638
+"fidelity": 0.24032892103798817
 },
 {
 "module": "rtl/k054321.sv",
@@ -405857,8 +407854,8 @@ null
 {
 "module": "rtl/k053936_roz.sv",
 "at": "rtl/k053936_roz.sv:33",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "diverge_unsourced",
+"points": 0,
 "text": "Deliberate divergence from MAME: K053936GP_copyroz32clip advances its destination row before the loop body, so MAME paints raster row N with the transform for row N-1 and never writes the first visible row."
 },
 {
@@ -406411,10 +408408,10 @@ null
 "reading": "mostly MAME",
 "score": {
 "core": "Arcade-SegaSpaceHarrier (rossops)",
-"score": 29,
+"score": 21,
 "confidence": "medium",
 "coverage": 28,
-"evidence_points": 38.7,
+"evidence_points": 35.7,
 "rule_counts": {
 "mame_cited": 93,
 "hw_specific": 5,
@@ -406423,7 +408420,7 @@ null
 "mame_transcribed": 2,
 "copied_text": 1,
 "mame_surrogate": 2,
-"mame_diverge": 1
+"diverge_unsourced": 1
 },
 "modules": [
 {
@@ -406688,9 +408685,9 @@ null
 {
 "module": "README",
 "lines": 2580.0,
-"hw": 3.0,
+"hw": 0,
 "mame": 12.78463484555752,
-"fidelity": 0.22491324869676324
+"fidelity": 0.06763778817983317
 }
 ],
 "items": [
@@ -407452,8 +409449,8 @@ null
 {
 "module": "README.md",
 "at": "README.md:191",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "diverge_unsourced",
+"points": 0,
 "text": "The re-entry count differs from MAME's because our bus cycles carry DTACK latency MAME doesn't model — same shape the Y Board saw."
 },
 {
@@ -407601,17 +409598,18 @@ null
 "reading": "mostly MAME",
 "score": {
 "core": "Arcade-SegaYBoard (rossops)",
-"score": 38,
+"score": 32,
 "confidence": "medium",
 "coverage": 67,
-"evidence_points": 30.7,
+"evidence_points": 27.7,
 "rule_counts": {
 "mame_cited": 57,
 "copied_text": 3,
 "hw_specific": 2,
-"mame_diverge": 2,
+"mame_diverge": 1,
 "mame_surrogate": 1,
-"mame_verified": 5
+"mame_verified": 5,
+"diverge_unsourced": 1
 },
 "modules": [
 {
@@ -407785,9 +409783,9 @@ null
 {
 "module": "README",
 "lines": 1273.75,
-"hw": 3.0,
+"hw": 0,
 "mame": 6.754887502163468,
-"fidelity": 0.3402839881933201
+"fidelity": 0.11422191316026442
 }
 ],
 "items": [
@@ -408284,8 +410282,8 @@ null
 {
 "module": "README.md",
 "at": "README.md:179",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "diverge_unsourced",
+"points": 0,
 "text": "`docs/DESIGN.md` records the results per milestone, and where the RTL deliberately differs from MAME."
 },
 {
@@ -409063,17 +411061,17 @@ null
 "reading": "mostly MAME",
 "score": {
 "core": "Arcade-DEC8 (shmupfan)",
-"score": 36,
+"score": 24,
 "confidence": "medium",
 "coverage": 32,
-"evidence_points": 27.9,
+"evidence_points": 24.9,
 "rule_counts": {
 "mame_cited": 70,
 "hw_specific": 3,
 "hw_measured": 1,
 "mame_verified": 3,
 "copied_text": 1,
-"mame_diverge": 1
+"diverge_unsourced": 1
 },
 "modules": [
 {
@@ -409240,9 +411238,9 @@ null
 {
 "module": "README",
 "lines": 2324.5,
-"hw": 3.0,
+"hw": 0,
 "mame": 4.19615871138938,
-"fidelity": 0.4349642199026021
+"fidelity": 0.1613903139959705
 }
 ],
 "items": [
@@ -409739,8 +411737,8 @@ null
 {
 "module": "README.md",
 "at": "README.md:114",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "diverge_unsourced",
+"points": 0,
 "text": "Gondomania's random numbers in gameplay and SRD's MCU timing differ from MAME because of it (docs/m2_findings.md)."
 },
 {
@@ -410480,20 +412478,20 @@ null
 "excluded_libraries": {
 "hiscore.v": 1
 },
-"reading": "both",
+"reading": "mostly MAME",
 "score": {
 "core": "Arcade-TaitoGNET (shmupfan)",
-"score": 40,
+"score": 27,
 "confidence": "high",
 "coverage": 42,
-"evidence_points": 72.2,
+"evidence_points": 64.5,
 "rule_counts": {
 "mame_cited": 239,
 "hw_verified_unclear": 1,
 "mame_surrogate": 3,
 "mame_verified": 6,
 "copied_text": 2,
-"mame_diverge": 3,
+"diverge_unsourced": 3,
 "hw_specific": 1
 },
 "modules": [
@@ -410920,9 +412918,9 @@ null
 {
 "module": "rtl/gnet/zn2_io.vhd",
 "lines": 385,
-"hw": 3.0,
+"hw": 0,
 "mame": 2.792481250360578,
-"fidelity": 0.5133153191500986
+"fidelity": 0.20866017992762345
 },
 {
 "module": "rtl/gnet/zn_cat702.vhd",
@@ -411424,9 +413422,9 @@ null
 {
 "module": "README",
 "lines": 14723.75,
-"hw": 4.754887502163468,
+"hw": 0,
 "mame": 5.491853096329674,
-"fidelity": 0.4699117659821715
+"fidelity": 0.13347832467375914
 }
 ],
 "items": [
@@ -411951,8 +413949,8 @@ null
 {
 "module": "rtl/gnet/zn2_io.vhd",
 "at": "rtl/gnet/zn2_io.vhd:24",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "diverge_unsourced",
+"points": 0,
 "text": "Map (MAME 0.288 zn.cpp maincpu_program_map 146-164 and zn2_maincpu_program_map 166-173, taitogn.cpp 473-488): A00000 P1, A00100 P2, A00200 SERVICE, A00300 SYSTEM (8-bit, lane 0; active low; writes ignored: the BIOS writes 1-7 and 0Fh to A00"
 },
 {
@@ -413106,8 +415104,8 @@ null
 {
 "module": "README.md",
 "at": "README.md:318",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "diverge_unsourced",
+"points": 0,
 "text": "The core also applies the SPU main volume the games set, which MAME ignores, so at 0.3 the effects are 2.5 to 14.1 dB quieter than in MAME, depending on the gam"
 },
 {
@@ -413169,8 +415167,8 @@ null
 {
 "module": "README.md",
 "at": "README.md:390",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "diverge_unsourced",
+"points": 0,
 "text": "The core differs from MAME 0.288 on purpose in three places:"
 },
 {
@@ -413286,15 +415284,15 @@ null
 "reading": "mostly MAME",
 "score": {
 "core": "Arcade-Tecmo16 (shmupfan)",
-"score": 28,
+"score": 23,
 "confidence": "medium",
 "coverage": 87,
-"evidence_points": 24.0,
+"evidence_points": 21.0,
 "rule_counts": {
 "mame_surrogate": 6,
 "mame_cited": 53,
 "mame_verified": 3,
-"mame_diverge": 1
+"diverge_unsourced": 1
 },
 "modules": [
 {
@@ -413370,9 +415368,9 @@ null
 {
 "module": "README",
 "lines": 776.75,
-"hw": 3.0,
+"hw": 0,
 "mame": 6.754887502163468,
-"fidelity": 0.3402839881933201
+"fidelity": 0.11422191316026442
 }
 ],
 "items": [
@@ -413771,8 +415769,8 @@ null
 {
 "module": "README.md",
 "at": "README.md:94",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "diverge_unsourced",
+"points": 0,
 "text": "Every frame where that differs from MAME was classified (docs/m1_findings.md, R1)."
 },
 {
@@ -413872,15 +415870,16 @@ null
 "reading": "mostly MAME",
 "score": {
 "core": "Raiden2 (spacestate1)",
-"score": 27,
+"score": 24,
 "confidence": "high",
 "coverage": 54,
-"evidence_points": 90.5,
+"evidence_points": 84.5,
 "rule_counts": {
 "mame_cited": 99,
 "mame_verified": 24,
 "copied_text": 8,
-"mame_diverge": 3,
+"mame_diverge": 1,
+"diverge_unsourced": 2,
 "mame_transcribed": 5,
 "hw_verified_unclear": 3,
 "hw_ref_in_mame": 1
@@ -413945,9 +415944,9 @@ null
 {
 "module": "rtl/raiden2_cop_cmd.sv",
 "lines": 1181,
-"hw": 3.0,
+"hw": 0,
 "mame": 9.39964081076096,
-"fidelity": 0.27778470675537753
+"fidelity": 0.08772206217725968
 },
 {
 "module": "rtl/raiden2_cop_dma.sv",
@@ -414071,9 +416070,9 @@ null
 {
 "module": "rtl/raiden2_uart_stream.sv",
 "lines": 631,
-"hw": 3.0,
+"hw": 0,
 "mame": 1.584962500721156,
-"fidelity": 0.6074446133234529
+"fidelity": 0.27894294565112987
 },
 {
 "module": "rtl/raiden2_video_regs.sv",
@@ -414374,8 +416373,8 @@ null
 {
 "module": "rtl/raiden2_cop_cmd.sv",
 "at": "rtl/raiden2_cop_cmd.sv:65",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "diverge_unsourced",
+"points": 0,
 "text": "Raiden II also uploads 0x1905, 0x9100 and 0x9900, which MAME's dispatch does not handle at all."
 },
 {
@@ -414885,8 +416884,8 @@ null
 {
 "module": "rtl/raiden2_uart_stream.sv",
 "at": "rtl/raiden2_uart_stream.sv:126",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "diverge_unsourced",
+"points": 0,
 "text": "But the second insert is a consequence: our core also writes 9F4E from 98A75 / 98AAD / 9AAB3 / 9AB9E, four sites MAME never executes at all."
 },
 {
@@ -419664,7 +421663,7 @@ null
 "score": 29,
 "confidence": "high",
 "coverage": 90,
-"evidence_points": 97.9,
+"evidence_points": 94.9,
 "rule_counts": {
 "mame_cited": 297,
 "hw_specific": 10,
@@ -419672,8 +421671,9 @@ null
 "copied_text": 24,
 "mame_surrogate": 5,
 "hw_measured": 4,
-"mame_diverge": 2,
+"mame_diverge": 1,
 "hw_verified": 1,
+"diverge_unsourced": 1,
 "mame_transcribed": 1
 },
 "modules": [
@@ -419834,9 +421834,9 @@ null
 {
 "module": "projects/konami/konami_gx/rtl/video/gx_ccu.sv",
 "lines": 353,
-"hw": 8.0,
+"hw": 5.0,
 "mame": 2.903677461028802,
-"fidelity": 0.697475586101827
+"fidelity": 0.605835561952632
 },
 {
 "module": "projects/konami/konami_gx/rtl/video/gx_palette.sv",
@@ -421362,8 +423362,8 @@ null
 {
 "module": "projects/konami/konami_gx/rtl/video/gx_ccu.sv",
 "at": "projects/konami/konami_gx/rtl/video/gx_ccu.sv:282",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "diverge_unsourced",
+"points": 0,
 "text": "MAME does not model that timer; its GX driver substitutes scanline 48."
 },
 {
@@ -422634,17 +424634,18 @@ null
 "reading": "mostly MAME",
 "score": {
 "core": "NamcoNA2 (yaguboo)",
-"score": 25,
+"score": 23,
 "confidence": "high",
 "coverage": 94,
-"evidence_points": 96.9,
+"evidence_points": 91.1,
 "rule_counts": {
-"mame_cited": 288,
-"mame_diverge": 4,
+"mame_cited": 289,
+"mame_diverge": 2,
 "mame_verified": 20,
 "copied_text": 19,
 "hw_specific": 1,
 "mame_transcribed": 1,
+"diverge_unsourced": 1,
 "mame_surrogate": 2
 },
 "modules": [
@@ -422672,9 +424673,9 @@ null
 {
 "module": "projects/namco/na1_na2/rtl/memory/na2_eeprom.sv",
 "lines": 215,
-"hw": 3.0,
-"mame": 2.292481250360578,
-"fidelity": 0.5485101521244528
+"hw": 0,
+"mame": 2.403677461028802,
+"fidelity": 0.2270829343996453
 },
 {
 "module": "projects/namco/na1_na2/rtl/cpu/na2_m68k.sv",
@@ -422777,9 +424778,9 @@ null
 {
 "module": "projects/namco/na1_na2/rtl/mcu/na2_c70.sv",
 "lines": 740,
-"hw": 3.0,
+"hw": 0,
 "mame": 5.261780978028506,
-"fidelity": 0.3897958851942365
+"fidelity": 0.13770726534243244
 },
 {
 "module": "projects/namco/na1_na2/rtl/mcu/na2_m37702_periph.sv",
@@ -423143,8 +425144,8 @@ null
 {
 "module": "projects/namco/na1_na2/rtl/memory/na2_eeprom.sv",
 "at": "projects/namco/na1_na2/rtl/memory/na2_eeprom.sv:29",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "mame_cited",
+"points": -0.5,
 "text": "MAME does not model it either, and the game's own loop above tolerates an instant write."
 },
 {
@@ -424102,8 +426103,8 @@ null
 {
 "module": "projects/namco/na1_na2/rtl/mcu/na2_c70.sv",
 "at": "projects/namco/na1_na2/rtl/mcu/na2_c70.sv:447",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "diverge_unsourced",
+"points": 0,
 "text": "The C70 BIOS's power-on register test depends on it -- with a plain write-through shadow the RTL diverged from MAME at instruction 2,377, taking a branch the real BIOS does not (docs/c70_rtl_boot.md section 5.3)."
 },
 {
@@ -425365,13 +427366,13 @@ null
 "reading": "mostly MAME",
 "score": {
 "core": "PowerIns (yaguboo)",
-"score": 34,
+"score": 31,
 "confidence": "medium",
 "coverage": 85,
-"evidence_points": 31.6,
+"evidence_points": 28.6,
 "rule_counts": {
 "mame_cited": 76,
-"mame_diverge": 1,
+"diverge_unsourced": 1,
 "hw_verified": 2,
 "hw_verified_unclear": 1,
 "hw_ref_in_mame": 3,
@@ -425390,9 +427391,9 @@ null
 {
 "module": "projects/atlus/powerins/rtl/pi_main.sv",
 "lines": 264,
-"hw": 3.0,
+"hw": 0,
 "mame": 1.5,
-"fidelity": 0.6153846153846154
+"fidelity": 0.2857142857142857
 },
 {
 "module": "projects/atlus/powerins/rtl/pi_cen.sv",
@@ -425581,8 +427582,8 @@ null
 {
 "module": "projects/atlus/powerins/rtl/pi_main.sv",
 "at": "projects/atlus/powerins/rtl/pi_main.sv:231",
-"rule": "mame_diverge",
-"points": 3,
+"rule": "diverge_unsourced",
+"points": 0,
 "text": "TODO(HARDWAREIZE) T-DTACK-1: the PCB's own wait states are not known (its PALs are undumped; MAME models none)."
 },
 {
