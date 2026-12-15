@@ -35,6 +35,16 @@ LIB_DIRS = {"sys", "sim", "jt12", "jt03", "jt6295", "jt5205", "jt51", "jtopl", "
 # 85 cores' rtl/ folders; its one MAME mention scored as a citation and its ~800 lines then weighed
 # in every one of those cores' averages. The highscore/ folder form was already excluded.
 LIB_FILES = {"hiscore.v", "hiscore.sv"}
+# Extra library folders for a core read from another platform's source (sources.attach_adjacent):
+# the Analogue Pocket framework (apf/, as sys/ is MiSTer's) and the folder names that repository
+# keeps other people's code under. Kept apart from LIB_DIRS because those names also occur in cores
+# already published (kuzecores' rtl/third_party, Hyprduel's rtl/vendor), and excluding them there
+# is a rules change of its own, to be measured before it is made.
+# The chip names are other people's sound and CPU cores kept in folders LIB_DIRS does not list
+# (Jotego's jt2610/jt49/jt680x, tv80, sn76489, ika87ad): in Bonze Adventure's folder jt2610 alone
+# was 39 files whose "based on die shots" comments were being credited to the core.
+ADJACENT_LIB_DIRS = frozenset({"apf", "vendor", "deps", "third_party",
+                               "jt2610", "jt49", "jt680x", "tv80", "sn76489", "ika87ad"})
 WORD = re.compile(r"[a-z0-9]+")
 IDENT = re.compile(r"\b[A-Za-z_][A-Za-z0-9_]{5,}\b")
 GENERIC = set("""clock reset enable address output input signal buffer counter select write
@@ -71,14 +81,15 @@ def rel_path(f, core_dir):
     return r
 
 
-def own_hdl(core_dir, only=None):
+def own_hdl(core_dir, only=None, extra_libs=frozenset()):
     """The core's own HDL. `only`: the files the build compiles (fva/scope.py); None reads every HDL
     file under the folder. Shared-library folders are excluded either way and counted."""
     files, excluded = [], collections.Counter()
+    libs = LIB_DIRS | extra_libs
     if only is not None:
         for f in only:
             parts = [p.lower() for p in rel_path(f, core_dir).split("/")[:-1]]
-            lib = next((p for p in parts if p in LIB_DIRS), None) or _lib_file(f)
+            lib = next((p for p in parts if p in libs), None) or _lib_file(f)
             if lib:
                 excluded[lib] += 1
             else:
@@ -92,7 +103,7 @@ def own_hdl(core_dir, only=None):
         for f in fn:
             if not f.lower().endswith(HDL_EXT):
                 continue
-            lib = next((p for p in parts if p in LIB_DIRS), None) or _lib_file(f)
+            lib = next((p for p in parts if p in libs), None) or _lib_file(f)
             if lib:
                 excluded[lib] += 1
             else:
@@ -324,11 +335,11 @@ HW = [
 ]
 
 
-def analyze(name, core_dir=None, sets=None, only=None):
+def analyze(name, core_dir=None, sets=None, only=None, extra_libs=frozenset()):
     """core_dir / sets default to the calibration layout (cores/<name>, sets read from its MRAs);
     the full run passes a pinned checkout, the sets from the distributed MRAs and the build's files."""
     assert core_dir, "core_dir is required"
-    files, excluded = own_hdl(core_dir, only)
+    files, excluded = own_hdl(core_dir, only, extra_libs)
     sets = set(sets) if sets is not None else setnames(core_dir)
     gi = game_index()
     drivers = sorted({gi[s] for s in sets if s in gi})

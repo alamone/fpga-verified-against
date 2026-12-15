@@ -27,8 +27,9 @@ Independent databases (DEV_DATABASES): published by individual developers outsid
 built-in list (users add a section to downloader.ini), so a stock install never sees them. Found through MisterZine's
 source list and a GitHub search, 2026-09-29; the list is fixed here like the defaults, so a reader
 knows exactly what was covered. BAZSET was added 2026-12-14: it started in October 2026, after the
-list was fixed, and states that it publishes no MiSTer source, so its builds are all "source not
-published" (its Analogue Pocket repos are a different board's source and are not matched). rmCores is left out on purpose: it rebuilds official cores with
+list was fixed, and states that it publishes no MiSTer source, so its builds are "source not
+published" unless data/adjacent_sources.tsv pairs one with the same core's Analogue Pocket source
+(attach_adjacent, below). rmCores is left out on purpose: it rebuilds official cores with
 display options, and those cores are already analyzed from their official repos. Where the database
 serves a build straight from its source repo (kuzecores), that URL gives repo and commit exactly;
 otherwise the developer's own repos are searched for a commit that added a file of the same name.
@@ -48,7 +49,7 @@ import urllib.parse
 import urllib.request
 import zipfile
 
-from .paths import DBS, HIST, MANIFEST, MRAS
+from .paths import DBS, HIST, MANIFEST, MRAS, REPO
 
 UA = {"User-Agent": "fpga-verified-against"}
 DATABASES = {  # update_all defaults (update_all/src/update_all/databases.py)
@@ -388,6 +389,67 @@ def map_devdb(key, db):
     return out
 
 
+# --- Adjacent source: the same core, published for another FPGA platform ----------------------------
+
+ADJACENT = os.path.join(REPO, "data", "adjacent_sources.tsv")
+
+
+def adjacent_sources():
+    """(database, core) -> (platform, owner/repo, folder, project file names or []), from
+    data/adjacent_sources.tsv."""
+    out = {}
+    for line in open(ADJACENT, encoding="utf-8"):
+        if line.strip() and not line.startswith("#"):
+            db, core, platform, repo, folder, projects = (line.rstrip("\r\n").split("\t") + [""])[:6]
+            out[(db, core)] = (platform, repo, folder.strip("/"), [p for p in projects.split(";") if p.strip()])
+    return out
+
+
+def attach_adjacent(cores):
+    """Give a closed MiSTer build the source its developer publishes for the same core on another
+    FPGA platform, where data/adjacent_sources.tsv pairs the two.
+
+    BAZSET publishes no MiSTer source but does publish its Analogue Pocket ports' Verilog, and for
+    several cores that folder is the MiSTer core by the developer's own account ("My existing BAZSET
+    MiSTer Diamond Run FPGA core is now available on Analogue Pocket") or holds the MiSTer Quartus
+    project itself as its baseline. The game logic and its comments are the developer's public
+    words about the same design, which is what this project reads; only the platform wrapper
+    differs. So the reading is taken from there and labelled as such on every page it appears on
+    (operator, 2026-12-15: the normal meter with a badge, not a separate section). The alternative,
+    inspecting the closed build itself, was rejected: it would be our inference rather than the
+    developer's statement, and could not be linked line by line.
+
+    The pairs are a hand-kept list, not a search: names rarely match across the two repositories
+    (kickle.rbf is the Meikyu_Jima folder), and a wrong pair would put one core's statements on
+    another. Only a build that is still "source not published" is touched, so MiSTer source
+    published later takes over by itself. Pinned to the last commit that changed the folder: there
+    is no build date to match (the build is another platform's), and that commit moves only when
+    the source does."""
+    table = adjacent_sources()
+    n = 0
+    for c in cores:
+        hit = table.get((c["db"], c["core"]))
+        if not hit or c.get("status") != "source not published":
+            continue
+        platform, repo, folder, projects = hit
+        try:
+            gd = clone_history(f"https://github.com/{repo}.git", hist_dir(repo))
+        except RuntimeError as e:   # repository gone: the build stays "source not published"
+            print(f"WARNING: adjacent source for {c['core']}: {e}")
+            continue
+        line = git(f"--git-dir={gd}", "log", "-1", "--format=%H %cs", "HEAD", "--", folder).stdout.split()
+        if not line:
+            print(f"WARNING: adjacent source for {c['core']}: no folder {folder} in {repo}")
+            continue
+        c.pop("status")
+        c.pop("note", None)
+        c.update(repo=repo, ref=None, subdir=folder, build_commit=line[0], build_commit_date=line[1],
+                 match=f"adjacent source: the {platform} version's folder, at the last commit that changed it",
+                 adjacent={"platform": platform, **({"projects": projects} if projects else {})})
+        n += 1
+    return n
+
+
 # --- MRAs: which ROM sets each build loads ---------------------------------------------------------
 
 def core_sets():
@@ -449,6 +511,7 @@ def build():
                "core": re.sub(r"(_mister)?_\d{8}\.rbf$", "", rbf, flags=re.I), "rbf": rbf, "status": "source not published"}
               for rbf, tags in sorted(dbs["coinop"].items())]
     dev = [c for k in DEV_DATABASES for c in map_devdb(k, load_db(k))]
+    adjacent = attach_adjacent(closed + dev)
     attach_sets(official + jt + closed + dev, core_sets())
     from . import discover   # repository-only cores; needs GITHUB_TOKEN for the search limits
     covered = {c["repo"] for c in official + dev if c.get("repo")}
@@ -474,7 +537,7 @@ def build():
                 "official_listed_not_distributed": not_distributed, "jt_unmapped": jt_unmapped}
     json.dump(manifest, open(MANIFEST, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     n = collections.Counter(c["db"] for c in manifest["cores"])
-    print(f"manifest: {dict(n)} | official listed but not distributed: {len(not_distributed)} | "
+    print(f"manifest: {dict(n)} | read from adjacent source: {adjacent} | official listed but not distributed: {len(not_distributed)} | "
           f"JT unmapped: {jt_unmapped} | by-date matches: "
           f"{[c['rbf'] for c in official if c['match'] != 'exact file']}")
     return manifest

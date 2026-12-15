@@ -1,0 +1,30 @@
+# MiSTer builds whose own source is not published, but whose developer publishes source for the
+# same core on another FPGA platform (see fva/sources.py, attach_adjacent). The reading is then
+# taken from that source and says so on the results page; the MiSTer build itself stays unread.
+# One per line, tab-separated: database, core (as on the results page), platform, owner/repo, the
+# folder holding that core's source, the Quartus project files to read (names separated by ";";
+# empty = every project in the folder; needed where the folder also holds another core's project),
+# and an optional note on why the two are the same core (for maintainers, not shown). Only pairs
+# the developer's own repository supports are listed: the folder names the same ROM set, or its
+# README says it is the MiSTer core.
+# Add or correct one by pull request.
+bazset	Arcade-BerlinWall	Analogue Pocket	bazset/OpenFPGA_BAZSET	The_Berlin_Wall		README: builder takes berlwall.zip
+bazset	Arcade-ChacknPop	Analogue Pocket	bazset/OpenFPGA_BAZSET	Chack_n_Pop		names set chaknpop
+bazset	Arcade-GalsPanic2	Analogue Pocket	bazset/OpenFPGA_BAZSET	Gals_Panic_II		MRAs for galpani2e, gp2quiz, gp2se
+bazset	Arcade-MugSmashers	Analogue Pocket	bazset/OpenFPGA_BAZSET	Mug_Smashers		names set mugsmash
+bazset	Arcade-PackNBangBang	Analogue Pocket	bazset/OpenFPGA_BAZSET	Pack_n_Bang_Bang		names set packbang
+bazset	Arcade-SEGASYS1_B23_FULL	Analogue Pocket	bazset/OpenFPGA_BAZSET	Sega_System_1_2		README: "my Sega System 1/2 core for MiSTer FPGA"; built on MiSTer-X's core
+bazset	Asuka_bazset	Analogue Pocket	bazset/OpenFPGA_BAZSET	Asuka_and_Asuka		holds the MiSTer project (baseline_source/Asuka.qsf)
+bazset	EarthJoker_bazset	Analogue Pocket	bazset/OpenFPGA_BAZSET	Asuka_and_Asuka		README lists Earth Joker in the same core
+bazset	Galmedes_bazset	Analogue Pocket	bazset/OpenFPGA_BAZSET	Asuka_and_Asuka		README lists Galmedes in the same core
+bazset	MazeOfFlott_bazset	Analogue Pocket	bazset/OpenFPGA_BAZSET	Asuka_and_Asuka		README lists Maze of Flott in the same core
+bazset	BAZDIAMRUN	Analogue Pocket	bazset/OpenFPGA_BAZSET	Diamond_Run		README: "My existing BAZSET MiSTer Diamond Run FPGA core is now available on Analogue Pocket"; built on JTFRAME and Jotego's GnG core
+bazset	BRapBoys_bazset	Analogue Pocket	bazset/OpenFPGA_BAZSET	B_Rap_Boys		names set brapboys
+bazset	BonksAdventure	Analogue Pocket	bazset/OpenFPGA_BAZSET	Bonks_Adventure		names set bonkadv
+bazset	KanekoFamily	Analogue Pocket	bazset/OpenFPGA_BAZSET	Blood_Warrior		the build loads bloodwar, bonkadv and gtmr; the Pocket repo keeps one folder per game, this is bloodwar's
+bazset	MilleMiglia2_bazset	Analogue Pocket	bazset/OpenFPGA_BAZSET	Great_1000_Miles_Rally_2		names set gtmr2a
+bazset	BonzeAdventure_bazset	Analogue Pocket	bazset/OpenFPGA_BAZSET	Bonze_Adventure	BonzeAdventure.qsf;BonzeAdventureFix.qsf;ap_core.qsf	holds the MiSTer project (baseline_source/BonzeAdventure.qsf); the folder also holds a Rainbow Islands project (Rbisland.qsf), not read here
+bazset	Krull_bazset	Analogue Pocket	bazset/OpenFPGA_BAZSET	Krull		holds the MiSTer project (source_snapshot/source/Arcade-Krull.qsf); README: based on MiSTer-devel's Q*bert core
+bazset	bazturtship	Analogue Pocket	bazset/OpenFPGA_BAZSET	Turtle_Ship		names set turtship; built on JTFRAME with Jotego's GnG and 1943 code
+bazset	kickle	Analogue Pocket	bazset/OpenFPGA_BAZSET	Meikyu_Jima		names set kikcubic
+bazset	Rainbow_Islands_B02	Analogue Pocket	bazset/OpenFPGA_BAZSET	Bonze_Adventure	Rbisland.qsf	the Bonze Adventure folder keeps a complete MiSTer project for rbisland (baseline_source/Rbisland.qsf) beside Bonze's; the README does not name it, the project file is the evidence

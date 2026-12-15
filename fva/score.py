@@ -155,8 +155,14 @@ _NOT_MAME = (r",\s*not\s+(?:from\s+)?mame\b|\bnot\s+(?:from|sourced\s+from|taken
              # v0.11: "with MAME as the secondary reference" counts on the hardware side instead
              r"\bmame\s+(?:as|is|was|remains)\s+(?:the\s+|a\s+)?secondary\b")
 VETO = {
+    # v0.16: "verified on pcb" in quotation marks is MAME's own annotation being quoted, not the
+    # developer's check: "MAME annotates explbrkr's 68000 as XTAL(12'000'000) "verified on pcb""
+    # (Kaneko16), "(MAME psikyo.cpp sngkace(), "verified on pcb")" (Psikyo), and Seta Downtown's
+    # "the downtown.cpp sets carry no "verified on PCB" comment", which says the opposite. The
+    # sentence still counts as citing MAME where it names MAME or a driver file.
     "hw_verified": re.compile(rf"{_NEG}(?:verified|tested|checked|validated|confirmed|verificat|provato)|{_UN}|"
-                              rf"(?:pcb|hardware)-verified[^\n]{{0,5}}$|\bnot\s+\w*-?verified", re.I),
+                              rf"(?:pcb|hardware)-verified[^\n]{{0,5}}$|\bnot\s+\w*-?verified|"
+                              r"[\"“'`]\s*verified\s+on\s+(?:the\s+)?pcb\s*[\"”'`]", re.I),
     "hw_verified_unclear": re.compile(rf"{_NEG}(?:verified|tested|checked|validated|confirmed)|{_UN}|{_FPGA}|"
                                       r"against\s+mame", re.I),
     "hw_measured": re.compile(rf"{_FPGA}|{_NEG}measur|{_UN}|{_WISH}", re.I),
@@ -592,9 +598,9 @@ def _readme(core_dir):
     return next((names[n] for n in ("readme.md", "readme.txt") if n in names), None)
 
 
-def score_core(name, core_dir=None, ev=None, repo_files=(), only=None):
+def score_core(name, core_dir=None, ev=None, repo_files=(), only=None, extra_libs=frozenset()):
     assert core_dir and ev is not None, "core_dir and evidence are required"
-    files, _ = A.own_hdl(core_dir, only)
+    files, _ = A.own_hdl(core_dir, only, extra_libs)
     # file names in the core's own repository: citing one of those is citing the developer's tool
     own_names = frozenset(f.rsplit("/", 1)[-1].lower() for f in repo_files
                           if f.lower().endswith((".cpp", ".ipp")))

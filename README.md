@@ -59,7 +59,9 @@ added by opening an issue or pull request.
 Each build is traced to the developer's own repository: exactly where the database or the
 repository gives the build file, otherwise to the newest commit on or before the build's date,
 marked approximate. Builds with no public repository behind them are shown as "source not
-published".
+published", unless the developer publishes source for the same core on another FPGA platform:
+those listed in [data/adjacent_sources.tsv](data/adjacent_sources.tsv) are read from that source
+and marked "read from the developer's Analogue Pocket repository" (see [RULES.md](RULES.md)).
 
 And **repository-only cores**: public source and a MiSTer build committed to a GitHub repository,
 with no database behind it. These are found by fixed GitHub searches of repository names,

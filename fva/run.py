@@ -29,8 +29,13 @@ def repo_listing(c):
 
 
 def core_dir(c):
-    return (os.path.join(jt_checkout(c["build_commit"]), c["subdir"]) if c["db"] == "jt"
-            else os.path.join(PINNED, c["db"], c["core"]))
+    if c["db"] == "jt":
+        return os.path.join(jt_checkout(c["build_commit"]), c["subdir"])
+    if c.get("adjacent"):
+        # The core's folder in another platform's repository (sources.attach_adjacent), so that
+        # its own README is the one read; the report puts the folder back into each link.
+        return os.path.join(PINNED, c["db"], c["core"], c["subdir"])
+    return os.path.join(PINNED, c["db"], c["core"])
 
 
 def lean(sc):
@@ -73,8 +78,9 @@ def run():
             out.append(rec)
             continue
         only, how = scope.build_files(c, d)
-        ev = A.analyze(c["core"], core_dir=d, sets=c["setnames"], only=only)
-        sc = S.score_core(c["core"], core_dir=d, ev=ev, repo_files=repo_listing(c), only=only)
+        libs = A.ADJACENT_LIB_DIRS if c.get("adjacent") else frozenset()   # another platform's framework
+        ev = A.analyze(c["core"], core_dir=d, sets=c["setnames"], only=only, extra_libs=libs)
+        sc = S.score_core(c["core"], core_dir=d, ev=ev, repo_files=repo_listing(c), only=only, extra_libs=libs)
         rec.update(status="analyzed", file_scope=how, mame_drivers=ev["mame_drivers"], mame_files=ev["mame_files_compared"],
                    own_hdl_files=ev["own_hdl_files"], own_hdl_lines=ev["own_hdl_lines"], excluded_libraries=ev["excluded_library_files"],
                    reading=lean(sc), score=sc)

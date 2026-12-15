@@ -23,6 +23,8 @@ def _what(o, n):
     """One line on how a core changed, in terms a reader of the results page would use."""
     analyzed = lambda r: r.get("status") == "analyzed"
     if not analyzed(o) and analyzed(n):
+        if n.get("adjacent"):   # still closed on MiSTer; read from the same core's source elsewhere
+            return f"now read from the developer's {n['adjacent']['platform']} repository, {n.get('reading')}"
         return f"source now published, {n.get('reading')}"
     if analyzed(o) and not analyzed(n):
         return f"{o.get('reading')} -> {n.get('status')}"

@@ -224,7 +224,7 @@ def build(lang="en"):
             full = path if path.startswith("cores/") else f"{r['subdir']}/{path}"
         else:
             base = f"https://github.com/{r['repo']}/blob/{r['build_commit']}"
-            full = path
+            full = f"{r['subdir']}/{path}" if r.get("adjacent") else path   # read from its folder (run.core_dir)
         plain = "?plain=1" if path.lower().endswith(".md") else ""   # line anchors need the source view
         return f"{base}/{quote(full)}{plain}" + (f"#L{line}" if line.isdigit() else "")
 
@@ -252,6 +252,13 @@ def build(lang="en"):
         base = f"https://github.com/{g['repo']}/tree/{g['commit']}"
         mods = ", ".join(a(f"{base}/{quote(m['path'])}", m["module"]) for m in g["modules"])
         return f"<p class='muted small'>{t('coinop', mods=mods)}</p>"
+
+    def adjacent_note():
+        """What "read from the developer's ... source" means, once, under the table."""
+        if not any(r.get("adjacent") for r in res):
+            return ""
+        tsv = a(REPO_URL + "/blob/main/data/adjacent_sources.tsv", "data/adjacent_sources.tsv")
+        return f"<p class='muted small'>{t('adj.note', tsv=tsv)}</p>"
 
     DBORDER = {k: i for i, k in enumerate(DBNAME)}
 
@@ -319,7 +326,8 @@ def build(lang="en"):
         cid = f'{r["db"]}-{r["core"]}'
         s = " ".join([r["core"], *r.get("titles", []), *r.get("setnames", []), r.get("repo") or "",
                       *[n for g in kiban_games(r) for n in g[1:] if n],
-                      r.get("subdir") or "", *dict.fromkeys([DBNAME[r["db"]], dbname(r["db"])])]).lower()
+                      r.get("subdir") or "", (r.get("adjacent") or {}).get("platform", ""),
+                      *dict.fromkeys([DBNAME[r["db"]], dbname(r["db"])])]).lower()
         v = lambda x: "" if x is None else x
         name = (f'<b>{html.escape(r["core"])}</b><a class="anchor" href="#{quote(cid)}" '
                 f'title="{html.escape(t("anchor"))}">#</a>')
@@ -416,7 +424,9 @@ def build(lang="en"):
             tree = f"https://github.com/{r['repo']}/tree/{r['build_commit']}" + (f"/{r['subdir']}" if r.get("subdir") else "")
             src = a(f"https://github.com/{r['repo']}", r["repo"]) + " @ " + a(tree, r["build_commit"][:8])
             how = r.get("match", "exact file")
-            if not how.startswith("exact"):
+            if r.get("adjacent"):
+                src += " — " + html.escape(t("adj.src", platform=r["adjacent"]["platform"]))
+            elif not how.startswith("exact"):
                 lbl = t("approx") if how.startswith("approximate") else t("bydate")
                 src += f' <span title="{html.escape(how)}">({lbl})</span>'
         drv = r.get("mame_drivers") or []
@@ -445,8 +455,15 @@ def build(lang="en"):
         rk = READ_KEY[r["reading"]]
         head, name = core_open(r, rk, score=None if pos is None else round(pos, 1),
                                conf=CONF.get(sc["confidence"]), cov=sc["coverage"])
+        # A reading taken from another platform's source says so beside the reading itself, where
+        # it cannot be missed, not only in the small print under the name.
+        badge = ""
+        if r.get("adjacent"):
+            pf = r["adjacent"]["platform"]
+            badge = (f'<br><span class="muted small" title="{html.escape(t("adj.title", platform=pf))}">'
+                     f'{html.escape(t("adj.badge", platform=pf))}</span>')
         rows.append(f'{head}<tr class="main"><td>{name}<br><span class="muted small">{titles}<br>{src}<br>{mame}</span></td>'
-                    f'<td>{db_cell(r)}</td><td>{meter(pos)}</td><td>{t("rd." + rk)}</td>'
+                    f'<td>{db_cell(r)}</td><td>{meter(pos)}</td><td>{t("rd." + rk)}{badge}</td>'
                     f'<td class="num c5">{t("conf." + sc["confidence"])}</td><td class="num c6">{sc["coverage"]}%</td></tr>'
                     f'<tr class="ev"><td colspan="6">{ev}</td></tr></tbody>')
 
@@ -494,6 +511,7 @@ def build(lang="en"):
 {th("pos", f'<div class="axis"><span>{t("axis.mame")}</span><span>{t("axis.hw")}</span></div>', t("col.pos"))}
 {th("rd", t("col.reading"))}{th("conf", t("col.conf"), M.get("col.conf.title", ""), cls="num c5")}{th("cov", t("col.cov"), t("col.cov.title"), cls="num c6")}</tr></thead>{"".join(rows)}</table>
 <p id="none" class="muted" hidden>{t("none")} <a href="?">{t("showall")}</a></p>
+{adjacent_note()}
 {coinop_note()}
 {not_analyzed()}
 <h2>{t("how.h")}</h2>

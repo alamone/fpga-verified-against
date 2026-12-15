@@ -64,7 +64,10 @@ def _case_fold(path, root=None):
     Given the project folder as `root`, every name below it is matched against the disk, since on
     Windows rtl/JT49 exists as spelled and would otherwise be kept."""
     head, parts = path, []
-    rel = os.path.relpath(path, root) if root else os.pardir
+    try:
+        rel = os.path.relpath(path, root) if root else os.pardir
+    except ValueError:   # Windows: a project naming a file on another drive (BAZSET's "V:/...")
+        rel = os.pardir
     if not rel.startswith(os.pardir):
         head, parts = root, list(reversed(rel.split(os.sep)))
     while not os.path.isdir(head):
@@ -228,8 +231,43 @@ def with_includes(files, core_dir):
     return sorted(out)
 
 
+def adjacent_files(core_dir, projects=()):
+    """The files an adjacent-platform source folder builds from (sources.attach_adjacent): every
+    Quartus project anywhere under it, since another platform's layout puts the project where it
+    likes (apf/src/fpga/ap_core.qsf, source/build/X.qsf) and a folder can hold both the Pocket
+    project and the MiSTer one it started from (Asuka's baseline_source/Asuka.qsf). A file kept
+    in two of those project folders with the same contents is read once, or its comments would
+    count twice.
+
+    `projects` names the project files to use where the folder also holds another core's:
+    BAZSET's Bonze Adventure folder carries a complete Rainbow Islands project (Rbisland.qsf, a
+    different Taito board with its own top level and bus decoder), and reading every project
+    there put Rainbow Islands' statements into Bonze Adventure's reading (operator's question,
+    2026-12-15, before this was published)."""
+    import hashlib
+    want = {p.lower() for p in projects}
+    files = set()
+    for dp, _, fn in os.walk(core_dir):
+        for f in sorted(fn):
+            if f.lower().endswith(".qsf") and (not want or f.lower() in want):
+                files |= _read_project(os.path.join(dp, f), dp, set())
+    files = sorted(f for f in files if f.lower().endswith(HDL_EXT))
+    if not files:
+        return None
+    seen, out = set(), []
+    for f in sorted(with_includes(files, core_dir), key=lambda p: p.replace(os.sep, "/")):
+        h = hashlib.sha1(open(f, "rb").read().replace(b"\r\n", b"\n")).hexdigest()
+        if h not in seen:
+            seen.add(h)
+            out.append(f)
+    return out
+
+
 def build_files(c, core_dir):
     """-> (files or None for "every HDL file", how the scope was decided)."""
+    if c.get("adjacent"):
+        files = adjacent_files(core_dir, c["adjacent"].get("projects", ()))
+        return files, "Quartus projects in the folder" if files else "all HDL files: no Quartus project found"
     if c["db"] == "jt":
         files = jt_files(core_dir)
         how = "files.yaml" if files else "all HDL files: no cfg/files.yaml"

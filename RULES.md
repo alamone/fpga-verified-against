@@ -1,4 +1,4 @@
-# Rules (v0.15)
+# Rules (v0.16)
 
 Every statement in a core's own code comments, readme and shipped files is classified by the rules
 below. The rules describe what a statement *says*; they never judge whether it is true (see "Taken
@@ -16,7 +16,7 @@ stays on its own. Each rule counts at most once per sentence.
 | Reports a measurement taken on the original PCB | +3 | a measurement word (measured, logic analyzer, oscilloscope) together with the original PCB/board and a stated value | The most direct evidence a comment can carry. Measurements of the MiSTer itself (SignalTap, M10K, build numbers, SDRAM, PLL, clock-domain crossings) are excluded, and so are negated ones ("never been measured", "unmeasured"). |
 | Notes where it differs from MAME, naming the source | +3 | "unlike MAME", "differs from MAME", "MAME doesn't model / emulate / implement ...", "schematic and MAME disagree", "bug in MAME", when the same sentence names where the core's version came from (schematic, PCB or board, silicon, recording, datasheet or documentation, fuse map, measurement, the game's own behaviour) or says MAME is wrong | A difference with its source named means the developer had another reference and checked. Not when the sentence says that source is missing or guessed at ("its PALs are undumped", "presumably"), and not when it agrees with MAME ("as MAME ignores it", "MAME does not model it either"). Loose words near "MAME" (differ, bug, never) are not enough: "0 of 92160 pixels differ" is a MAME *match*. |
 | Notes a difference from MAME without saying where its own version came from | 0 | the forms above with no source named: "MAME ignores it", "diverged from MAME 21,817 instructions in", "one accumulator a sprite instead of MAME's per-tile restart" | A gap in MAME, a difference in output or the developer's own choice is not MAME, but it is not the hardware either: "the PPC403GA has a 2 KB instruction cache; MAME does not model it, so neither its size nor its timing is the chip's". Shown, not counted. |
-| Says it was checked against the original PCB | +2 | verified / tested / checked / confirmed against or on the PCB, original board, arcade hardware | Only an explicit original board counts. Negated statements ("not yet confirmed", "haven't checked it on the PCB", "unverified", "until that is confirmed") do not fire. |
+| Says it was checked against the original PCB | +2 | verified / tested / checked / confirmed against or on the PCB, original board, arcade hardware | Only an explicit original board counts. Negated statements ("not yet confirmed", "haven't checked it on the PCB", "unverified", "until that is confirmed") do not fire. Nor does "verified on pcb" in quotation marks: that is MAME's annotation being quoted ("MAME annotates the 68000 as XTAL(12'000'000) "verified on pcb""), not the developer's own check. |
 | Ships hardware documentation files | +2 | schematic sheets, schematic PDFs, PAL/GAL equations in the core's own folder | Having the documents is stronger than citing them. Files in bundled libraries, bench/lab folders and MiSTer accessory boards (`hardware/`) are excluded. |
 | Says it was checked on "real hardware" | +1 | verified / tested on real hardware, on HW | On MiSTer, "real hardware" often means the MiSTer board itself, so this counts less than an explicit PCB. Excluded when the context is the FPGA (SignalTap, DE10, CRT, M10K, simulation, SDRAM, PLL, clock-domain crossings) and when negated ("UNVALIDATED ON HARDWARE"). |
 | Cites hardware documentation that MAME's driver does not | +0.5 | schematic sheet/page, part numbers (74LS…, 82S…), Atari SP-/136xxx numbers, chip locations next to a chip word (PROM 7U, LS197 @5B), "based on the schematics" | Consulting documentation is not verification, so the weight is low. |
@@ -78,6 +78,43 @@ files and no HDL (the note beside it says which). JTCORES is the exception to th
 core can take its HDL from a sibling core's folder, so an empty folder there does not mean the
 source is private.
 
+### Read from another platform's source
+
+A MiSTer build whose own source is not published can still get a reading where its developer
+publishes source for the same core on another FPGA platform. BAZSET publishes no MiSTer source, but
+does publish the Verilog of its Analogue Pocket versions, and for several cores that folder is the
+MiSTer core by the developer's own account ("My existing BAZSET MiSTer Diamond Run FPGA core is now
+available on Analogue Pocket") or holds the MiSTer Quartus project it started from. The game logic
+and its comments are the developer's public words about the same design, which is what this project
+reads.
+
+- The pairs are listed by hand in `data/adjacent_sources.tsv`, one line per build, and only where
+  the developer's repository supports the pairing: the folder names the same ROM set, or its README
+  says it is the MiSTer core. Names rarely match across the two repositories, and a wrong pair would
+  put one core's statements on another, so nothing is paired by search.
+- The same rules and points apply. The files read are those named by every Quartus project in the
+  folder; a file kept in two project folders with identical contents is read once. Where a folder
+  also holds another core's project, the list names the projects to read: BAZSET's Bonze Adventure
+  folder carries a complete Rainbow Islands project (a different Taito board), which is not read as
+  Bonze Adventure and is paired with BAZSET's Rainbow Islands build instead (that one is a MiSTer
+  project kept in the Analogue Pocket repository; there is no Pocket version of it). The other
+  platform's framework (`apf/`), the folders that repository keeps other people's code in
+  (`vendor/`, `deps/`, `third_party/`) and other people's chip cores under their own names
+  (`jt2610/`, `jt49/`, `jt680x/`, `tv80/`, `sn76489/`, `ika87ad/`) are left out, as `sys/` and the
+  shared libraries are for a MiSTer core.
+- The source is pinned to the last commit that changed the folder; there is no MiSTer build date
+  to match it to.
+- The row says "read from the developer's Analogue Pocket repository" beside the reading, on the
+  results page and wherever the reading is shown, because the MiSTer build itself was not read:
+  its platform code differs and its game logic may. A build with no such pair stays "source not
+  published", and MiSTer source published later replaces the pairing by itself.
+- Several of these cores are built on other people's open cores (a README names MiSTer-devel's
+  Q*bert core, MiSTer-X's System 1 core, Jotego's framework and cores). As with a JTCORES core
+  that compiles a sibling core's files, what the build compiles is what is read, whoever wrote it.
+
+Inspecting the closed build itself was considered and rejected: whatever it showed would be our
+inference rather than the developer's statement, and could not be linked line by line.
+
 ## Known limitations
 
 - Only what developers write down is visible. A carefully verified core with few comments reads
@@ -101,6 +138,28 @@ source is private.
   or before the build's date (Slop Cores, one MeatCores); each says so beside its commit.
 
 ## History
+
+- **v0.16** — two changes.
+
+  *Closed MiSTer builds read from the same core's source on another platform.* The operator asked
+  what could be done for cores with no published source. Inspecting the builds themselves was
+  rejected (our inference, not the developer's words). But BAZSET, whose 76 MiSTer builds were all
+  "source not published", publishes the Verilog of its Analogue Pocket versions, and its READMEs
+  tie several of those folders to the MiSTer cores. Builds paired by hand in
+  `data/adjacent_sources.tsv` are now read from that source, with the normal meter and a label
+  beside the reading (see "Read from another platform's source" above). On the 2026-12-15 run: 23
+  builds (20 cores) are paired; 22 read mostly MAME (scores 22 to 38), Turtle Ship has not enough
+  evidence, and 53 builds stay "source not published". Coin-Op Collection's Analogue Pocket
+  repository holds builds only, so nothing changes there.
+
+  *A quoted "verified on pcb" is MAME's annotation, not the developer's check.* Found in the Pocket
+  source and then in cores already published: "12 MHz is PCB-verified — MAME annotates explbrkr's
+  68000 as XTAL(12'000'000) "verified on pcb"" scored +2 as a check against the original PCB, and
+  Seta Downtown's "the downtown.cpp sets carry no "verified on PCB" comment" did too while saying
+  the opposite. 17 such items in 9 cores of the 2026-12-15 run no longer count as hardware checks.
+  Six scores go down (Kaneko16 in two repositories 22 to 15, Shadow Force 28 to 20, Seta Downtown
+  33 to 30, Psikyo 25 to 23, Seta 39 to 38); Raiden, Raiden II and Power Instinct keep their
+  scores. No reading changes: all nine were already mostly MAME.
 
 - **v0.15** — a difference from MAME counts as hardware evidence only when the sentence says where
   the core's version came from. Since v0.4 any "MAME doesn't model …" or "differs from MAME" scored

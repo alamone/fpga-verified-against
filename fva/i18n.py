@@ -82,7 +82,17 @@ MSG = {
         "scope.Quartus project": "Quartus project", "scope.files.yaml": "files.yaml",
         "scope.all HDL files: no Quartus project found": "all HDL files: no Quartus project found",
         "scope.all HDL files: no cfg/files.yaml": "all HDL files: no cfg/files.yaml",
+        "scope.Quartus projects in the folder": "Quartus projects in the folder",
         "approx": "approx.", "bydate": "matched by date",
+        "adj.badge": "read from the developer's {platform} repository",
+        "adj.src": "source in the developer's {platform} repository; this MiSTer build's own source is not published",
+        "adj.title": "This MiSTer build's own source is not published. The reading comes from source for this core "
+                     "in the same developer's {platform} repository, which may differ from the MiSTer build.",
+        "adj.note": "<b>Read from another platform's source.</b> Where a MiSTer build's own source is not published "
+                    "but its developer publishes source for the same core in a repository for another FPGA platform, the reading is "
+                    "taken from that source and the row says so. The platform's own framework is left out, as "
+                    "MiSTer's is; the game logic may still differ from the MiSTer build. The pairs are listed in "
+                    "{tsv}, and everything else works as for any other core.",
         "buildsonly": "database (builds only)",
         "note.nohdl": "the repository holds builds or MRAs, no HDL",
         "note.several": "several candidate repos: {x}",
@@ -177,7 +187,16 @@ MSG = {
         "scope.Quartus project": "Quartusプロジェクト", "scope.files.yaml": "files.yaml",
         "scope.all HDL files: no Quartus project found": "全HDLファイル(Quartusプロジェクトなし)",
         "scope.all HDL files: no cfg/files.yaml": "全HDLファイル(cfg/files.yamlなし)",
+        "scope.Quartus projects in the folder": "フォルダ内のQuartusプロジェクト",
         "approx": "推定", "bydate": "日付で照合",
+        "adj.badge": "開発者の{platform}用リポジトリのソースを解析",
+        "adj.src": "開発者の{platform}用リポジトリのソース(このMiSTer用ビルド自体のソースは非公開)",
+        "adj.title": "このMiSTer用ビルド自体のソースは公開されていません。同じ開発者が{platform}用リポジトリで公開している、"
+                     "このコアのソースを解析した結果です。MiSTer用ビルドとは内容が異なる場合があります。",
+        "adj.note": "<b>別機種版のソースを解析したコアについて。</b>MiSTer用ビルド自体のソースは非公開でも、同じ開発者が別のFPGA機種用の"
+                    "リポジトリで同じコアのソースを公開している場合は、そのソースを解析し、該当する行にその旨を表示しています。"
+                    "MiSTerの場合と同じく、その機種の共通部分は対象外です。ゲーム本体の回路がMiSTer用ビルドと異なる場合も"
+                    "あります。対応表は {tsv} にあり、それ以外の集計方法は他のコアと同じです。",
         "buildsonly": "データベース(ビルドのみ)",
         "note.nohdl": "リポジトリにはビルドとMRAのみで、HDLはありません",
         "note.several": "候補のリポジトリが複数:{x}",
